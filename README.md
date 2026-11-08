@@ -542,7 +542,7 @@ O **perfil rápido** roda os quatro primeiros cenários principais com 3 repeti�
 - **Validade da falha:** só vale a repetição em que a falha **atingiu a janela**. Nas quedas, exige pelo menos uma mensagem em voo no instante em que o serviço morreu (medido pelo `FinishedAt` do Docker); no veneno, o pedido envenenado ser tentado mais de uma vez; na falha passageira, algum pedido precisar de nova tentativa. Repetição inválida é refeita (até 2 vezes) e, se continuar inválida, sai das médias. Nas varreduras de janela, a de 0 ms não exige mensagem em voo, porque ali o esperado é a falha errar a janela.
 - **Tolerância a erro e retomada:** uma repetição que falha por infraestrutura é refeita depois de restaurar os serviços; se persistir, é registrada com o erro e a rodada segue. `--retomar` continua uma rodada interrompida a partir do CSV.
 
-**Métricas** (por repetição): `duplicados` (pedidos com mais de 1 pagamento), `perdidos` (pedidos presos, que não chegaram a `CONCLUIDO` nem `CANCELADO`), `cancelados` (cancelados por falha técnica, o que só ocorre na V5b: nos cenários da bateria não há cancelamento de negócio), `estoque_extra` (estoque tirado além dos pedidos concluídos), `dlq` (pedidos desta repetição que estão em alguma DLQ, contados só pelas mensagens commitadas), `criacao_falhou` (pedidos rejeitados na criação, que mede disponibilidade), a latência da criação até `CONCLUIDO` (mediana, p95 e máxima) e o `recuperacao_s` (da falha até o último pedido normal concluir; vazio se algum nunca concluiu). Colunas de controle: `valida`, `sinal_falha` (a evidência de que a falha atingiu a janela), `falha_em_s`, `tentativas` e `erro`.
+**Métricas** (por repetição): `duplicados` (pedidos com mais de 1 pagamento), `perdidos` (pedidos presos, que não chegaram a `CONCLUIDO` nem `CANCELADO`), `cancelados` (cancelados por falha técnica, o que só ocorre na V5b: nos cenários da bateria não há cancelamento de negócio), `estoque_extra` (estoque tirado além dos pedidos concluídos), `dlq` (pedidos desta repetição que estão em alguma DLQ, contados só pelas mensagens commitadas), `criacao_falhou` (pedidos rejeitados na criação, que mede disponibilidade), a latência da criação até `CONCLUIDO` (mediana, p95 e máxima) e o `recuperacao_s` (da falha até o último pedido normal concluir; vazio se algum nunca concluiu). Colunas de controle: `valida`, `sinal_falha` (a evidência de que a falha atingiu a janela), `falha_em_s`, `tentativas` e `erro`. **Colunas das etapas da revisão** (só existem nas 385 repetições das etapas `controle`, `timeout45` e `robustez`): `vazao_pedidos_s` (pedidos concluídos por segundo, do primeiro pedido enviado ao último concluído), `oferta_pedidos_s` (a taxa que a bateria de fato conseguiu enviar), `reservas` (estoque baixado), `pagamentos_aprovados` e `reserva_sem_pagamento` (o invariante "nenhuma reserva de estoque sem pagamento": o máximo entre 0 e as reservas menos os pagamentos aprovados dos pedidos do produto; como o estoque não guarda a reserva por pedido, é um valor mínimo garantido).
 
 ### Etapas de verificação e matriz: um CSV por etapa
 
@@ -556,11 +556,16 @@ O **perfil rápido** roda os quatro primeiros cenários principais com 3 repeti�
 | `geral-c` | infraestrutura nas V2, V3 e V4, 1 repetição | `results/verificacao/geral-c/` | cerca de 0,6 h |
 | `matriz` | os 11 cenários principais, 9 versões, n = 5 | `results/bateria/matriz-completa/` | cerca de 7,8 h (medido: 7,3 h) |
 | `sensibilidade` | as famílias de sensibilidade, 9 versões, n = 5 | `results/bateria/matriz-sensibilidade/` | cerca de 4,9 h (medido: 4,4 h, mais 5 min de uma tentativa interrompida) |
+| `controle` | **C0**: sem falha, 3 níveis de carga (2, 10 e 25 pedidos/s), 9 versões, n = 5 | `results/bateria/controle-c0/` | cerca de 1,9 h (medido: 1,2 h) |
+| `timeout45` | `kill_ack` (C1) e `restart_consumer` (C7) com session timeout de 45 s, 8 versões, n = 5 | `results/bateria/timeout-45s/` | cerca de 2,0 h (medido: 1,8 h) |
+| `robustez` | C1 a C4 repetidos com a ordem dos blocos sorteada e Kafka e Postgres novos a cada bloco | `results/bateria/robustez/` | cerca de 2,9 h (medido: 2,1 h) |
 
 ```bash
 py benchmark/etapas.py --listar                    # etapas e duração estimada
 py benchmark/etapas.py --etapas verificacao        # suite + geral-a + geral-b + geral-c
 py benchmark/etapas.py --etapas matriz --retomar   # continua uma etapa interrompida
+py benchmark/etapas.py --etapas revisao --sem-graficos   # controle + timeout45 + robustez (grupo próprio, fora de "matriz" e "todas")
+py benchmark/grafico_revisao.py                    # figuras 9 a 12 e a tabela da revisão, em results/bateria/revisao/
 py benchmark/resumo_testes.py                      # só converte os relatórios do Surefire em CSV
 ```
 
@@ -620,14 +625,47 @@ Disponibilidade e recuperação ficam em figuras próprias, e o mapa estrito (qu
 - **Queda da porta de entrada:** a integridade é perfeita em todas as versões, e todas rejeitam cerca de metade dos pedidos durante a queda. Nas V4 a V6b o último pedido leva cerca de 45 s para concluir, contra 7 a 9 s nas V1 a V3. A explicação provável é que, com a outbox, o pedido aceito logo antes da queda fica gravado e só é publicado quando o `order-service` volta ao ar (a inicialização leva cerca de 40 s); nas V1 a V3 ele já tinha saído para o Kafka. Essa explicação não foi isolada em um teste à parte.
 - **Custo da proteção:** a latência com a outbox é maior. Na partição do banco, por exemplo, a mediana vai de 0,3 s (V1 a V3) para 1,1 a 1,9 s (V4 a V6b), e com latência de rede de 6 s para 8 a 9 s, por causa do intervalo de varredura da outbox.
 
+### Revisão do professor: cenário sem falha, session timeout de 45 s e robustez
+
+Três etapas fecharam lacunas apontadas na revisão do artigo (novembro de 2026): **385 repetições, todas válidas e nenhuma com erro**. Dados em `results/bateria/controle-c0/`, `timeout-45s/` e `robustez/`; figuras 9 a 12 e `tabela_revisao.md` em `results/bateria/revisao/` (`py benchmark/grafico_revisao.py`).
+
+**C0, sem falha (figuras 9 e 10).** Sem injetar falha, o custo de cada camada aparece sozinho. Mediana do tempo até o pedido concluir, com 2, 10 e 25 pedidos/s (p95 entre parênteses, a 2 pedidos/s):
+
+| Versão | 2 pedidos/s | 10 pedidos/s | 25 pedidos/s |
+|---|---|---|---|
+| V0 (monólito) | 0,03 s (0,03) | 0,02 s | 0,03 s |
+| V1, V2 e V3 | 0,22 s (0,23) | 0,23 s | 0,12 a 0,13 s |
+| V6 (transações Kafka) | 0,36 s (0,61) | 0,48 s | 0,65 s |
+| V4, V5 e V5b (outbox) | 1,03 a 1,06 s (1,27 a 1,32) | 0,99 a 1,08 s | 1,29 a 1,38 s |
+| V6b (transações e outbox) | 0,93 s (1,25) | 1,17 s | 1,34 s |
+
+- **A outbox é o maior custo** (cerca de 0,8 s a mais na mediana que a V1, por causa do intervalo de varredura do poller), seguida das transações Kafka (0,1 a 0,5 s). V2 e V3 custam o mesmo que a V1. A V0 é uma ordem de grandeza mais rápida porque não passa pelo Kafka.
+- **Vazão:** todas as versões acompanham a carga a 2 pedidos/s (2,0). A 25 pedidos/s, V0 a V3 ficam em 24,0 a 24,3 e as versões com outbox em 21,6 a 21,8; a diferença vem da cauda de latência (o último pedido termina cerca de 1 s depois), não de fila: a latência quase não cresce de 2 para 25 pedidos/s. **O sistema não chegou a saturar nesses níveis**, então a capacidade máxima não foi medida.
+- A latência é a observada pelo cliente, por sondagem (a cada 0,15 s, em paralelo), igual para todas as versões. A resolução é de cerca de 0,15 a 0,3 s: os valores absolutos das V1 a V3 (0,12 a 0,23 s) estão perto do piso da medição, e a diferença para a outbox (cerca de 1 s) é bem maior que ela.
+
+**Session timeout de 45 s (figura 11).** `kill_ack` (C1) e `restart_consumer` (C7) repetidos com o padrão do compose (45 s, heartbeat de 3 s) em vez dos 6 s da bateria, nas V1 a V6b (o monólito não usa Kafka):
+
+- **A integridade não muda.** No `kill_ack`, pedidos com problema (6 s e 45 s): V1 18% e 16%, V2 15% e 14%, V6 13% e 13%; V3, V4, V5, V5b e V6b ficam em 0 nos dois. No restart, todas as versões ficam em 0 nos dois.
+- **O tempo de recuperação muda muito no `kill_ack`:** de 21 a 25 s para 55 a 60 s (cerca de 31 a 36 s a mais), e a mediana da latência vai de 12 a 15 s para 45 a 49 s. O consumer que morreu só perde as partições quando a sessão expira; com 45 s, os pedidos esperam esse tempo.
+- **No restart nada muda** (recuperação de 11 a 13 s nos dois casos). Provável causa: o `docker restart` é gracioso, o consumer avisa que está saindo e o rebalanceamento é imediato, sem esperar a sessão expirar. Essa explicação não foi isolada em um teste à parte.
+
+**Robustez (figura 12).** C1 a C4 (`kill_ack`, `kill_publicacao`, `poison` e `falha_transitoria`), nas 9 versões aplicáveis, repetidos com a **ordem dos 34 blocos sorteada** (semente 7, gravada em `config.json`) e **Kafka e Postgres recriados do zero a cada bloco** (`down -v`). Das 34 células comparadas com a matriz principal, **33 diferem menos de 4 pontos percentuais** (a maior, 3,0, é a V1 no `kill_ack`: 18% e 15%). A exceção é a V6b na falha transitória (5,5% e 10,0%), que conta pedidos na DLQ de uma falha aleatória, com n = 5. Os padrões não mudaram: V1 e V2 duplicam, a V3 perde só quando a falha ocorre entre gravar e publicar, V6 perde, V4, V5, V5b e V6b não perdem sem registro, e o veneno é perdido nas V1 a V4. A única repetição fora do padrão anterior foi 1 de 40 pedidos perdidos na V3 na falha transitória (0,5%): é compatível com o mecanismo (V1 a V4 descartam a mensagem depois de 10 tentativas, o que, com 50% de falha, acontece com cerca de 0,1% dos pedidos), mas não foi confirmada nos logs.
+
+**Invariante "nenhuma reserva sem pagamento".** Em todas as 385 repetições, `reserva_sem_pagamento` foi 0, inclusive nas versões que perdem pedidos (V6) e nas que duplicam (V1 e V2, em que o pagamento e a reserva se duplicam juntos). Vale só para essas rodadas: as 835 repetições anteriores não têm as colunas, e a medida é um mínimo garantido (ver as colunas na seção de métricas).
+
+**Ambiente de execução.** Intel Core i7-8700K a 3,7 GHz (6 núcleos, 12 threads), 15,9 GB de RAM, Windows 10 Pro (build 19045); Docker Desktop 29.6.2 sobre WSL2, com 12 CPUs e 7,7 GB de memória para o Docker, sem limites por container; imagens `eclipse-temurin:21-jre-alpine` (Java 21) e Python 3.14. Cada rodada nova grava esses dados em `maquina`, dentro de seu `config.json`. A matriz principal e a de sensibilidade rodaram na mesma máquina.
+
 ### Limitações
 
 - **N = 5.** Mostra o padrão (cada célula informa em quantas repetições a falha apareceu), mas não sustenta diferenças pequenas nem intervalos de confiança. Os cenários aleatórios (falha passageira) e a latência são os mais sensíveis. Médias como "2,6 perdidos" são médias de 5 repetições.
 - **Janelas amplificadas.** Os ganchos de atraso existem porque o `docker kill` externo leva cerca de 0,9 s para chegar, e a janela natural é de milissegundos (0 de 5 na Fase 3). A bateria mede se a proteção **resiste à falha**, não **com que frequência** ela ocorre. A amplificação é igual em todas as versões.
 - **A métrica principal não conta a DLQ como problema** (a mensagem foi preservada). A figura estrita conta, e ambas estão nos resultados. O mapa mede integridade, e a disponibilidade fica na figura 4.
 - **A V0 não é comparável em tudo:** a arquitetura é síncrona, os ganchos de falha vivem nos serviços Kafka, e a latência dela é o tempo de resposta, não o tempo até concluir. As duas linhas de queda são, para ela, o mesmo teste.
-- **Repetições não independentes.** Rodam no mesmo sistema, sem reiniciar entre elas. O aquecimento reduz o efeito da JVM "fria", mas não o elimina.
+- **Repetições não independentes.** Rodam no mesmo sistema, sem reiniciar entre elas, e os blocos seguem uma ordem fixa. O aquecimento reduz o efeito da JVM "fria", mas não o elimina. A etapa `robustez` testou o efeito da ordem e do estado do ambiente em C1 a C4 (34 blocos, com ordem sorteada e Kafka e Postgres novos a cada bloco) e não encontrou mudança de padrão; os cenários de infraestrutura não foram repetidos assim, e dentro de um bloco as repetições continuam em sequência, no mesmo ambiente.
+- **Session timeout de 6 s.** A bateria usa 6 s (o padrão do compose é 45 s) para a reentrega ser rápida. A etapa `timeout45` repetiu C1 e C7 com 45 s: a integridade não muda, e só o tempo de recuperação do `kill_ack` cresce (de 21 a 25 s para 55 a 60 s). Os demais cenários não foram repetidos com 45 s.
 - **A leitura estrita conta os cancelados** como não concluídos: cancelar dá estado final, mas o pedido não conclui com sucesso.
-- **Máquina única e carga pequena** (2 a 5 pedidos por segundo): vale a comparação entre versões, não os valores absolutos.
+- **Máquina única e carga pequena** (2 a 5 pedidos por segundo nos cenários com falha; 2 a 25 no controle sem falha, sem chegar a saturar): vale a comparação entre versões, não os valores absolutos. A capacidade máxima de cada versão não foi medida.
+- **Invariante reserva × pagamento só nas rodadas novas** (385 repetições), e como valor mínimo garantido, porque o estoque não guarda a reserva por pedido.
+- **A latência do controle é medida por sondagem** (resolução de cerca de 0,15 a 0,3 s), o que pesa nos valores baixos (V0 a V3).
 - O gerador de carga é um script Python (não k6), e a "auditoria" é feita por consultas ao banco, não por uma tabela de observação à parte.
 - **Perfil rápido:** o `--perfil rapido` (V1 a V5, 3 repetições, cerca de 1 h) continua disponível para checagens semanais; seus dados antigos ficam em `results/bateria/rapido-*`.
