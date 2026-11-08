@@ -12,7 +12,11 @@ Etapas:
     geral-c        teste geral C: cenários de infraestrutura nas V2, V3 e V4, 1 repetição
     matriz         matriz completa: 11 cenários, 9 versões, n = 5
     sensibilidade  matriz de sensibilidade: 11 cenários, 9 versões, n = 5
-Grupos: verificacao (suite, geral-a, geral-b, geral-c), matriz (matriz, sensibilidade) e todas.
+    controle       C0: sem falha, 3 níveis de carga, 9 versões, n = 5          (revisão do professor)
+    timeout45      C1 e C7 com session timeout de 45 s, 8 versões, n = 5       (revisão do professor)
+    robustez       C1 a C4 com ordem sorteada e ambiente novo a cada bloco     (revisão do professor)
+Grupos: verificacao (suite, geral-a, geral-b, geral-c), matriz (matriz, sensibilidade), revisao (controle, timeout45,
+robustez) e todas (só as etapas originais).
 
 Exemplos:
     py benchmark/etapas.py --listar                         # mostra as etapas e a duração estimada
@@ -58,9 +62,19 @@ ETAPAS = {
     "sensibilidade": dict(tipo="bateria", pasta="results/bateria/matriz-sensibilidade",
                           args=["--perfil", "sensibilidade"],
                           descricao="matriz de sensibilidade: 11 cenários, 9 versões, n = 5"),
+    # ---- revisão do professor (novembro de 2026): cada etapa fecha uma lacuna apontada no artigo
+    "controle": dict(tipo="bateria", pasta="results/bateria/controle-c0", args=["--perfil", "controle"],
+                     descricao="C0: sem falha, 3 níveis de carga (2, 10 e 25 pedidos/s), 9 versões, n = 5"),
+    "timeout45": dict(tipo="bateria", pasta="results/bateria/timeout-45s", args=["--perfil", "timeout45"],
+                      descricao="C1 e C7 com session timeout de 45 s, 8 versões (sem o monólito), n = 5"),
+    "robustez": dict(tipo="bateria", pasta="results/bateria/robustez",
+                     args=["--perfil", "completo", "--cenarios", "kill_ack", "kill_publicacao", "poison",
+                           "falha_transitoria", "--embaralhar", "--semente-ordem", "7", "--ambiente-novo"],
+                     descricao="robustez: C1 a C4 repetidos com ordem sorteada e Kafka/Postgres novos a cada bloco"),
 }
 GRUPOS = {"verificacao": ["suite", "geral-a", "geral-b", "geral-c"], "matriz": ["matriz", "sensibilidade"],
-          "todas": ["suite", "geral-a", "geral-b", "geral-c", "matriz", "sensibilidade"]}
+          "todas": ["suite", "geral-a", "geral-b", "geral-c", "matriz", "sensibilidade"],
+          "revisao": ["controle", "timeout45", "robustez"]}
 
 
 def log(msg):

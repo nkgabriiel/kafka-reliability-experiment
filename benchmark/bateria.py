@@ -13,6 +13,7 @@ import argparse
 import csv
 import json
 import os
+import platform
 import random
 import re
 import statistics
@@ -24,6 +25,7 @@ import urllib.error
 import urllib.request
 import uuid
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -148,11 +150,39 @@ for _r in (1, 5, 9):
         versoes=["v5", "v6"])
     VALIDADE[f"retry_{_r}"] = "retentativa"
 
+# ---- revisão do professor (novembro de 2026)
+# C0: cenário de controle, SEM falha injetada, em três níveis de carga (pedidos/s). Mede o custo de cada camada
+# (mediana, p95 e vazão) sem a recuperação de falha misturada. A latência é a observada pelo cliente, por sondagem
+# (a cada `sondagem` s, em paralelo), igual para todas as versões; o valor absoluto tem resolução de ~0,15 a 0,3 s.
+NIVEIS_C0 = ((2, 60), (10, 150), (25, 250))         # (pedidos por segundo, pedidos na repetição)
+CONTROLE = []
+for _taxa, _n in NIVEIS_C0:
+    CENARIOS[f"controle_{_taxa}"] = dict(
+        descricao=f"controle sem falha, {_taxa} pedidos/s ({_n} pedidos)",
+        env={}, pedidos=_n, taxa=_taxa, espera_max=60, sondagem=0.15)
+    CONTROLE.append(f"controle_{_taxa}")
+
+# Session timeout de 45 s (o padrão do compose; a bateria usa 6 s). Mesmos cenários C1 (kill_ack) e C7
+# (restart_consumer) da matriz principal, com as esperas aumentadas: a reentrega só ocorre depois que a sessão do
+# consumer que morreu expira. O heartbeat volta ao padrão do Kafka (3 s). O monólito não usa Kafka e fica de fora.
+TIMEOUT_45 = {"SESSION_TIMEOUT_MS": "45000", "HEARTBEAT_MS": "3000"}
+CENARIOS["kill_ack_t45"] = dict(
+    descricao="queda do pagamento na janela do ack, com session timeout de 45 s",
+    env=dict(ATRASO_ACK_MS="2000", **TIMEOUT_45), pedidos=20, taxa=2, espera_max=110, espera_pos=70,
+    acao=dict(tipo="kill", alvo="payment-service", em=5.0))
+VALIDADE["kill_ack_t45"] = "em_voo"
+JANELA_MS["kill_ack_t45"] = 2000
+CENARIOS["restart_consumer_t45"] = dict(
+    descricao="restart do consumer de pagamento, com session timeout de 45 s",
+    env=dict(TIMEOUT_45), pedidos=30, taxa=3, espera_max=90, espera_pos=45,
+    acao=dict(tipo="restart", alvo="payment-service", em=5.0))
+TIMEOUT45 = ["kill_ack_t45", "restart_consumer_t45"]
+
 # V0 (monólito, controle): um único serviço síncrono, sem Kafka, no schema public. Só rodam os cenários que
 # fazem sentido sem broker, e a queda do "pagamento" vira a queda do próprio monólito.
 URL_MONOLITO = "http://localhost:8090/pedidos"
 CENARIOS_V0 = ["kill_ack", "kill_publicacao", "queda_banco", "restart_consumer", "queda_pedidos",
-               "kill_ack_janela_0", "kill_ack_janela_200", "kill_ack_janela_400", "kill_ack_janela_800"]
+               "kill_ack_janela_0", "kill_ack_janela_200", "kill_ack_janela_400", "kill_ack_janela_800", *CONTROLE]
 TABELAS_V0 = dict(pedido="public.pedido", pagamento="public.pagamento", estoque="public.estoque",
                   item="public.item_pedido")
 TABELAS = dict(pedido="pedido.pedido", pagamento="pagamento.pagamento", estoque="estoque.estoque",
@@ -179,15 +209,20 @@ VERSOES_DO_PERFIL = {
     "rapido": ["v1", "v2", "v3", "v4", "v5"],
     "completo": ["v0", "v1", "v2", "v3", "v4", "v5", "v5b", "v6", "v6b"],
     "sensibilidade": ["v0", "v1", "v2", "v3", "v4", "v5", "v5b", "v6", "v6b"],
+    "controle": ["v0", "v1", "v2", "v3", "v4", "v5", "v5b", "v6", "v6b"],
+    "timeout45": ["v1", "v2", "v3", "v4", "v5", "v5b", "v6", "v6b"],
 }
 PERFIS = {
     "rapido": dict(cenarios=["kill_ack", "kill_publicacao", "poison", "falha_transitoria"], repeticoes=3),
     "completo": dict(cenarios=PRINCIPAIS, repeticoes=5),
     "sensibilidade": dict(cenarios=SENSIBILIDADE, repeticoes=5),
+    "controle": dict(cenarios=CONTROLE, repeticoes=5),
+    "timeout45": dict(cenarios=TIMEOUT45, repeticoes=5),
 }
+SEGUNDOS_AMBIENTE_NOVO = 75   # custo estimado de derrubar e subir Kafka, Postgres e Toxiproxy do zero a cada bloco
 
 
-def estimar_horas(versoes, cenarios, repeticoes):
+def estimar_horas(versoes, cenarios, repeticoes, ambiente_novo=False):
     """Estimativa grosseira (calibrada com as rodadas anteriores) do tempo da bateria, em horas."""
     total = 0.0
     for v in versoes:
@@ -202,6 +237,8 @@ def estimar_horas(versoes, cenarios, repeticoes):
             else:
                 por_rep = emissao + 8
             total += 45 + repeticoes * (por_rep + ASSENTAR + 10)     # 45 s para recriar os serviços de cada combinação
+            if ambiente_novo:
+                total += SEGUNDOS_AMBIENTE_NOVO
     return total / 3600
 
 
@@ -508,6 +545,12 @@ def repeticao(versao, nome, numero):
     instante = instante_da_falha(nome, numero, acao["em"]) if acao else None
     acao_inicio_abs = None
     t_morte = None
+    sondagem = cfg.get("sondagem", 0.4)
+    pool = ThreadPoolExecutor(max_workers=8) if "sondagem" in cfg else None     # só o controle (C0) sonda em paralelo
+
+    def checar(pid):
+        """(id, instante em que o pedido apareceu concluído ou None); o instante é tomado na própria consulta."""
+        return pid, (time.monotonic() if status_do_pedido(versao, pid) == "CONCLUIDO" else None)
 
     def rodar_acao():
         nonlocal acao_fim, t_morte
@@ -538,9 +581,14 @@ def repeticao(versao, nome, numero):
             thread_acao = threading.Thread(target=rodar_acao)
             thread_acao.start()
 
-        for pid, p in pedidos.items():
-            if p["concluido_em"] is None and status_do_pedido(versao, pid) == "CONCLUIDO":
-                p["concluido_em"] = time.monotonic()
+        if pool:
+            for pid, quando in pool.map(checar, [pid for pid, p in pedidos.items() if p["concluido_em"] is None]):
+                if quando:
+                    pedidos[pid]["concluido_em"] = quando
+        else:
+            for pid, p in pedidos.items():
+                if p["concluido_em"] is None and status_do_pedido(versao, pid) == "CONCLUIDO":
+                    p["concluido_em"] = time.monotonic()
 
         agora = time.monotonic() - inicio
         if fim_emissao is not None:
@@ -548,8 +596,10 @@ def repeticao(versao, nome, numero):
             acao_ok = not acao or (acao_fim is not None and agora >= acao_fim + cfg["espera_pos"])
             if (normais_ok and acao_ok) or agora >= fim_emissao + cfg["espera_max"]:
                 break
-        time.sleep(0.4)
+        time.sleep(sondagem)
 
+    if pool:
+        pool.shutdown()
     if thread_acao:
         thread_acao.join()
     time.sleep(ASSENTAR)
@@ -565,8 +615,17 @@ def repeticao(versao, nome, numero):
     concluidos_do_produto = int(sql(
         f"SELECT COUNT(DISTINCT p.id) FROM {tab['pedido']} p JOIN {tab['item']} i ON i.pedido_id = p.id "
         f"WHERE i.produto_id = '{produto}' AND p.status = 'CONCLUIDO'")[0][0])
+    # invariante "nenhuma reserva de estoque sem pagamento aprovado": o estoque não guarda a reserva por pedido, então
+    # compara-se o total reservado deste produto com o total de pagamentos APROVADOS dos pedidos deste produto (os
+    # registros, não os pedidos distintos: uma duplicação que repete pagamento e reserva não é reserva sem pagamento).
+    # Se reservou mais do que foi pago, houve reserva sem pagamento (valor mínimo garantido: uma reserva a menos em
+    # outro pedido poderia mascarar uma).
+    aprovados_do_produto = int(sql(
+        f"SELECT COUNT(*) FROM {tab['pagamento']} pg WHERE pg.status = 'APROVADO' AND pg.pedido_id IN "
+        f"(SELECT i.pedido_id FROM {tab['item']} i WHERE i.produto_id = '{produto}')")[0][0])
+    reservas = ESTOQUE_INICIAL - estoque_final
 
-    concluidos = sum(1 for i in ids if status.get(i) == "CONCLUIDO")
+    concluidos =sum(1 for i in ids if status.get(i) == "CONCLUIDO")
     perdidos = sum(1 for i in ids if status.get(i) not in ("CONCLUIDO", "CANCELADO"))
     # nos cenários da bateria não há cancelamento de negócio (estoque sobra, pagamento abaixo do limite): todo
     # CANCELADO é falha técnica tratada (V5b). Terminal, mas o pedido não concluiu com sucesso.
@@ -588,6 +647,12 @@ def repeticao(versao, nome, numero):
     def pct(valores, q):
         return round(valores[min(len(valores) - 1, int(q * len(valores)))], 2) if valores else ""
 
+    # vazão: pedidos concluídos por segundo, do primeiro pedido enviado ao último concluído; oferta: a taxa que a
+    # bateria de fato conseguiu enviar (se ficar abaixo da nominal, o próprio cliente saturou)
+    posts = [p["t_post"] for p in pedidos.values()]
+    vazao = round(concluidos / (ultimo - min(posts)), 2) if ultimo and posts and ultimo > min(posts) else ""
+    oferta = round((len(posts) - 1) / (max(posts) - min(posts)), 2) if len(posts) > 1 and max(posts) > min(posts) else ""
+
     return dict(
         versao=versao, cenario=nome, repeticao=numero, pedidos=len(ids), criacao_falhou=criacao_falhou,
         concluidos=concluidos,
@@ -596,6 +661,9 @@ def repeticao(versao, nome, numero):
         lat_p50_s=pct(latencias, 0.5), lat_p95_s=pct(latencias, 0.95),
         lat_max_s=round(latencias[-1], 2) if latencias else "",
         tempo_total_s=round(ultimo - inicio, 2) if ultimo else "",
+        vazao_pedidos_s=vazao, oferta_pedidos_s=oferta,
+        reservas=reservas, pagamentos_aprovados=aprovados_do_produto,
+        reserva_sem_pagamento=max(0, reservas - aprovados_do_produto),
         falha_em_s=round(instante, 2) if instante else "", recuperacao_s=recuperacao,
         sinal_falha=sinal, valida="sim" if valida else "nao",
         inicio=datetime.now().isoformat(timespec="seconds"),
@@ -606,7 +674,35 @@ def repeticao(versao, nome, numero):
 
 COLUNAS = ["versao", "cenario", "repeticao", "pedidos", "criacao_falhou", "concluidos", "perdidos", "cancelados", "duplicados",
            "pagamentos_extra", "estoque_extra", "dlq", "lat_p50_s", "lat_p95_s", "lat_max_s",
-           "tempo_total_s", "falha_em_s", "recuperacao_s", "sinal_falha", "valida", "tentativas", "inicio", "erro"]
+           "tempo_total_s", "falha_em_s", "recuperacao_s", "sinal_falha", "valida", "tentativas", "inicio", "erro",
+           "vazao_pedidos_s", "oferta_pedidos_s", "reservas", "pagamentos_aprovados", "reserva_sem_pagamento"]
+
+
+def powershell(comando):
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", comando], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=30)
+    return r.stdout.strip()
+
+
+def coletar_maquina():
+    """Hardware e software da máquina que rodou a bateria (para o artigo e para a reprodução). Cada item é tentado
+    separadamente: o que não puder ser lido fica de fora, sem derrubar a bateria."""
+    info = dict(sistema=platform.platform(), python=platform.python_version(), cpus_logicas=os.cpu_count())
+    try:
+        if os.name == "nt":
+            info["processador"] = powershell("(Get-CimInstance Win32_Processor | Select-Object -First 1).Name")
+            info["nucleos_fisicos"] = int(powershell("(Get-CimInstance Win32_Processor | Measure-Object NumberOfCores -Sum).Sum"))
+            info["ram_gb"] = round(int(powershell("(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory")) / 2**30, 1)
+    except Exception as e:  # noqa: BLE001
+        info["erro_hardware"] = str(e)[:100]
+    try:
+        d = json.loads(executar(["docker", "info", "--format", "{{json .}}"]).stdout)
+        info["docker"] = dict(versao=d.get("ServerVersion"), cpus=d.get("NCPU"),
+                              memoria_gb=round(d.get("MemTotal", 0) / 2**30, 2), kernel=d.get("KernelVersion"),
+                              so=d.get("OperatingSystem"))
+    except Exception as e:  # noqa: BLE001
+        info["erro_docker"] = str(e)[:100]
+    return info
 
 
 def main():
@@ -628,6 +724,11 @@ def main():
     ap.add_argument("--semente", type=int, default=SEMENTE, help="semente do sorteio do instante da falha")
     ap.add_argument("--retomar", action="store_true",
                     help="continua uma rodada interrompida: exige --saida apontando para a pasta existente")
+    ap.add_argument("--embaralhar", action="store_true",
+                    help="sorteia a ordem dos blocos (versão x cenário) em vez de seguir a ordem fixa")
+    ap.add_argument("--semente-ordem", type=int, default=7, help="semente do sorteio da ordem dos blocos")
+    ap.add_argument("--ambiente-novo", action="store_true",
+                    help="antes de cada bloco, derruba tudo (com volumes) e sobe Kafka e Postgres do zero")
     a = ap.parse_args()
     a.versoes = a.versoes or VERSOES_DO_PERFIL[a.perfil]
     USAR_SORTEIO = not a.instante_fixo
@@ -638,7 +739,7 @@ def main():
     repeticoes = a.repeticoes or perfil["repeticoes"]
     if a.estimar:
         print(f"{a.perfil}: {len(cenarios)} cenários x {len(a.versoes)} versões x {repeticoes} repetições "
-              f"= cerca de {estimar_horas(a.versoes, cenarios, repeticoes):.1f} h")
+              f"= cerca de {estimar_horas(a.versoes, cenarios, repeticoes, a.ambiente_novo):.1f} h")
         return
     if a.retomar and not a.saida:
         ap.error("--retomar exige --saida com a pasta da rodada interrompida")
@@ -649,12 +750,29 @@ def main():
         ap.error(f"{caminho} já existe e seria sobrescrito: use --retomar para continuar essa rodada "
                  "ou escolha outra pasta em --saida (dados brutos não se apagam)")
     retomando = a.retomar and caminho.exists()
+
+    # blocos (versão x cenário) aplicáveis, na ordem fixa ou sorteada (a ordem sorteada é reproduzível pela semente)
+    blocos = []
+    for versao in a.versoes:
+        for cenario in cenarios:
+            if versao == "v0" and cenario not in CENARIOS_V0:
+                log(f"=== v0 / {cenario}: não se aplica ao monólito (sem Kafka), pulando")
+            elif "versoes" in CENARIOS[cenario] and versao not in CENARIOS[cenario]["versoes"]:
+                log(f"=== {versao} / {cenario}: só vale para {CENARIOS[cenario]['versoes']}, pulando")
+            else:
+                blocos.append((versao, cenario))
+    if a.embaralhar:
+        random.Random(a.semente_ordem).shuffle(blocos)
+
     if not retomando:
         (saida / "config.json").write_text(json.dumps(dict(
             perfil=a.perfil, versoes=a.versoes, cenarios={c: CENARIOS[c] for c in cenarios},
             repeticoes=repeticoes, ambiente_base=AMBIENTE_BASE, estoque_inicial=ESTOQUE_INICIAL,
             aquecimento=AQUECIMENTO, tentativas_erro=TENTATIVAS_ERRO, tentativas_validade=TENTATIVAS_VALIDADE,
-            sorteio_do_instante=USAR_SORTEIO, semente=SEMENTE, jitter_s=JITTER_ACAO), indent=2, ensure_ascii=False), encoding="utf-8")
+            sorteio_do_instante=USAR_SORTEIO, semente=SEMENTE, jitter_s=JITTER_ACAO,
+            ordem_embaralhada=a.embaralhar, semente_ordem=a.semente_ordem if a.embaralhar else None,
+            ambiente_novo_por_bloco=a.ambiente_novo, ordem_dos_blocos=[f"{v}/{c}" for v, c in blocos],
+            maquina=coletar_maquina()), indent=2, ensure_ascii=False), encoding="utf-8")
     feitos = carregar_feitos(caminho) if retomando else set()
     log(f"saída: {saida}" + (f" (retomando: {len(feitos)} repetições já concluídas)" if retomando else ""))
 
@@ -667,31 +785,30 @@ def main():
         escritor = csv.DictWriter(f, fieldnames=COLUNAS, restval="")
         if not retomando:
             escritor.writeheader()
-        for versao in a.versoes:
-            for cenario in cenarios:
-                if versao == "v0" and cenario not in CENARIOS_V0:
-                    log(f"=== v0 / {cenario}: não se aplica ao monólito (sem Kafka), pulando")
+        for indice, (versao, cenario) in enumerate(blocos, 1):
+            faltam = [n for n in range(1, repeticoes + 1) if (versao, cenario, n) not in feitos]
+            if not faltam:
+                log(f"=== [{indice}/{len(blocos)}] {versao} / {cenario}: já concluído, pulando")
+                continue
+            log(f"=== [{indice}/{len(blocos)}] {versao} / {cenario}: {CENARIOS[cenario]['descricao']}")
+            if a.ambiente_novo:
+                log("    ambiente novo: derrubando tudo (com volumes) e subindo Kafka e Postgres do zero")
+                executar(COMPOSE + ["--profile", "v0", "down", "-v"], check=False)
+                subir_infra()
+            recriar_servicos(versao, cenario)
+            for n in faltam:
+                linha = repeticao_segura(versao, cenario, n)
+                escritor.writerow(linha)
+                f.flush()
+                if linha.get("erro"):
+                    log(f"    rep {n}/{repeticoes}: ERRO registrado ({linha['erro']})")
                     continue
-                if "versoes" in CENARIOS[cenario] and versao not in CENARIOS[cenario]["versoes"]:
-                    log(f"=== {versao} / {cenario}: só vale para {CENARIOS[cenario]['versoes']}, pulando")
-                    continue
-                faltam = [n for n in range(1, repeticoes + 1) if (versao, cenario, n) not in feitos]
-                if not faltam:
-                    log(f"=== {versao} / {cenario}: já concluído, pulando")
-                    continue
-                log(f"=== {versao} / {cenario}: {CENARIOS[cenario]['descricao']}")
-                recriar_servicos(versao, cenario)
-                for n in faltam:
-                    linha = repeticao_segura(versao, cenario, n)
-                    escritor.writerow(linha)
-                    f.flush()
-                    if linha.get("erro"):
-                        log(f"    rep {n}/{repeticoes}: ERRO registrado ({linha['erro']})")
-                        continue
-                    log(f"    rep {n}/{repeticoes}: concluidos={linha['concluidos']}/{linha['pedidos']} "
-                        f"criacao_falhou={linha['criacao_falhou']} perdidos={linha['perdidos']} cancelados={linha['cancelados']} "
-                        f"duplicados={linha['duplicados']} estoque_extra={linha['estoque_extra']} "
-                        f"dlq={linha['dlq']} p95={linha['lat_p95_s']}s valida={linha['valida']} sinal={linha['sinal_falha']}")
+                log(f"    rep {n}/{repeticoes}: concluidos={linha['concluidos']}/{linha['pedidos']} "
+                    f"criacao_falhou={linha['criacao_falhou']} perdidos={linha['perdidos']} cancelados={linha['cancelados']} "
+                    f"duplicados={linha['duplicados']} estoque_extra={linha['estoque_extra']} "
+                    f"reserva_sem_pagamento={linha['reserva_sem_pagamento']} "
+                    f"dlq={linha['dlq']} p50={linha['lat_p50_s']}s p95={linha['lat_p95_s']}s "
+                    f"vazao={linha['vazao_pedidos_s']}/s valida={linha['valida']} sinal={linha['sinal_falha']}")
     if not a.manter:
         executar(COMPOSE + ["--profile", "v0", "down", "-v"], check=False)
     log(f"concluído: {caminho}")
