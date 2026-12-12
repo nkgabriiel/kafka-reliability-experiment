@@ -3,6 +3,7 @@ package br.com.gabriel.pedidoeventos.order_service.kafka;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.common.TopicPartition;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
@@ -46,14 +47,25 @@ public class ErroConsumoConfig {
         handler.setRetryListeners(new RetryListener() {
             @Override
             public void failedDelivery(ConsumerRecord<?, ?> registro, Exception erro, int tentativa) {
-                log.warn("Tentativa {} falhou para {}-{}@{}: {}", tentativa,
-                        registro.topic(), registro.partition(), registro.offset(), erro.getMessage());
+                // a chave da mensagem é o pedidoId (rerodada, M7)
+                MDC.put("pedidoId", String.valueOf(registro.key()));
+                try {
+                    log.warn("Tentativa {} falhou para {}-{}@{}: {}", tentativa,
+                            registro.topic(), registro.partition(), registro.offset(), erro.getMessage());
+                } finally {
+                    MDC.remove("pedidoId");
+                }
             }
 
             @Override
             public void recovered(ConsumerRecord<?, ?> registro, Exception erro) {
-                log.error("Tentativas esgotadas para {}-{}@{}, enviado para {}.dlq",
-                        registro.topic(), registro.partition(), registro.offset(), registro.topic());
+                MDC.put("pedidoId", String.valueOf(registro.key()));
+                try {
+                    log.error("Tentativas esgotadas para {}-{}@{}, enviado para {}.dlq",
+                            registro.topic(), registro.partition(), registro.offset(), registro.topic());
+                } finally {
+                    MDC.remove("pedidoId");
+                }
             }
         });
         return handler;

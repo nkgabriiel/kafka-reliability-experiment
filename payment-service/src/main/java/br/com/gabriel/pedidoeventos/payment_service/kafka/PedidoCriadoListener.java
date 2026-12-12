@@ -55,6 +55,10 @@ public class PedidoCriadoListener {
             }
 
             confirmar(ack);
+        } catch (RuntimeException e) {
+            // rerodada (M7): a tentativa que falhou fica no log com o pedido; a exceção segue para o error handler
+            log.warn("Falha ao processar o pagamento: {}", e.getMessage());
+            throw e;
         } finally {
             MDC.remove("pedidoId");
         }

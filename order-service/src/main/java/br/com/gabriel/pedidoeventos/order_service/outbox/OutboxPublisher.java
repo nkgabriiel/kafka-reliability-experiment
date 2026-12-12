@@ -41,26 +41,32 @@ public class OutboxPublisher {
     public void publicarPendentes() {
         List<OutboxEvent> pendentes = repository.findTop50ByEnviadoEmIsNullOrderByCriadoEmAsc();
         for (OutboxEvent outbox : pendentes) {
-            // para experimentos: o evento só fica elegível depois da idade configurada (os pendentes vêm do mais antigo)
-            if (atrasoPublicacaoMs > 0 && outbox.getCriadoEm().plusMillis(atrasoPublicacaoMs).isAfter(Instant.now())) {
-                break;
-            }
+            // a chave do evento é o pedidoId: as linhas de log do poller levam o pedido (rerodada, M7)
+            MDC.put("pedidoId", outbox.getChave());
             try {
-                Object evento = MAPPER.readValue(outbox.getPayload(), Class.forName(outbox.getTipo()));
-                // espera a confirmação do broker antes de marcar como enviado
-                kafkaTemplate.send(outbox.getTopico(), outbox.getChave(), evento)
-                        .get(TIMEOUT_CONFIRMACAO_SEGUNDOS, TimeUnit.SECONDS);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return;
-            } catch (Exception e) {
-                // para o lote aqui para não publicar fora de ordem; o próximo ciclo tenta de novo
-                log.warn("Falha ao publicar evento {} da outbox, tentando no próximo ciclo: {}",
-                        outbox.getId(), e.toString());
-                return;
+                // para experimentos: o evento só fica elegível depois da idade configurada (os pendentes vêm do mais antigo)
+                if (atrasoPublicacaoMs > 0 && outbox.getCriadoEm().plusMillis(atrasoPublicacaoMs).isAfter(Instant.now())) {
+                    break;
+                }
+                try {
+                    Object evento = MAPPER.readValue(outbox.getPayload(), Class.forName(outbox.getTipo()));
+                    // espera a confirmação do broker antes de marcar como enviado
+                    kafkaTemplate.send(outbox.getTopico(), outbox.getChave(), evento)
+                            .get(TIMEOUT_CONFIRMACAO_SEGUNDOS, TimeUnit.SECONDS);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                } catch (Exception e) {
+                    // para o lote aqui para não publicar fora de ordem; o próximo ciclo tenta de novo
+                    log.warn("Falha ao publicar evento {} da outbox, tentando no próximo ciclo: {}",
+                            outbox.getId(), e.toString());
+                    return;
+                }
+                outbox.setEnviadoEm(Instant.now());
+                log.info("Evento {} publicado em {} a partir da outbox", outbox.getId(), outbox.getTopico());
+            } finally {
+                MDC.remove("pedidoId");
             }
-            outbox.setEnviadoEm(Instant.now());
-            log.info("Evento {} publicado em {} a partir da outbox", outbox.getId(), outbox.getTopico());
         }
     }
 }

@@ -45,12 +45,14 @@ public class PagamentoService {
         // inteira, inclusive o registro do eventId, é desfeita e cada tentativa recomeça limpa
         if (!produtoEnvenenado.isBlank()
                 && evento.itens().stream().anyMatch(item -> item.produtoId().toString().equals(produtoEnvenenado))) {
-            throw new IllegalStateException("Falha simulada: pedido contém o produto envenenado " + produtoEnvenenado);
+            throw new IllegalStateException("Falha simulada: pedido " + evento.pedidoId()
+                    + " contém o produto envenenado " + produtoEnvenenado);
         }
 
         // falha transitória simulada (FAILURE_RATE): cada chamada sorteia de novo, então uma nova tentativa pode passar
         if (taxaFalhaPercentual > 0 && ThreadLocalRandom.current().nextDouble() * 100 < taxaFalhaPercentual) {
-            throw new IllegalStateException("Falha aleatória simulada (FAILURE_RATE=" + taxaFalhaPercentual + "%)");
+            throw new IllegalStateException("Falha aleatória simulada (FAILURE_RATE=" + taxaFalhaPercentual
+                    + "%) no pedido " + evento.pedidoId());
         }
 
         ResultadoPagamento resultado = pagamentoMockService.processar(evento.valorTotal());
