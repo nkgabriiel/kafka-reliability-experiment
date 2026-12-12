@@ -71,10 +71,29 @@ ETAPAS = {
                      args=["--perfil", "completo", "--cenarios", "kill_ack", "kill_publicacao", "poison",
                            "falha_transitoria", "--embaralhar", "--semente-ordem", "7", "--ambiente-novo"],
                      descricao="robustez: C1 a C4 repetidos com ordem sorteada e Kafka/Postgres novos a cada bloco"),
+    # ---- rerodada para a revisão da banca (dezembro de 2026, máquina nova): saídas em results/rerodada/
+    "suite-antes": dict(tipo="suite", pasta="results/rerodada/suite-antes", estimativa="cerca de 7 min",
+                        descricao="suíte de integração no código da v-final-2, antes das mudanças da rerodada"),
+    "suite-depois": dict(tipo="suite", pasta="results/rerodada/suite-depois", estimativa="cerca de 7 min",
+                         descricao="suíte de integração depois das mudanças da rerodada (variáveis novas ausentes)"),
+    "r0-calibracao": dict(tipo="bateria", pasta="results/rerodada/calibracao",
+                          args=["--perfil", "completo", "--versoes", "v1", "v3", "v4", "v6b",
+                                "--cenarios", "kill_ack", "kill_publicacao", "--repeticoes", "5", "--logs"],
+                          descricao="R0: calibração entre máquinas, C1 e C2 nas V1, V3, V4 e V6b, n = 5"),
+    "r1-controle": dict(tipo="bateria", pasta="results/rerodada/controle-c0",
+                        args=["--perfil", "controle", "--repeticoes", "10", "--repeticoes-cenario", "controle_2=20",
+                              "--logs"],
+                        descricao="R1: C0 sem falha, 9 versões, n = 20 (2 pedidos/s) e 10 (10 e 25 pedidos/s)"),
+    "r4-anomalias": dict(tipo="bateria", pasta="results/rerodada/anomalias",
+                         args=["--perfil", "completo", "--versoes", "v2", "v3", "v6", "--cenarios",
+                               "kill_publicacao_obs120", "falha_transitoria_obs120", "retry_9_obs120",
+                               "--repeticoes", "10", "--logs"],
+                         descricao="R4: casos anômalos (V2 em C2, V3 em C4, V6 em retry_9) com 120 s, n = 10"),
 }
 GRUPOS = {"verificacao": ["suite", "geral-a", "geral-b", "geral-c"], "matriz": ["matriz", "sensibilidade"],
           "todas": ["suite", "geral-a", "geral-b", "geral-c", "matriz", "sensibilidade"],
-          "revisao": ["controle", "timeout45", "robustez"]}
+          "revisao": ["controle", "timeout45", "robustez"],
+          "sessao1": ["r0-calibracao", "r1-controle", "r4-anomalias"]}
 
 
 def log(msg):
