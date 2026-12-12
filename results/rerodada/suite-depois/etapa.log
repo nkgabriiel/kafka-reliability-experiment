@@ -1,0 +1,1369 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------< br.com.gabriel.pedidoeventos:integration-tests >-----------
+[INFO] Building integration-tests 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ integration-tests ---
+[INFO] skip non existing resourceDirectory C:\Users\PC\Desktop\Projetos\kafka-reliability-experiment\integration-tests\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ integration-tests ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ integration-tests ---
+[INFO] skip non existing resourceDirectory C:\Users\PC\Desktop\Projetos\kafka-reliability-experiment\integration-tests\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ integration-tests ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ integration-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.gabriel.pedidoeventos.integrationtests.FluxoCompletoIntegrationTest
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is localhost
+[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.9.3
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 7462 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+[main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+[main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+[main] INFO org.testcontainers.DockerClientFactory - ?? Docker server version should be at least 1.6.0
+[main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+[main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 7e143a456a2768ad328b611a6535a8bf5e59dd5dfe51dcf1ec19e09afa4c4846
+[main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.4914385S
+[main] INFO org.testcontainers.containers.ComposeDelegate - Preemptively checking local images for 'postgres:16-alpine', referenced via a compose file or transitive Dockerfile. If not available, it will be pulled.
+[main] INFO org.testcontainers.containers.ComposeDelegate - Preemptively checking local images for 'apache/kafka:3.8.0', referenced via a compose file or transitive Dockerfile. If not available, it will be pulled.
+[main] INFO tc.docker.exe - Local Docker Compose is running command: compose up -d --build
+[Thread-20] INFO tc.docker.exe -  Image n22v5ubgyt7d-payment-service Building 
+[Thread-20] INFO tc.docker.exe -  Image n22v5ubgyt7d-stock-service Building 
+[Thread-20] INFO tc.docker.exe -  Image n22v5ubgyt7d-order-service Building 
+[Thread-19] INFO tc.docker.exe - #1 [internal] load local bake definitions
+[Thread-19] INFO tc.docker.exe - #1 reading from stdin 1.77kB 0.0s done
+[Thread-19] INFO tc.docker.exe - #1 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #2 [order-service internal] load build definition from Dockerfile
+[Thread-19] INFO tc.docker.exe - #2 transferring dockerfile: 387B done
+[Thread-19] INFO tc.docker.exe - #2 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #3 [payment-service internal] load build definition from Dockerfile
+[Thread-19] INFO tc.docker.exe - #3 transferring dockerfile: 387B 0.0s done
+[Thread-19] INFO tc.docker.exe - #3 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #4 [stock-service internal] load build definition from Dockerfile
+[Thread-19] INFO tc.docker.exe - #4 transferring dockerfile: 387B done
+[Thread-19] INFO tc.docker.exe - #4 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #5 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+[Thread-19] INFO tc.docker.exe - #5 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #6 [stock-service internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+[Thread-19] INFO tc.docker.exe - #6 DONE 0.9s
+[Thread-19] INFO tc.docker.exe - #7 [stock-service internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+[Thread-19] INFO tc.docker.exe - #7 DONE 0.9s
+[Thread-19] INFO tc.docker.exe - #8 [order-service internal] load .dockerignore
+[Thread-19] INFO tc.docker.exe - #8 transferring context: 2B done
+[Thread-19] INFO tc.docker.exe - #8 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #9 [stock-service internal] load .dockerignore
+[Thread-19] INFO tc.docker.exe - #9 transferring context: 2B done
+[Thread-19] INFO tc.docker.exe - #9 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #10 [payment-service internal] load .dockerignore
+[Thread-19] INFO tc.docker.exe - #10 transferring context: 2B done
+[Thread-19] INFO tc.docker.exe - #10 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #11 [order-service build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
+[Thread-19] INFO tc.docker.exe - #11 resolve docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 0.0s done
+[Thread-19] INFO tc.docker.exe - #11 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #12 [stock-service stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+[Thread-19] INFO tc.docker.exe - #12 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+[Thread-19] INFO tc.docker.exe - #12 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #13 [order-service internal] load build context
+[Thread-19] INFO tc.docker.exe - #13 transferring context: 23.75kB done
+[Thread-19] INFO tc.docker.exe - #13 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #14 [payment-service internal] load build context
+[Thread-19] INFO tc.docker.exe - #14 transferring context: 23.24kB done
+[Thread-19] INFO tc.docker.exe - #14 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #15 [stock-service internal] load build context
+[Thread-19] INFO tc.docker.exe - #15 transferring context: 15.66kB 0.0s done
+[Thread-19] INFO tc.docker.exe - #15 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #16 [order-service build 3/7] COPY mvnw pom.xml ./
+[Thread-19] INFO tc.docker.exe - #16 CACHED
+[Thread-19] INFO tc.docker.exe - #17 [order-service build 4/7] COPY .mvn .mvn
+[Thread-19] INFO tc.docker.exe - #17 CACHED
+[Thread-19] INFO tc.docker.exe - #18 [order-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-19] INFO tc.docker.exe - #18 CACHED
+[Thread-19] INFO tc.docker.exe - #19 [payment-service build 4/7] COPY .mvn .mvn
+[Thread-19] INFO tc.docker.exe - #19 CACHED
+[Thread-19] INFO tc.docker.exe - #20 [payment-service build 3/7] COPY mvnw pom.xml ./
+[Thread-19] INFO tc.docker.exe - #20 CACHED
+[Thread-19] INFO tc.docker.exe - #21 [payment-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-19] INFO tc.docker.exe - #21 CACHED
+[Thread-19] INFO tc.docker.exe - #22 [payment-service build 2/7] WORKDIR /app
+[Thread-19] INFO tc.docker.exe - #22 CACHED
+[Thread-19] INFO tc.docker.exe - #23 [stock-service build 4/7] COPY .mvn .mvn
+[Thread-19] INFO tc.docker.exe - #23 CACHED
+[Thread-19] INFO tc.docker.exe - #24 [stock-service build 3/7] COPY mvnw pom.xml ./
+[Thread-19] INFO tc.docker.exe - #24 CACHED
+[Thread-19] INFO tc.docker.exe - #25 [stock-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-19] INFO tc.docker.exe - #25 CACHED
+[Thread-19] INFO tc.docker.exe - #26 [stock-service build 6/7] COPY src src
+[Thread-19] INFO tc.docker.exe - #26 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #27 [payment-service build 6/7] COPY src src
+[Thread-19] INFO tc.docker.exe - #27 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #28 [order-service build 6/7] COPY src src
+[Thread-19] INFO tc.docker.exe - #28 DONE 0.1s
+[Thread-19] INFO tc.docker.exe - #29 [stock-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-19] INFO tc.docker.exe - #29 ...
+[Thread-19] INFO tc.docker.exe - #30 [payment-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-19] INFO tc.docker.exe - #30 ...
+[Thread-19] INFO tc.docker.exe - #31 [order-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-19] INFO tc.docker.exe - #31 DONE 9.4s
+[Thread-19] INFO tc.docker.exe - #30 [payment-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-19] INFO tc.docker.exe - #30 DONE 9.4s
+[Thread-19] INFO tc.docker.exe - #29 [stock-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-19] INFO tc.docker.exe - #29 DONE 9.4s
+[Thread-19] INFO tc.docker.exe - #32 [stock-service stage-1 2/3] WORKDIR /app
+[Thread-19] INFO tc.docker.exe - #32 CACHED
+[Thread-19] INFO tc.docker.exe - #33 [stock-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-19] INFO tc.docker.exe - #33 ...
+[Thread-19] INFO tc.docker.exe - #34 [payment-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-19] INFO tc.docker.exe - #34 DONE 0.2s
+[Thread-19] INFO tc.docker.exe - #35 [order-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-19] INFO tc.docker.exe - #35 DONE 0.2s
+[Thread-19] INFO tc.docker.exe - #33 [stock-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-19] INFO tc.docker.exe - #33 DONE 0.2s
+[Thread-19] INFO tc.docker.exe - #36 [stock-service] exporting to image
+[Thread-19] INFO tc.docker.exe - #36 exporting layers
+[Thread-19] INFO tc.docker.exe - #36 exporting layers 1.9s done
+[Thread-19] INFO tc.docker.exe - #36 exporting manifest sha256:9e92368df6e7fea3d9a9d5893c0b8177f987c2cff9f407aba84a9cccca010758 0.0s done
+[Thread-19] INFO tc.docker.exe - #36 exporting config sha256:bf5b35882fe7a07a2719f5ad4ecc02275a8311587c04ee0986e9ca2e82d25b0a 0.0s done
+[Thread-19] INFO tc.docker.exe - #36 exporting attestation manifest sha256:7c459aabe7eb5686b471d4fa1a39e2d2c967ab6ec7cb7558e1ae2fd1e6295605 0.0s done
+[Thread-19] INFO tc.docker.exe - #36 exporting manifest list sha256:e5117bf6c47cea1d2cb8d192ed1e0525c52a97224036bd7d9f493bcd538a9278
+[Thread-19] INFO tc.docker.exe - #36 exporting manifest list sha256:e5117bf6c47cea1d2cb8d192ed1e0525c52a97224036bd7d9f493bcd538a9278 0.0s done
+[Thread-19] INFO tc.docker.exe - #36 naming to docker.io/library/n22v5ubgyt7d-stock-service:latest 0.0s done
+[Thread-19] INFO tc.docker.exe - #36 unpacking to docker.io/library/n22v5ubgyt7d-stock-service:latest
+[Thread-19] INFO tc.docker.exe - #36 unpacking to docker.io/library/n22v5ubgyt7d-stock-service:latest 1.6s done
+[Thread-19] INFO tc.docker.exe - #36 DONE 3.6s
+[Thread-19] INFO tc.docker.exe - #37 [payment-service] exporting to image
+[Thread-19] INFO tc.docker.exe - #37 exporting layers 1.9s done
+[Thread-19] INFO tc.docker.exe - #37 exporting manifest sha256:d2ca75106876c49df4ed4924e541dedf69ae7dc44d84e7982d5857adbdf93cc4 0.0s done
+[Thread-19] INFO tc.docker.exe - #37 exporting config sha256:03a7f6c9ea80b125107128cc4ea541cf79e3c34fccc310c00fd5aa4c285b4b0e 0.0s done
+[Thread-19] INFO tc.docker.exe - #37 exporting attestation manifest sha256:218c6f02b538710153a12cbe8ae18b39140748939882acb945a4ff421dc2799a 0.0s done
+[Thread-19] INFO tc.docker.exe - #37 exporting manifest list sha256:49f6542b9b4d9d6160de534072aba82bb27b990bc32b4f6975220a924a980c06 0.0s done
+[Thread-19] INFO tc.docker.exe - #37 naming to docker.io/library/n22v5ubgyt7d-payment-service:latest done
+[Thread-19] INFO tc.docker.exe - #37 unpacking to docker.io/library/n22v5ubgyt7d-payment-service:latest 1.6s done
+[Thread-19] INFO tc.docker.exe - #37 DONE 3.6s
+[Thread-19] INFO tc.docker.exe - #38 [order-service] exporting to image
+[Thread-19] INFO tc.docker.exe - #38 exporting layers 1.9s done
+[Thread-19] INFO tc.docker.exe - #38 exporting manifest sha256:382cee2a949bb9ee0c1cea459a3f2e56bf3047e144ee4e1c098008c4c4b6230c 0.0s done
+[Thread-19] INFO tc.docker.exe - #38 exporting config sha256:4a1be5748d36f82104fc7a7af68a8bdf1b6e72abfc3bb02af4b6ac64e4ef0fc0 0.0s done
+[Thread-19] INFO tc.docker.exe - #38 exporting attestation manifest sha256:15c3245166362abcd03a6ffd66297121cc8b69d5efabbd099005aa862a72e83e 0.0s done
+[Thread-19] INFO tc.docker.exe - #38 exporting manifest list sha256:d17ab4105ae6982635a0769a53f30a39d7904be0fe360089aba2269ccca28260 0.0s done
+[Thread-19] INFO tc.docker.exe - #38 naming to docker.io/library/n22v5ubgyt7d-order-service:latest done
+[Thread-19] INFO tc.docker.exe - #38 unpacking to docker.io/library/n22v5ubgyt7d-order-service:latest 1.6s done
+[Thread-19] INFO tc.docker.exe - #38 DONE 3.6s
+[Thread-19] INFO tc.docker.exe - #39 [payment-service] resolving provenance for metadata file
+[Thread-19] INFO tc.docker.exe - #39 DONE 0.1s
+[Thread-19] INFO tc.docker.exe - #40 [order-service] resolving provenance for metadata file
+[Thread-19] INFO tc.docker.exe - #40 DONE 0.0s
+[Thread-19] INFO tc.docker.exe - #41 [stock-service] resolving provenance for metadata file
+[Thread-19] INFO tc.docker.exe - #41 DONE 0.0s
+[Thread-20] INFO tc.docker.exe -  Image n22v5ubgyt7d-payment-service Built 
+[Thread-20] INFO tc.docker.exe -  Image n22v5ubgyt7d-stock-service Built 
+[Thread-20] INFO tc.docker.exe -  Image n22v5ubgyt7d-order-service Built 
+[Thread-20] INFO tc.docker.exe -  Network n22v5ubgyt7d_tcc-network Creating 
+[Thread-20] INFO tc.docker.exe -  Volume n22v5ubgyt7d_postgres_data Creating 
+[Thread-20] INFO tc.docker.exe -  Volume n22v5ubgyt7d_postgres_data Creating 
+[Thread-20] INFO tc.docker.exe -  Network n22v5ubgyt7d_tcc-network Creating 
+[Thread-20] INFO tc.docker.exe -  Volume n22v5ubgyt7d_postgres_data Created 
+[Thread-20] INFO tc.docker.exe -  Volume n22v5ubgyt7d_postgres_data Created 
+[Thread-20] INFO tc.docker.exe -  Network n22v5ubgyt7d_tcc-network Created 
+[Thread-20] INFO tc.docker.exe -  Network n22v5ubgyt7d_tcc-network Created 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Creating 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Creating 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Created 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Created 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-stock-service-1 Creating 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-payment-service-1 Creating 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-order-service-1 Creating 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-order-service-1 Created 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-stock-service-1 Created 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-payment-service-1 Created 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Starting 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Starting 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Started 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Waiting 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Started 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Waiting 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Healthy 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Healthy 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-stock-service-1 Starting 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-payment-service-1 Starting 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-order-service-1 Starting 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-stock-service-1 Started 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-payment-service-1 Started 
+[Thread-20] INFO tc.docker.exe -  Container n22v5ubgyt7d-order-service-1 Started 
+[main] INFO tc.docker.exe - Docker Compose has finished running
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Creating container for image: alpine/socat:1.7.4.3-r0
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Container alpine/socat:1.7.4.3-r0 is starting: 52d2494898e522c8950b686bf9f1a53928667bd1d219d9d6e14d4a90cc36767a
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Container alpine/socat:1.7.4.3-r0 started in PT0.8272879S
+[main] INFO tc.docker.exe - Local Docker Compose is running command: compose down -v
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-stock-service-1 Stopping 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-payment-service-1 Stopping 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-order-service-1 Stopping 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-order-service-1 Stopped 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-order-service-1 Removing 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-order-service-1 Removed 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-payment-service-1 Stopped 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-payment-service-1 Removing 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-payment-service-1 Removed 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-stock-service-1 Stopped 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-stock-service-1 Removing 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-stock-service-1 Removed 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Stopping 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Stopping 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Stopped 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Removing 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-postgres-1 Removed 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Stopped 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Removing 
+[Thread-22] INFO tc.docker.exe -  Container n22v5ubgyt7d-kafka-1 Removed 
+[Thread-22] INFO tc.docker.exe -  Volume n22v5ubgyt7d_postgres_data Removing 
+[Thread-22] INFO tc.docker.exe -  Network n22v5ubgyt7d_tcc-network Removing 
+[Thread-22] INFO tc.docker.exe -  Volume n22v5ubgyt7d_postgres_data Removed 
+[Thread-22] INFO tc.docker.exe -  Network n22v5ubgyt7d_tcc-network Removed 
+[main] INFO tc.docker.exe - Docker Compose has finished running
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 47.91 s -- in br.com.gabriel.pedidoeventos.integrationtests.FluxoCompletoIntegrationTest
+[INFO] Running br.com.gabriel.pedidoeventos.integrationtests.IdempotenciaConsumerIntegrationTest
+[main] INFO org.testcontainers.containers.ComposeDelegate - Preemptively checking local images for 'postgres:16-alpine', referenced via a compose file or transitive Dockerfile. If not available, it will be pulled.
+[main] INFO org.testcontainers.containers.ComposeDelegate - Preemptively checking local images for 'apache/kafka:3.8.0', referenced via a compose file or transitive Dockerfile. If not available, it will be pulled.
+[main] INFO tc.docker.exe - Local Docker Compose is running command: compose up -d --build
+[Thread-24] INFO tc.docker.exe -  Image gw64scrwe3r2-order-service Building 
+[Thread-24] INFO tc.docker.exe -  Image gw64scrwe3r2-payment-service Building 
+[Thread-24] INFO tc.docker.exe -  Image gw64scrwe3r2-stock-service Building 
+[Thread-23] INFO tc.docker.exe - #1 [internal] load local bake definitions
+[Thread-23] INFO tc.docker.exe - #1 reading from stdin 1.77kB 0.0s done
+[Thread-23] INFO tc.docker.exe - #1 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #2 [order-service internal] load build definition from Dockerfile
+[Thread-23] INFO tc.docker.exe - #2 transferring dockerfile: 387B done
+[Thread-23] INFO tc.docker.exe - #2 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #3 [payment-service internal] load build definition from Dockerfile
+[Thread-23] INFO tc.docker.exe - #3 transferring dockerfile: 387B 0.0s done
+[Thread-23] INFO tc.docker.exe - #3 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #4 [stock-service internal] load build definition from Dockerfile
+[Thread-23] INFO tc.docker.exe - #4 transferring dockerfile: 387B done
+[Thread-23] INFO tc.docker.exe - #4 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #5 [stock-service internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+[Thread-23] INFO tc.docker.exe - #5 DONE 0.6s
+[Thread-23] INFO tc.docker.exe - #6 [order-service internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+[Thread-23] INFO tc.docker.exe - #6 DONE 0.6s
+[Thread-23] INFO tc.docker.exe - #7 [order-service internal] load .dockerignore
+[Thread-23] INFO tc.docker.exe - #7 transferring context: 2B done
+[Thread-23] INFO tc.docker.exe - #7 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #8 [payment-service internal] load .dockerignore
+[Thread-23] INFO tc.docker.exe - #8 transferring context: 2B done
+[Thread-23] INFO tc.docker.exe - #8 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #9 [stock-service internal] load .dockerignore
+[Thread-23] INFO tc.docker.exe - #9 transferring context: 2B done
+[Thread-23] INFO tc.docker.exe - #9 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #10 [stock-service stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+[Thread-23] INFO tc.docker.exe - #10 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+[Thread-23] INFO tc.docker.exe - #10 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #11 [order-service build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
+[Thread-23] INFO tc.docker.exe - #11 resolve docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 0.0s done
+[Thread-23] INFO tc.docker.exe - #11 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #12 [stock-service internal] load build context
+[Thread-23] INFO tc.docker.exe - #12 transferring context: 4.61kB done
+[Thread-23] INFO tc.docker.exe - #12 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #13 [order-service internal] load build context
+[Thread-23] INFO tc.docker.exe - #13 transferring context: 5.49kB done
+[Thread-23] INFO tc.docker.exe - #13 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #14 [payment-service internal] load build context
+[Thread-23] INFO tc.docker.exe - #14 transferring context: 4.79kB done
+[Thread-23] INFO tc.docker.exe - #14 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #15 [stock-service build 3/7] COPY mvnw pom.xml ./
+[Thread-23] INFO tc.docker.exe - #15 CACHED
+[Thread-23] INFO tc.docker.exe - #16 [stock-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-23] INFO tc.docker.exe - #16 CACHED
+[Thread-23] INFO tc.docker.exe - #17 [stock-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-23] INFO tc.docker.exe - #17 CACHED
+[Thread-23] INFO tc.docker.exe - #18 [stock-service build 4/7] COPY .mvn .mvn
+[Thread-23] INFO tc.docker.exe - #18 CACHED
+[Thread-23] INFO tc.docker.exe - #19 [stock-service build 6/7] COPY src src
+[Thread-23] INFO tc.docker.exe - #19 CACHED
+[Thread-23] INFO tc.docker.exe - #20 [stock-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-23] INFO tc.docker.exe - #20 CACHED
+[Thread-23] INFO tc.docker.exe - #21 [payment-service build 3/7] COPY mvnw pom.xml ./
+[Thread-23] INFO tc.docker.exe - #21 CACHED
+[Thread-23] INFO tc.docker.exe - #22 [payment-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-23] INFO tc.docker.exe - #22 CACHED
+[Thread-23] INFO tc.docker.exe - #23 [payment-service build 6/7] COPY src src
+[Thread-23] INFO tc.docker.exe - #23 CACHED
+[Thread-23] INFO tc.docker.exe - #24 [payment-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-23] INFO tc.docker.exe - #24 CACHED
+[Thread-23] INFO tc.docker.exe - #25 [payment-service build 4/7] COPY .mvn .mvn
+[Thread-23] INFO tc.docker.exe - #25 CACHED
+[Thread-23] INFO tc.docker.exe - #26 [payment-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-23] INFO tc.docker.exe - #26 CACHED
+[Thread-23] INFO tc.docker.exe - #27 [order-service build 4/7] COPY .mvn .mvn
+[Thread-23] INFO tc.docker.exe - #27 CACHED
+[Thread-23] INFO tc.docker.exe - #28 [payment-service stage-1 2/3] WORKDIR /app
+[Thread-23] INFO tc.docker.exe - #28 CACHED
+[Thread-23] INFO tc.docker.exe - #29 [order-service build 6/7] COPY src src
+[Thread-23] INFO tc.docker.exe - #29 CACHED
+[Thread-23] INFO tc.docker.exe - #30 [order-service build 3/7] COPY mvnw pom.xml ./
+[Thread-23] INFO tc.docker.exe - #30 CACHED
+[Thread-23] INFO tc.docker.exe - #31 [order-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-23] INFO tc.docker.exe - #31 CACHED
+[Thread-23] INFO tc.docker.exe - #32 [payment-service build 2/7] WORKDIR /app
+[Thread-23] INFO tc.docker.exe - #32 CACHED
+[Thread-23] INFO tc.docker.exe - #33 [order-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-23] INFO tc.docker.exe - #33 CACHED
+[Thread-23] INFO tc.docker.exe - #34 [order-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-23] INFO tc.docker.exe - #34 CACHED
+[Thread-23] INFO tc.docker.exe - #35 [stock-service] exporting to image
+[Thread-23] INFO tc.docker.exe - #35 exporting layers done
+[Thread-23] INFO tc.docker.exe - #35 exporting manifest sha256:888d4354a061c774d9e14956d75edb691d11587216c44206c026bfdfdbdb0810 0.0s done
+[Thread-23] INFO tc.docker.exe - #35 exporting config sha256:f2b1d7963fff0a249e589a1bcffea8b87e072b9c9d46c0dd315a3d29e19e511b
+[Thread-23] INFO tc.docker.exe - #35 exporting config sha256:f2b1d7963fff0a249e589a1bcffea8b87e072b9c9d46c0dd315a3d29e19e511b 0.0s done
+[Thread-23] INFO tc.docker.exe - #35 exporting attestation manifest sha256:d55c4574e0791af930e097d5cdb72ed375325042cef55760bfeb3e8c0ffc8323 0.0s done
+[Thread-23] INFO tc.docker.exe - #35 exporting manifest list sha256:e1a36e12fcfcacc3452296e04da63923a6bb94c6cd59b9b80ae77e5b5d0ea747 0.0s done
+[Thread-23] INFO tc.docker.exe - #35 naming to docker.io/library/gw64scrwe3r2-stock-service:latest
+[Thread-23] INFO tc.docker.exe - #35 naming to docker.io/library/gw64scrwe3r2-stock-service:latest done
+[Thread-23] INFO tc.docker.exe - #35 unpacking to docker.io/library/gw64scrwe3r2-stock-service:latest done
+[Thread-23] INFO tc.docker.exe - #35 DONE 0.2s
+[Thread-23] INFO tc.docker.exe - #36 [payment-service] exporting to image
+[Thread-23] INFO tc.docker.exe - #36 exporting layers done
+[Thread-23] INFO tc.docker.exe - #36 exporting manifest sha256:744f7b182b34f7f0f7a9f5d1e12cb10b13d76d247622f73bc7e90571fe8298f0 0.0s done
+[Thread-23] INFO tc.docker.exe - #36 exporting config sha256:90118a893ee37cd6c7481677bc90acd0aeadca55ae02772d01f736cb89b7eefd 0.0s done
+[Thread-23] INFO tc.docker.exe - #36 exporting attestation manifest sha256:0c19f6a267e90cc877c7472b21b8cd0b6a2fd5351f9f4b49f35981ff5ced6f7d 0.0s done
+[Thread-23] INFO tc.docker.exe - #36 exporting manifest list sha256:dafec6c297f7799ca261da26d2767e693d4b4e024a273774f4b87c305edd982d 0.0s done
+[Thread-23] INFO tc.docker.exe - #36 naming to docker.io/library/gw64scrwe3r2-payment-service:latest done
+[Thread-23] INFO tc.docker.exe - #36 unpacking to docker.io/library/gw64scrwe3r2-payment-service:latest done
+[Thread-23] INFO tc.docker.exe - #36 DONE 0.2s
+[Thread-23] INFO tc.docker.exe - #37 [order-service] exporting to image
+[Thread-23] INFO tc.docker.exe - #37 exporting layers done
+[Thread-23] INFO tc.docker.exe - #37 exporting manifest sha256:b8ae960aa0de2c9311134100e4c22b9f3aa4372805d9ca81a1b24e1a66d5f978 0.0s done
+[Thread-23] INFO tc.docker.exe - #37 exporting config sha256:31aa2d6de57594902c505df614ca07b24f1d67678cf863a00d586c4e4ac97f66 0.0s done
+[Thread-23] INFO tc.docker.exe - #37 exporting attestation manifest sha256:868e1dea31e85612a8a13daea74e4fd085bfc845e30fe4a4d0b100faf4eb2c21 0.0s done
+[Thread-23] INFO tc.docker.exe - #37 exporting manifest list sha256:976967a3c7aa9d53a6fa3c0901633401f6d3438950d130e39a3e2a807e075666 0.0s done
+[Thread-23] INFO tc.docker.exe - #37 naming to docker.io/library/gw64scrwe3r2-order-service:latest done
+[Thread-23] INFO tc.docker.exe - #37 unpacking to docker.io/library/gw64scrwe3r2-order-service:latest done
+[Thread-23] INFO tc.docker.exe - #37 DONE 0.2s
+[Thread-23] INFO tc.docker.exe - #38 [stock-service] resolving provenance for metadata file
+[Thread-23] INFO tc.docker.exe - #38 DONE 0.1s
+[Thread-23] INFO tc.docker.exe - #39 [payment-service] resolving provenance for metadata file
+[Thread-23] INFO tc.docker.exe - #39 DONE 0.0s
+[Thread-23] INFO tc.docker.exe - #40 [order-service] resolving provenance for metadata file
+[Thread-23] INFO tc.docker.exe - #40 DONE 0.0s
+[Thread-24] INFO tc.docker.exe -  Image gw64scrwe3r2-stock-service Built 
+[Thread-24] INFO tc.docker.exe -  Image gw64scrwe3r2-order-service Built 
+[Thread-24] INFO tc.docker.exe -  Image gw64scrwe3r2-payment-service Built 
+[Thread-24] INFO tc.docker.exe -  Network gw64scrwe3r2_tcc-network Creating 
+[Thread-24] INFO tc.docker.exe -  Volume gw64scrwe3r2_postgres_data Creating 
+[Thread-24] INFO tc.docker.exe -  Volume gw64scrwe3r2_postgres_data Creating 
+[Thread-24] INFO tc.docker.exe -  Network gw64scrwe3r2_tcc-network Creating 
+[Thread-24] INFO tc.docker.exe -  Volume gw64scrwe3r2_postgres_data Created 
+[Thread-24] INFO tc.docker.exe -  Volume gw64scrwe3r2_postgres_data Created 
+[Thread-24] INFO tc.docker.exe -  Network gw64scrwe3r2_tcc-network Created 
+[Thread-24] INFO tc.docker.exe -  Network gw64scrwe3r2_tcc-network Created 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Creating 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Creating 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Created 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Created 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-stock-service-1 Creating 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-payment-service-1 Creating 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-order-service-1 Creating 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-payment-service-1 Created 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-stock-service-1 Created 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-order-service-1 Created 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Starting 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Starting 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Started 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Waiting 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Started 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Waiting 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Healthy 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Healthy 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-stock-service-1 Starting 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-payment-service-1 Starting 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-order-service-1 Starting 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-stock-service-1 Started 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-payment-service-1 Started 
+[Thread-24] INFO tc.docker.exe -  Container gw64scrwe3r2-order-service-1 Started 
+[main] INFO tc.docker.exe - Docker Compose has finished running
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Creating container for image: alpine/socat:1.7.4.3-r0
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Container alpine/socat:1.7.4.3-r0 is starting: a215e272b41cf3a326811f24bcd48bb39a8a27eef9d5f716c7ad75bdf47c37c4
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Container alpine/socat:1.7.4.3-r0 started in PT1.6052041S
+[main] INFO tc.docker.exe - Local Docker Compose is running command: compose down -v
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-payment-service-1 Stopping 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-order-service-1 Stopping 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-stock-service-1 Stopping 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-stock-service-1 Stopped 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-stock-service-1 Removing 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-stock-service-1 Removed 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-order-service-1 Stopped 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-order-service-1 Removing 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-order-service-1 Removed 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-payment-service-1 Stopped 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-payment-service-1 Removing 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-payment-service-1 Removed 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Stopping 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Stopping 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Stopped 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Removing 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-postgres-1 Removed 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Stopped 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Removing 
+[Thread-26] INFO tc.docker.exe -  Container gw64scrwe3r2-kafka-1 Removed 
+[Thread-26] INFO tc.docker.exe -  Network gw64scrwe3r2_tcc-network Removing 
+[Thread-26] INFO tc.docker.exe -  Volume gw64scrwe3r2_postgres_data Removing 
+[Thread-26] INFO tc.docker.exe -  Volume gw64scrwe3r2_postgres_data Removed 
+[Thread-26] INFO tc.docker.exe -  Network gw64scrwe3r2_tcc-network Removed 
+[main] INFO tc.docker.exe - Docker Compose has finished running
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.51 s -- in br.com.gabriel.pedidoeventos.integrationtests.IdempotenciaConsumerIntegrationTest
+[INFO] Running br.com.gabriel.pedidoeventos.integrationtests.OutboxIntegrationTest
+[main] INFO org.testcontainers.containers.ComposeDelegate - Preemptively checking local images for 'postgres:16-alpine', referenced via a compose file or transitive Dockerfile. If not available, it will be pulled.
+[main] INFO org.testcontainers.containers.ComposeDelegate - Preemptively checking local images for 'apache/kafka:3.8.0', referenced via a compose file or transitive Dockerfile. If not available, it will be pulled.
+[main] INFO tc.docker.exe - Local Docker Compose is running command: compose up -d --build
+[Thread-28] INFO tc.docker.exe -  Image s134bwjhzqwg-order-service Building 
+[Thread-28] INFO tc.docker.exe -  Image s134bwjhzqwg-payment-service Building 
+[Thread-28] INFO tc.docker.exe -  Image s134bwjhzqwg-stock-service Building 
+[Thread-27] INFO tc.docker.exe - #1 [internal] load local bake definitions
+[Thread-27] INFO tc.docker.exe - #1 reading from stdin 1.77kB done
+[Thread-27] INFO tc.docker.exe - #1 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #2 [order-service internal] load build definition from Dockerfile
+[Thread-27] INFO tc.docker.exe - #2 transferring dockerfile: 387B done
+[Thread-27] INFO tc.docker.exe - #2 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #3 [stock-service internal] load build definition from Dockerfile
+[Thread-27] INFO tc.docker.exe - #3 transferring dockerfile: 387B done
+[Thread-27] INFO tc.docker.exe - #3 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #4 [payment-service internal] load build definition from Dockerfile
+[Thread-27] INFO tc.docker.exe - #4 transferring dockerfile: 387B done
+[Thread-27] INFO tc.docker.exe - #4 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #5 [payment-service internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+[Thread-27] INFO tc.docker.exe - #5 ...
+[Thread-27] INFO tc.docker.exe - #6 [order-service internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+[Thread-27] INFO tc.docker.exe - #6 DONE 0.8s
+[Thread-27] INFO tc.docker.exe - #5 [payment-service internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+[Thread-27] INFO tc.docker.exe - #5 DONE 2.0s
+[Thread-27] INFO tc.docker.exe - #7 [stock-service internal] load .dockerignore
+[Thread-27] INFO tc.docker.exe - #7 transferring context: 2B done
+[Thread-27] INFO tc.docker.exe - #7 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #8 [payment-service internal] load .dockerignore
+[Thread-27] INFO tc.docker.exe - #8 transferring context: 2B done
+[Thread-27] INFO tc.docker.exe - #8 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #9 [order-service internal] load .dockerignore
+[Thread-27] INFO tc.docker.exe - #9 transferring context: 2B done
+[Thread-27] INFO tc.docker.exe - #9 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #10 [stock-service stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+[Thread-27] INFO tc.docker.exe - #10 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+[Thread-27] INFO tc.docker.exe - #10 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #11 [order-service build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
+[Thread-27] INFO tc.docker.exe - #11 resolve docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 0.0s done
+[Thread-27] INFO tc.docker.exe - #11 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #12 [order-service internal] load build context
+[Thread-27] INFO tc.docker.exe - #12 transferring context: 5.49kB done
+[Thread-27] INFO tc.docker.exe - #12 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #13 [payment-service internal] load build context
+[Thread-27] INFO tc.docker.exe - #13 transferring context: 4.79kB done
+[Thread-27] INFO tc.docker.exe - #13 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #14 [stock-service internal] load build context
+[Thread-27] INFO tc.docker.exe - #14 transferring context: 4.61kB done
+[Thread-27] INFO tc.docker.exe - #14 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #15 [order-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-27] INFO tc.docker.exe - #15 CACHED
+[Thread-27] INFO tc.docker.exe - #16 [order-service build 4/7] COPY .mvn .mvn
+[Thread-27] INFO tc.docker.exe - #16 CACHED
+[Thread-27] INFO tc.docker.exe - #17 [order-service build 6/7] COPY src src
+[Thread-27] INFO tc.docker.exe - #17 CACHED
+[Thread-27] INFO tc.docker.exe - #18 [order-service build 3/7] COPY mvnw pom.xml ./
+[Thread-27] INFO tc.docker.exe - #18 CACHED
+[Thread-27] INFO tc.docker.exe - #19 [order-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-27] INFO tc.docker.exe - #19 CACHED
+[Thread-27] INFO tc.docker.exe - #20 [order-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-27] INFO tc.docker.exe - #20 CACHED
+[Thread-27] INFO tc.docker.exe - #21 [stock-service build 4/7] COPY .mvn .mvn
+[Thread-27] INFO tc.docker.exe - #21 CACHED
+[Thread-27] INFO tc.docker.exe - #22 [stock-service build 6/7] COPY src src
+[Thread-27] INFO tc.docker.exe - #22 CACHED
+[Thread-27] INFO tc.docker.exe - #23 [stock-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-27] INFO tc.docker.exe - #23 CACHED
+[Thread-27] INFO tc.docker.exe - #24 [stock-service build 3/7] COPY mvnw pom.xml ./
+[Thread-27] INFO tc.docker.exe - #24 CACHED
+[Thread-27] INFO tc.docker.exe - #25 [stock-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-27] INFO tc.docker.exe - #25 CACHED
+[Thread-27] INFO tc.docker.exe - #26 [stock-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-27] INFO tc.docker.exe - #26 CACHED
+[Thread-27] INFO tc.docker.exe - #27 [payment-service build 3/7] COPY mvnw pom.xml ./
+[Thread-27] INFO tc.docker.exe - #27 CACHED
+[Thread-27] INFO tc.docker.exe - #28 [payment-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-27] INFO tc.docker.exe - #28 CACHED
+[Thread-27] INFO tc.docker.exe - #29 [payment-service build 6/7] COPY src src
+[Thread-27] INFO tc.docker.exe - #29 CACHED
+[Thread-27] INFO tc.docker.exe - #30 [payment-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-27] INFO tc.docker.exe - #30 CACHED
+[Thread-27] INFO tc.docker.exe - #31 [stock-service stage-1 2/3] WORKDIR /app
+[Thread-27] INFO tc.docker.exe - #31 CACHED
+[Thread-27] INFO tc.docker.exe - #32 [stock-service build 2/7] WORKDIR /app
+[Thread-27] INFO tc.docker.exe - #32 CACHED
+[Thread-27] INFO tc.docker.exe - #33 [payment-service build 4/7] COPY .mvn .mvn
+[Thread-27] INFO tc.docker.exe - #33 CACHED
+[Thread-27] INFO tc.docker.exe - #34 [payment-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-27] INFO tc.docker.exe - #34 CACHED
+[Thread-27] INFO tc.docker.exe - #35 [order-service] exporting to image
+[Thread-27] INFO tc.docker.exe - #35 exporting layers done
+[Thread-27] INFO tc.docker.exe - #35 exporting manifest sha256:63f0ce78b8554913ff6bb1c9ea6a74a2c662aa4641cbaecc69731300600d13c3 0.0s done
+[Thread-27] INFO tc.docker.exe - #35 exporting config sha256:ae54f0f2402077d438513ea56ae4f5686c66f40d34972c5eecab121541d0d270 0.0s done
+[Thread-27] INFO tc.docker.exe - #35 exporting attestation manifest sha256:d89648a0f69cf6314021b04e456b34f117a9611043abeba3406a5393b6c316fe 0.0s done
+[Thread-27] INFO tc.docker.exe - #35 exporting manifest list sha256:8fb9f722367d5c2a19a262ca15808b020ba6a10bff6715d7bf1f93fafa934373 0.0s done
+[Thread-27] INFO tc.docker.exe - #35 naming to docker.io/library/s134bwjhzqwg-order-service:latest done
+[Thread-27] INFO tc.docker.exe - #35 unpacking to docker.io/library/s134bwjhzqwg-order-service:latest done
+[Thread-27] INFO tc.docker.exe - #35 DONE 0.2s
+[Thread-27] INFO tc.docker.exe - #36 [payment-service] exporting to image
+[Thread-27] INFO tc.docker.exe - #36 exporting layers done
+[Thread-27] INFO tc.docker.exe - #36 exporting manifest sha256:6d95da5575334efc3dc5334a5b9c03cd3bccf8e5ac0cecf2fe0fa356d871e19a 0.0s done
+[Thread-27] INFO tc.docker.exe - #36 exporting config sha256:6616a8ca106cf157ba2070f31e9eac4a8978db90a24eaae53a23f44869de1e51 0.0s done
+[Thread-27] INFO tc.docker.exe - #36 exporting attestation manifest sha256:8ba787e54c4bd5c5dd6b4b9a18a05c9a36d8db84513b6618f17d1838cc2a436a 0.0s done
+[Thread-27] INFO tc.docker.exe - #36 exporting manifest list sha256:2c4b26ef6c0dd85e2523ce77d91c74b5e9f38bbc3bfaeb911310dd039326f77c 0.0s done
+[Thread-27] INFO tc.docker.exe - #36 naming to docker.io/library/s134bwjhzqwg-payment-service:latest done
+[Thread-27] INFO tc.docker.exe - #36 unpacking to docker.io/library/s134bwjhzqwg-payment-service:latest done
+[Thread-27] INFO tc.docker.exe - #36 DONE 0.2s
+[Thread-27] INFO tc.docker.exe - #37 [stock-service] exporting to image
+[Thread-27] INFO tc.docker.exe - #37 exporting layers done
+[Thread-27] INFO tc.docker.exe - #37 exporting manifest sha256:5b47f5990a5630aa99a511acdf69fb011ff1ed268aa0644611d94a025305db31 0.0s done
+[Thread-27] INFO tc.docker.exe - #37 exporting config sha256:3b7a449d149ba70425f7a3d2f989681081c660a15d8468630036e585a1d50b6e 0.0s done
+[Thread-27] INFO tc.docker.exe - #37 exporting attestation manifest sha256:0858ec96d556bf46336d9dc9882a6a61d5181e1433187ff4de2dc8bc8174806e 0.0s done
+[Thread-27] INFO tc.docker.exe - #37 exporting manifest list sha256:33e4e17e9a7614d9b5549000f97a4ed6f1e8993da8de5587b617ed90a57260b5 0.0s done
+[Thread-27] INFO tc.docker.exe - #37 naming to docker.io/library/s134bwjhzqwg-stock-service:latest done
+[Thread-27] INFO tc.docker.exe - #37 unpacking to docker.io/library/s134bwjhzqwg-stock-service:latest done
+[Thread-27] INFO tc.docker.exe - #37 DONE 0.2s
+[Thread-27] INFO tc.docker.exe - #38 [order-service] resolving provenance for metadata file
+[Thread-27] INFO tc.docker.exe - #38 DONE 0.1s
+[Thread-27] INFO tc.docker.exe - #39 [payment-service] resolving provenance for metadata file
+[Thread-27] INFO tc.docker.exe - #39 DONE 0.0s
+[Thread-27] INFO tc.docker.exe - #40 [stock-service] resolving provenance for metadata file
+[Thread-27] INFO tc.docker.exe - #40 DONE 0.0s
+[Thread-28] INFO tc.docker.exe -  Image s134bwjhzqwg-payment-service Built 
+[Thread-28] INFO tc.docker.exe -  Image s134bwjhzqwg-stock-service Built 
+[Thread-28] INFO tc.docker.exe -  Image s134bwjhzqwg-order-service Built 
+[Thread-28] INFO tc.docker.exe -  Network s134bwjhzqwg_tcc-network Creating 
+[Thread-28] INFO tc.docker.exe -  Network s134bwjhzqwg_tcc-network Creating 
+[Thread-28] INFO tc.docker.exe -  Volume s134bwjhzqwg_postgres_data Creating 
+[Thread-28] INFO tc.docker.exe -  Volume s134bwjhzqwg_postgres_data Creating 
+[Thread-28] INFO tc.docker.exe -  Volume s134bwjhzqwg_postgres_data Created 
+[Thread-28] INFO tc.docker.exe -  Volume s134bwjhzqwg_postgres_data Created 
+[Thread-28] INFO tc.docker.exe -  Network s134bwjhzqwg_tcc-network Created 
+[Thread-28] INFO tc.docker.exe -  Network s134bwjhzqwg_tcc-network Created 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Creating 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Creating 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Created 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Created 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-payment-service-1 Creating 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-order-service-1 Creating 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-stock-service-1 Creating 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-order-service-1 Created 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-payment-service-1 Created 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-stock-service-1 Created 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Starting 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Starting 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Started 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Waiting 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Started 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Waiting 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Healthy 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Healthy 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-stock-service-1 Starting 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-payment-service-1 Starting 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-order-service-1 Starting 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-stock-service-1 Started 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-payment-service-1 Started 
+[Thread-28] INFO tc.docker.exe -  Container s134bwjhzqwg-order-service-1 Started 
+[main] INFO tc.docker.exe - Docker Compose has finished running
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Creating container for image: alpine/socat:1.7.4.3-r0
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Container alpine/socat:1.7.4.3-r0 is starting: 46472f393d51893b06457da8a72dc95da078823346ecff4db3a021fd35858247
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Container alpine/socat:1.7.4.3-r0 started in PT0.5480549S
+[main] INFO tc.docker.exe - Local Docker Compose is running command: compose down -v
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-order-service-1 Stopping 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-payment-service-1 Stopping 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-stock-service-1 Stopping 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-stock-service-1 Stopped 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-stock-service-1 Removing 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-stock-service-1 Removed 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-payment-service-1 Stopped 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-payment-service-1 Removing 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-payment-service-1 Removed 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-order-service-1 Stopped 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-order-service-1 Removing 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-order-service-1 Removed 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Stopping 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Stopping 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Stopped 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Removing 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-postgres-1 Removed 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Stopped 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Removing 
+[Thread-30] INFO tc.docker.exe -  Container s134bwjhzqwg-kafka-1 Removed 
+[Thread-30] INFO tc.docker.exe -  Network s134bwjhzqwg_tcc-network Removing 
+[Thread-30] INFO tc.docker.exe -  Volume s134bwjhzqwg_postgres_data Removing 
+[Thread-30] INFO tc.docker.exe -  Volume s134bwjhzqwg_postgres_data Removed 
+[Thread-30] INFO tc.docker.exe -  Network s134bwjhzqwg_tcc-network Removed 
+[main] INFO tc.docker.exe - Docker Compose has finished running
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 77.38 s -- in br.com.gabriel.pedidoeventos.integrationtests.OutboxIntegrationTest
+[INFO] Running br.com.gabriel.pedidoeventos.integrationtests.ProducerIdempotenteIntegrationTest
+[main] INFO tc.ghcr.io/shopify/toxiproxy:2.5.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.5.0
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Credential helper/store (docker-credential-desktop) does not have credentials for ghcr.io
+[main] INFO tc.ghcr.io/shopify/toxiproxy:2.5.0 - Container ghcr.io/shopify/toxiproxy:2.5.0 is starting: 7dafdc48350b2389c061231d9eab19f4d39a29cc16739989127583f4e3a968fd
+[main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /jovial_cannon: Waiting for 60 seconds for URL: http://localhost:49971/version (where port 49971 maps to container port 8474)
+[main] INFO tc.ghcr.io/shopify/toxiproxy:2.5.0 - Container ghcr.io/shopify/toxiproxy:2.5.0 started in PT0.7340642S
+[main] INFO tc.apache/kafka:3.8.0 - Creating container for image: apache/kafka:3.8.0
+[main] INFO tc.apache/kafka:3.8.0 - Container apache/kafka:3.8.0 is starting: c461e1000e2995f508bc69298f1322e3bd34845bcd9e825ce3f3e6d36ffb8ac2
+[main] INFO tc.apache/kafka:3.8.0 - Container apache/kafka:3.8.0 started in PT2.0687295S
+[main] INFO org.apache.kafka.common.config.AbstractConfig - ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [localhost:49954]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 30000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 15000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 2000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.clients.producer.KafkaProducer - [Producer clientId=producer-1] Instantiated an idempotent producer.
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 4.2.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: 92f61c44867f39dc
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797062490778
+[kafka-producer-network-thread | producer-1] WARN org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-1] The metadata response from the cluster reported a recoverable issue with correlation id 2 : {teste-idempotente-31179a72-2d2e-4485-b0e7-d0f8774eb074=UNKNOWN_TOPIC_OR_PARTITION}
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.producer.internals.TransactionManager - [Producer clientId=producer-1] ProducerId set to 0 with epoch 0
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-1] Disconnecting from node 1 due to request timeout.
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-1] Cancelled in-flight PRODUCE request with correlation id 10 due to node 1 being disconnected (elapsed time since creation: 2016ms, elapsed time since send: 2016ms, throttle time: 0ms, request timeout: 2000ms)
+[kafka-producer-network-thread | producer-1] WARN org.apache.kafka.clients.producer.internals.Sender - [Producer clientId=producer-1] Got error produce response with correlation id 10 on topic-partition teste-idempotente-31179a72-2d2e-4485-b0e7-d0f8774eb074-0, retrying (2147483646 attempts left). Error: REQUEST_TIMED_OUT. Error Message: Disconnected from node 1 due to timeout
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Rebootstrapping with [localhost/127.0.0.1:49954]
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-1] Node -1 disconnected.
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-1] Cancelled in-flight METADATA request with correlation id 11 due to node -1 being disconnected (elapsed time since creation: 585ms, elapsed time since send: 585ms, throttle time: 0ms, request timeout: 2000ms)
+[kafka-producer-network-thread | producer-1] WARN org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-1] Bootstrap broker localhost:49954 (id: -1 rack: null isFenced: false) disconnected
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Resetting the last seen epoch of partition teste-idempotente-31179a72-2d2e-4485-b0e7-d0f8774eb074-0 to 0 since the associated topicId changed from null to VqBYpXl_TgGblGBSNbj5QQ
+[kafka-producer-network-thread | producer-1] INFO org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+[main] INFO org.apache.kafka.clients.producer.KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-1 unregistered
+[main] INFO org.apache.kafka.common.config.AbstractConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:49954]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-contador-a8da5873-e418-4440-913e-14bcae973024-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = contador-a8da5873-e418-4440-913e-14bcae973024
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 4.2.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: 92f61c44867f39dc
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797062494140
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-contador-a8da5873-e418-4440-913e-14bcae973024-1, groupId=contador-a8da5873-e418-4440-913e-14bcae973024] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+[main] WARN org.apache.kafka.clients.consumer.internals.OffsetFetcherUtils - [Consumer clientId=consumer-contador-a8da5873-e418-4440-913e-14bcae973024-1, groupId=contador-a8da5873-e418-4440-913e-14bcae973024] Not updating high watermark for partition teste-idempotente-31179a72-2d2e-4485-b0e7-d0f8774eb074-0 as it is no longer assigned
+[main] WARN org.apache.kafka.clients.consumer.internals.OffsetFetcherUtils - [Consumer clientId=consumer-contador-a8da5873-e418-4440-913e-14bcae973024-1, groupId=contador-a8da5873-e418-4440-913e-14bcae973024] Not updating high watermark for partition teste-idempotente-31179a72-2d2e-4485-b0e7-d0f8774eb074-0 as it is no longer assigned
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-contador-a8da5873-e418-4440-913e-14bcae973024-1, groupId=contador-a8da5873-e418-4440-913e-14bcae973024] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-contador-a8da5873-e418-4440-913e-14bcae973024-1, groupId=contador-a8da5873-e418-4440-913e-14bcae973024] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-contador-a8da5873-e418-4440-913e-14bcae973024-1 unregistered
+>>> RESULTADO idempotente=true: registros no topico = 2
+[main] INFO org.apache.kafka.common.config.AbstractConfig - ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [localhost:49954]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-2
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 30000
+	enable.idempotence = false
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 15000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 2000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 4.2.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: 92f61c44867f39dc
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797062494178
+[kafka-producer-network-thread | producer-2] WARN org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-2] The metadata response from the cluster reported a recoverable issue with correlation id 2 : {teste-controle-d42b7f40-5360-49e0-8ba6-144b95c75746=UNKNOWN_TOPIC_OR_PARTITION}
+[kafka-producer-network-thread | producer-2] INFO org.apache.kafka.clients.Metadata - [Producer clientId=producer-2] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+[kafka-producer-network-thread | producer-2] INFO org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-2] Disconnecting from node 1 due to request timeout.
+[kafka-producer-network-thread | producer-2] INFO org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-2] Cancelled in-flight PRODUCE request with correlation id 8 due to node 1 being disconnected (elapsed time since creation: 2014ms, elapsed time since send: 2014ms, throttle time: 0ms, request timeout: 2000ms)
+[kafka-producer-network-thread | producer-2] WARN org.apache.kafka.clients.producer.internals.Sender - [Producer clientId=producer-2] Got error produce response with correlation id 8 on topic-partition teste-controle-d42b7f40-5360-49e0-8ba6-144b95c75746-0, retrying (2147483646 attempts left). Error: REQUEST_TIMED_OUT. Error Message: Disconnected from node 1 due to timeout
+[kafka-producer-network-thread | producer-2] INFO org.apache.kafka.clients.Metadata - [Producer clientId=producer-2] Rebootstrapping with [localhost/127.0.0.1:49954]
+[kafka-producer-network-thread | producer-2] INFO org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-2] Node -1 disconnected.
+[kafka-producer-network-thread | producer-2] INFO org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-2] Cancelled in-flight METADATA request with correlation id 9 due to node -1 being disconnected (elapsed time since creation: 578ms, elapsed time since send: 578ms, throttle time: 0ms, request timeout: 2000ms)
+[kafka-producer-network-thread | producer-2] WARN org.apache.kafka.clients.NetworkClient - [Producer clientId=producer-2] Bootstrap broker localhost:49954 (id: -1 rack: null isFenced: false) disconnected
+[kafka-producer-network-thread | producer-2] INFO org.apache.kafka.clients.Metadata - [Producer clientId=producer-2] Resetting the last seen epoch of partition teste-controle-d42b7f40-5360-49e0-8ba6-144b95c75746-0 to 0 since the associated topicId changed from null to rIzHWwmoTb2Ynb7wrVHw2Q
+[kafka-producer-network-thread | producer-2] INFO org.apache.kafka.clients.Metadata - [Producer clientId=producer-2] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+[main] INFO org.apache.kafka.clients.producer.KafkaProducer - [Producer clientId=producer-2] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-2 unregistered
+[main] INFO org.apache.kafka.common.config.AbstractConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:49954]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-contador-426829dd-94cd-4b08-bd46-6b8ac77619df-2
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = contador-426829dd-94cd-4b08-bd46-6b8ac77619df
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 4.2.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: 92f61c44867f39dc
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797062497105
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-contador-426829dd-94cd-4b08-bd46-6b8ac77619df-2, groupId=contador-426829dd-94cd-4b08-bd46-6b8ac77619df] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+[main] WARN org.apache.kafka.clients.consumer.internals.OffsetFetcherUtils - [Consumer clientId=consumer-contador-426829dd-94cd-4b08-bd46-6b8ac77619df-2, groupId=contador-426829dd-94cd-4b08-bd46-6b8ac77619df] Not updating high watermark for partition teste-controle-d42b7f40-5360-49e0-8ba6-144b95c75746-0 as it is no longer assigned
+[main] WARN org.apache.kafka.clients.consumer.internals.OffsetFetcherUtils - [Consumer clientId=consumer-contador-426829dd-94cd-4b08-bd46-6b8ac77619df-2, groupId=contador-426829dd-94cd-4b08-bd46-6b8ac77619df] Not updating high watermark for partition teste-controle-d42b7f40-5360-49e0-8ba6-144b95c75746-0 as it is no longer assigned
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-contador-426829dd-94cd-4b08-bd46-6b8ac77619df-2, groupId=contador-426829dd-94cd-4b08-bd46-6b8ac77619df] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-contador-426829dd-94cd-4b08-bd46-6b8ac77619df-2, groupId=contador-426829dd-94cd-4b08-bd46-6b8ac77619df] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-contador-426829dd-94cd-4b08-bd46-6b8ac77619df-2 unregistered
+>>> RESULTADO idempotente=false: registros no topico = 3
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.74 s -- in br.com.gabriel.pedidoeventos.integrationtests.ProducerIdempotenteIntegrationTest
+[INFO] Running br.com.gabriel.pedidoeventos.integrationtests.RetryDlqIntegrationTest
+[main] INFO org.testcontainers.containers.ComposeDelegate - Preemptively checking local images for 'postgres:16-alpine', referenced via a compose file or transitive Dockerfile. If not available, it will be pulled.
+[main] INFO org.testcontainers.containers.ComposeDelegate - Preemptively checking local images for 'apache/kafka:3.8.0', referenced via a compose file or transitive Dockerfile. If not available, it will be pulled.
+[main] INFO tc.docker.exe - Local Docker Compose is running command: compose up -d --build
+[Thread-37] INFO tc.docker.exe -  Image b4mrjmyv2xph-order-service Building 
+[Thread-37] INFO tc.docker.exe -  Image b4mrjmyv2xph-payment-service Building 
+[Thread-37] INFO tc.docker.exe -  Image b4mrjmyv2xph-stock-service Building 
+[Thread-36] INFO tc.docker.exe - #1 [internal] load local bake definitions
+[Thread-36] INFO tc.docker.exe - #1 reading from stdin 1.77kB 0.0s done
+[Thread-36] INFO tc.docker.exe - #1 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #2 [order-service internal] load build definition from Dockerfile
+[Thread-36] INFO tc.docker.exe - #2 transferring dockerfile: 387B done
+[Thread-36] INFO tc.docker.exe - #2 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #3 [stock-service internal] load build definition from Dockerfile
+[Thread-36] INFO tc.docker.exe - #3 transferring dockerfile: 387B done
+[Thread-36] INFO tc.docker.exe - #3 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #4 [payment-service internal] load build definition from Dockerfile
+[Thread-36] INFO tc.docker.exe - #4 transferring dockerfile: 387B done
+[Thread-36] INFO tc.docker.exe - #4 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #5 [payment-service internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+[Thread-36] INFO tc.docker.exe - #5 DONE 0.6s
+[Thread-36] INFO tc.docker.exe - #6 [stock-service internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+[Thread-36] INFO tc.docker.exe - #6 DONE 0.6s
+[Thread-36] INFO tc.docker.exe - #7 [payment-service internal] load .dockerignore
+[Thread-36] INFO tc.docker.exe - #7 transferring context: 2B done
+[Thread-36] INFO tc.docker.exe - #7 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #8 [order-service internal] load .dockerignore
+[Thread-36] INFO tc.docker.exe - #8 transferring context: 2B done
+[Thread-36] INFO tc.docker.exe - #8 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #9 [stock-service internal] load .dockerignore
+[Thread-36] INFO tc.docker.exe - #9 transferring context: 2B done
+[Thread-36] INFO tc.docker.exe - #9 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #10 [stock-service stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+[Thread-36] INFO tc.docker.exe - #10 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+[Thread-36] INFO tc.docker.exe - #10 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #11 [order-service build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
+[Thread-36] INFO tc.docker.exe - #11 resolve docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 0.0s done
+[Thread-36] INFO tc.docker.exe - #11 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #12 [payment-service internal] load build context
+[Thread-36] INFO tc.docker.exe - #12 transferring context: 4.79kB done
+[Thread-36] INFO tc.docker.exe - #12 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #13 [order-service internal] load build context
+[Thread-36] INFO tc.docker.exe - #13 transferring context: 5.49kB done
+[Thread-36] INFO tc.docker.exe - #13 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #14 [stock-service internal] load build context
+[Thread-36] INFO tc.docker.exe - #14 transferring context: 4.61kB done
+[Thread-36] INFO tc.docker.exe - #14 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #15 [payment-service build 6/7] COPY src src
+[Thread-36] INFO tc.docker.exe - #15 CACHED
+[Thread-36] INFO tc.docker.exe - #16 [payment-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-36] INFO tc.docker.exe - #16 CACHED
+[Thread-36] INFO tc.docker.exe - #17 [payment-service build 4/7] COPY .mvn .mvn
+[Thread-36] INFO tc.docker.exe - #17 CACHED
+[Thread-36] INFO tc.docker.exe - #18 [payment-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-36] INFO tc.docker.exe - #18 CACHED
+[Thread-36] INFO tc.docker.exe - #19 [payment-service build 3/7] COPY mvnw pom.xml ./
+[Thread-36] INFO tc.docker.exe - #19 CACHED
+[Thread-36] INFO tc.docker.exe - #20 [payment-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-36] INFO tc.docker.exe - #20 CACHED
+[Thread-36] INFO tc.docker.exe - #21 [stock-service build 6/7] COPY src src
+[Thread-36] INFO tc.docker.exe - #21 CACHED
+[Thread-36] INFO tc.docker.exe - #22 [stock-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-36] INFO tc.docker.exe - #22 CACHED
+[Thread-36] INFO tc.docker.exe - #23 [stock-service build 4/7] COPY .mvn .mvn
+[Thread-36] INFO tc.docker.exe - #23 CACHED
+[Thread-36] INFO tc.docker.exe - #24 [stock-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-36] INFO tc.docker.exe - #24 CACHED
+[Thread-36] INFO tc.docker.exe - #25 [stock-service build 3/7] COPY mvnw pom.xml ./
+[Thread-36] INFO tc.docker.exe - #25 CACHED
+[Thread-36] INFO tc.docker.exe - #26 [stock-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-36] INFO tc.docker.exe - #26 CACHED
+[Thread-36] INFO tc.docker.exe - #27 [stock-service build 2/7] WORKDIR /app
+[Thread-36] INFO tc.docker.exe - #27 CACHED
+[Thread-36] INFO tc.docker.exe - #28 [stock-service stage-1 2/3] WORKDIR /app
+[Thread-36] INFO tc.docker.exe - #28 CACHED
+[Thread-36] INFO tc.docker.exe - #29 [order-service build 6/7] COPY src src
+[Thread-36] INFO tc.docker.exe - #29 CACHED
+[Thread-36] INFO tc.docker.exe - #30 [order-service build 4/7] COPY .mvn .mvn
+[Thread-36] INFO tc.docker.exe - #30 CACHED
+[Thread-36] INFO tc.docker.exe - #31 [order-service build 3/7] COPY mvnw pom.xml ./
+[Thread-36] INFO tc.docker.exe - #31 CACHED
+[Thread-36] INFO tc.docker.exe - #32 [order-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+[Thread-36] INFO tc.docker.exe - #32 CACHED
+[Thread-36] INFO tc.docker.exe - #33 [order-service build 7/7] RUN ./mvnw package -DskipTests -q
+[Thread-36] INFO tc.docker.exe - #33 CACHED
+[Thread-36] INFO tc.docker.exe - #34 [order-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+[Thread-36] INFO tc.docker.exe - #34 CACHED
+[Thread-36] INFO tc.docker.exe - #35 [order-service] exporting to image
+[Thread-36] INFO tc.docker.exe - #35 exporting layers
+[Thread-36] INFO tc.docker.exe - #35 exporting layers done
+[Thread-36] INFO tc.docker.exe - #35 exporting manifest sha256:eeb1dc4dc7a5f5911fca44f4ce7251bebf928560f47f077768e31fb03ea0429d 0.0s done
+[Thread-36] INFO tc.docker.exe - #35 exporting config sha256:641d43b1ce95b929a871226215db7c43d33c38226c74970254a25fd49e91a695 0.0s done
+[Thread-36] INFO tc.docker.exe - #35 exporting attestation manifest sha256:96b3ae585fbe3d3ff268577a3cf5b10da6e60b44fc4c6139e85ad2e0f9a2dede
+[Thread-36] INFO tc.docker.exe - #35 exporting attestation manifest sha256:96b3ae585fbe3d3ff268577a3cf5b10da6e60b44fc4c6139e85ad2e0f9a2dede 0.0s done
+[Thread-36] INFO tc.docker.exe - #35 exporting manifest list sha256:7bd6aa5992fdb186a6f64f55f542e074da536d11126b693fd4d8286a7dcb2436 0.0s done
+[Thread-36] INFO tc.docker.exe - #35 naming to docker.io/library/b4mrjmyv2xph-order-service:latest 0.0s done
+[Thread-36] INFO tc.docker.exe - #35 unpacking to docker.io/library/b4mrjmyv2xph-order-service:latest done
+[Thread-36] INFO tc.docker.exe - #35 DONE 0.2s
+[Thread-36] INFO tc.docker.exe - #36 [payment-service] exporting to image
+[Thread-36] INFO tc.docker.exe - #36 exporting layers done
+[Thread-36] INFO tc.docker.exe - #36 exporting manifest sha256:0c0d6e4d441bca8a09f2d0bdb2b439373744ce2eee63420d48ffcd984f06dc88 0.0s done
+[Thread-36] INFO tc.docker.exe - #36 exporting config sha256:fba65f036d001c5bc63168537740e40c2d5c4dcbbeef2437b2e9ed86ec04c5a0 0.0s done
+[Thread-36] INFO tc.docker.exe - #36 exporting attestation manifest sha256:74655f996f635bbc3fae392995623c6db1c9150934b2d24a913ac8ef57700eca 0.0s done
+[Thread-36] INFO tc.docker.exe - #36 exporting manifest list sha256:823b842599627e8ec9e454571f0a05fb75d7619ddc89db6d87c16222ef243048 0.0s done
+[Thread-36] INFO tc.docker.exe - #36 naming to docker.io/library/b4mrjmyv2xph-payment-service:latest 0.0s done
+[Thread-36] INFO tc.docker.exe - #36 unpacking to docker.io/library/b4mrjmyv2xph-payment-service:latest done
+[Thread-36] INFO tc.docker.exe - #36 DONE 0.2s
+[Thread-36] INFO tc.docker.exe - #37 [stock-service] exporting to image
+[Thread-36] INFO tc.docker.exe - #37 exporting layers done
+[Thread-36] INFO tc.docker.exe - #37 exporting manifest sha256:16720fff91e17d98003b58facdf85d36b747a7605aef2e82d3c0f1a0ce8c9aa3 0.0s done
+[Thread-36] INFO tc.docker.exe - #37 exporting config sha256:4a3ea0a95255da8f468e65f8e38f66d96da406fb52e92166615bbef24724b766 0.0s done
+[Thread-36] INFO tc.docker.exe - #37 exporting attestation manifest sha256:555b6d74c53f0346d79b97715040051adf8296c467b7df48ad87e16ba2e8b712 0.0s done
+[Thread-36] INFO tc.docker.exe - #37 exporting manifest list sha256:db7130b76006bb6e8e1ffe09245d98dd806205ae77fd9637cc6ca274a6d1be02 0.0s done
+[Thread-36] INFO tc.docker.exe - #37 naming to docker.io/library/b4mrjmyv2xph-stock-service:latest done
+[Thread-36] INFO tc.docker.exe - #37 unpacking to docker.io/library/b4mrjmyv2xph-stock-service:latest done
+[Thread-36] INFO tc.docker.exe - #37 DONE 0.2s
+[Thread-36] INFO tc.docker.exe - #38 [payment-service] resolving provenance for metadata file
+[Thread-36] INFO tc.docker.exe - #38 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #39 [order-service] resolving provenance for metadata file
+[Thread-36] INFO tc.docker.exe - #39 DONE 0.0s
+[Thread-36] INFO tc.docker.exe - #40 [stock-service] resolving provenance for metadata file
+[Thread-36] INFO tc.docker.exe - #40 DONE 0.0s
+[Thread-37] INFO tc.docker.exe -  Image b4mrjmyv2xph-stock-service Built 
+[Thread-37] INFO tc.docker.exe -  Image b4mrjmyv2xph-order-service Built 
+[Thread-37] INFO tc.docker.exe -  Image b4mrjmyv2xph-payment-service Built 
+[Thread-37] INFO tc.docker.exe -  Network b4mrjmyv2xph_tcc-network Creating 
+[Thread-37] INFO tc.docker.exe -  Volume b4mrjmyv2xph_postgres_data Creating 
+[Thread-37] INFO tc.docker.exe -  Network b4mrjmyv2xph_tcc-network Creating 
+[Thread-37] INFO tc.docker.exe -  Volume b4mrjmyv2xph_postgres_data Creating 
+[Thread-37] INFO tc.docker.exe -  Volume b4mrjmyv2xph_postgres_data Created 
+[Thread-37] INFO tc.docker.exe -  Volume b4mrjmyv2xph_postgres_data Created 
+[Thread-37] INFO tc.docker.exe -  Network b4mrjmyv2xph_tcc-network Created 
+[Thread-37] INFO tc.docker.exe -  Network b4mrjmyv2xph_tcc-network Created 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Creating 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Creating 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Created 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Created 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-order-service-1 Creating 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-stock-service-1 Creating 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-payment-service-1 Creating 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-payment-service-1 Created 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-order-service-1 Created 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-stock-service-1 Created 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Starting 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Starting 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Started 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Waiting 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Started 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Waiting 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Healthy 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Healthy 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-stock-service-1 Starting 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-payment-service-1 Starting 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-order-service-1 Starting 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-stock-service-1 Started 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-payment-service-1 Started 
+[Thread-37] INFO tc.docker.exe -  Container b4mrjmyv2xph-order-service-1 Started 
+[main] INFO tc.docker.exe - Docker Compose has finished running
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Creating container for image: alpine/socat:1.7.4.3-r0
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Container alpine/socat:1.7.4.3-r0 is starting: 86babc32e431cb8fdf7bcd7d6a2dc6df31aaab3eafbba83e9f240f736ee95167
+[main] INFO tc.alpine/socat:1.7.4.3-r0 - Container alpine/socat:1.7.4.3-r0 started in PT0.8193835S
+[METRICA] referencia (sem veneno): mediana=1514 ms, max=1795 ms
+[METRICA] com veneno na frente:   mediana=5416 ms, max=5437 ms
+[METRICA] pedidos atrasados (> mediana de referencia + 2000 ms): 8 de 12
+[main] INFO tc.docker.exe - Local Docker Compose is running command: compose down -v
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-order-service-1 Stopping 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-stock-service-1 Stopping 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-payment-service-1 Stopping 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-stock-service-1 Stopped 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-stock-service-1 Removing 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-stock-service-1 Removed 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-payment-service-1 Stopped 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-payment-service-1 Removing 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-payment-service-1 Removed 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-order-service-1 Stopped 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-order-service-1 Removing 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-order-service-1 Removed 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Stopping 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Stopping 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Stopped 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Removing 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-postgres-1 Removed 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Stopped 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Removing 
+[Thread-39] INFO tc.docker.exe -  Container b4mrjmyv2xph-kafka-1 Removed 
+[Thread-39] INFO tc.docker.exe -  Network b4mrjmyv2xph_tcc-network Removing 
+[Thread-39] INFO tc.docker.exe -  Volume b4mrjmyv2xph_postgres_data Removing 
+[Thread-39] INFO tc.docker.exe -  Volume b4mrjmyv2xph_postgres_data Removed 
+[Thread-39] INFO tc.docker.exe -  Network b4mrjmyv2xph_tcc-network Removed 
+[main] INFO tc.docker.exe - Docker Compose has finished running
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 41.24 s -- in br.com.gabriel.pedidoeventos.integrationtests.RetryDlqIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  03:51 min
+[INFO] Finished at: 2026-12-12T05:02:22-03:00
+[INFO] ------------------------------------------------------------------------
