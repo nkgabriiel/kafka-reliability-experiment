@@ -43,6 +43,7 @@ public class PedidoService {
         estoqueService.baixarEstoque(itensParaBaixa);
 
         pedido.setStatus(StatusPedido.CONCLUIDO);
+        pedido.setDataConclusao(Instant.now());
         return pedido;
     }
 }

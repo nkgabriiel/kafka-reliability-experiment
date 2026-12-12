@@ -39,6 +39,10 @@ public class Pedido {
     @Column(nullable = false, updatable = false)
     private Instant dataCriacao = Instant.now();
 
+    /** Rerodada (M1): instante em que o pedido chegou a um estado final, gravado na mesma transação da mudança. */
+    @Column
+    private Instant dataConclusao;
+
     public void adicionarItem(ItemPedido item) {
         item.setPedido(this);
         this.itens.add(item);

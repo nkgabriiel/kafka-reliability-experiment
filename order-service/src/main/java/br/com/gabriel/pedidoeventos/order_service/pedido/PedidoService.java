@@ -72,6 +72,7 @@ public class PedidoService {
         Pedido pedido = pedidoRepository.findById(evento.pedidoId())
                 .orElseThrow(() -> new NoSuchElementException("Pedido %s não encontrado".formatted(evento.pedidoId())));
         pedido.setStatus(StatusPedido.CANCELADO);
+        pedido.setDataConclusao(Instant.now());
         pedido.setMotivoCancelamento(evento.motivoRecusa());
         log.info("Pedido cancelado por recusa de pagamento: {}", evento.motivoRecusa());
     }
@@ -88,10 +89,12 @@ public class PedidoService {
         switch (evento.status()) {
             case ESTOQUE_RESERVADO -> {
                 pedido.setStatus(StatusPedido.CONCLUIDO);
+                pedido.setDataConclusao(Instant.now());
                 log.info("Pedido concluído: estoque reservado com sucesso");
             }
             case ESTOQUE_INDISPONIVEL -> {
                 pedido.setStatus(StatusPedido.CANCELADO);
+                pedido.setDataConclusao(Instant.now());
                 pedido.setMotivoCancelamento(evento.motivo());
                 log.info("Pedido cancelado por estoque indisponível: {}", evento.motivo());
             }
@@ -112,6 +115,7 @@ public class PedidoService {
         pedidoRepository.findById(evento.pedidoId()).ifPresentOrElse(pedido -> {
             if (pedido.getStatus() == StatusPedido.PENDENTE) {
                 pedido.setStatus(StatusPedido.CANCELADO);
+                pedido.setDataConclusao(Instant.now());
                 pedido.setMotivoCancelamento("Falha técnica no processamento do pagamento (mensagem isolada na DLQ)");
                 log.info("Pedido cancelado: o processamento do pagamento esgotou as tentativas");
             }
