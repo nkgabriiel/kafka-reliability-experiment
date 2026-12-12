@@ -1,0 +1,51 @@
+[05:02:41] saída: results\rerodada\diferenciais\m1-m7-instantes-e-logs
+[05:02:41] construindo imagens (uma vez; o código é o mesmo para todas as versões)
+[05:03:19] subindo kafka, postgres e toxiproxy
+[05:03:31] === [1/4] v0 / kill_ack: queda do pagamento na janela do ack (gravou, ainda não confirmou)
+[05:04:11]     rep 1/1: concluidos=13/13 criacao_falhou=7 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.02s p95=0.03s vazao=2.07/s valida=sim sinal= p50_db=0.002s rec_db=0.0s
+[05:04:11] === [2/4] v0 / controle_2: controle sem falha, 2 pedidos/s (60 pedidos)
+[05:04:51]     rep 1/1: concluidos=60/60 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.02s p95=0.03s vazao=2.02/s valida=sim sinal= p50_db=0.002s rec_db=s
+[05:04:51] === [3/4] v4 / kill_ack: queda do pagamento na janela do ack (gravou, ainda não confirmou)
+[05:05:46]     rep 1/1: concluidos=20/20 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=8.01s p95=12.91s vazao=0.96/s valida=sim sinal=3 p50_db=7.874s rec_db=14.56s
+[05:05:46] === [4/4] v4 / controle_2: controle sem falha, 2 pedidos/s (60 pedidos)
+[05:06:37]     rep 1/1: concluidos=60/60 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.87s p95=1.2s vazao=1.97/s valida=sim sinal= p50_db=0.776s rec_db=s
+[05:06:39] concluído: results\rerodada\diferenciais\m1-m7-instantes-e-logs\bateria.csv
+[05:06:43] saída: results\rerodada\diferenciais\m2-poller-100ms
+[05:06:43] subindo kafka, postgres e toxiproxy
+[05:06:55] === [1/1] v4 / controle_2: controle sem falha, 2 pedidos/s (60 pedidos)
+[05:07:49]     rep 1/1: concluidos=60/60 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.36s p95=0.4s vazao=2.02/s valida=sim sinal= p50_db=0.217s rec_db=s
+[05:07:52] concluído: results\rerodada\diferenciais\m2-poller-100ms\bateria.csv
+[05:07:55] saída: results\rerodada\diferenciais\m8-order-timeout-45000
+[05:07:55] subindo kafka, postgres e toxiproxy
+[05:08:08] === [1/1] v4 / queda_pedidos: queda do order-service (a porta de entrada) no meio da carga
+[05:09:22]     rep 1/1: concluidos=11/11 criacao_falhou=9 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.94s p95=45.27s vazao=0.22/s valida=sim sinal= p50_db=0.821s rec_db=44.71s
+[05:09:25] concluído: results\rerodada\diferenciais\m8-order-timeout-45000\bateria.csv
+[05:09:29] saída: results\rerodada\diferenciais\m8-order-timeout-6000
+[05:09:29] subindo kafka, postgres e toxiproxy
+[05:09:41] === [1/1] v4 / queda_pedidos: queda do order-service (a porta de entrada) no meio da carga
+[05:10:35]     rep 1/1: concluidos=11/11 criacao_falhou=9 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=1.36s p95=7.0s vazao=0.95/s valida=sim sinal= p50_db=0.961s rec_db=5.98s
+[05:10:38] concluído: results\rerodada\diferenciais\m8-order-timeout-6000\bateria.csv
+[05:10:41] saída: results\rerodada\diferenciais\m7-logs-de-erro
+[05:10:41] subindo kafka, postgres e toxiproxy
+[05:10:54] === [1/2] v3 / falha_transitoria: 50% das chamadas do pagamento falham de forma aleatória
+[05:11:29]     rep 1/1: concluidos=40/40 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.67s p95=2.76s vazao=3.84/s valida=sim sinal=23 p50_db=0.556s rec_db=s
+[05:11:29] === [2/2] v5 / falha_transitoria: 50% das chamadas do pagamento falham de forma aleatória
+[05:12:40]     rep 1/1: concluidos=37/40 criacao_falhou=0 perdidos=3 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=3 p50=2.8s p95=8.68s vazao=2.37/s valida=sim sinal=19 p50_db=2.625s rec_db=s
+[05:12:43] concluído: results\rerodada\diferenciais\m7-logs-de-erro\bateria.csv
+[05:12:43] === v2 / falha_transitoria_obs120: só vale para ['v3'], pulando
+[05:12:43] === v2 / retry_9_obs120: só vale para ['v6'], pulando
+[05:12:43] === v3 / kill_publicacao_obs120: só vale para ['v2'], pulando
+[05:12:43] === v3 / retry_9_obs120: só vale para ['v6'], pulando
+[05:12:43] === v6 / kill_publicacao_obs120: só vale para ['v2'], pulando
+[05:12:43] === v6 / falha_transitoria_obs120: só vale para ['v3'], pulando
+[05:12:46] saída: results\rerodada\diferenciais\r4-obs120
+[05:12:46] subindo kafka, postgres e toxiproxy
+[05:12:59] === [1/3] v2 / kill_publicacao_obs120: queda do pagamento entre o commit e a publicação, com observação de 120 s
+[05:13:53]     rep 1/1: concluidos=20/20 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=4 estoque_extra=1 reserva_sem_pagamento=0 dlq=0 p50=9.93s p95=16.68s vazao=0.77/s valida=sim sinal=3 p50_db=10.47s rec_db=19.46s
+[05:13:53] === [2/3] v3 / falha_transitoria_obs120: 50% das chamadas do pagamento falham de forma aleatória, com observação de 120 s
+[05:14:24]     rep 1/1: concluidos=40/40 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.58s p95=2.41s vazao=4.03/s valida=sim sinal=18 p50_db=0.52s rec_db=s
+[05:14:24] === [3/3] v6 / retry_9_obs120: falha passageira de 50% com 9 retentativa(s) no retry, com observação de 120 s
+[05:15:25]     rep 1/1: concluidos=40/40 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=4.61s p95=16.74s vazao=1.61/s valida=sim sinal=17 p50_db=4.175s rec_db=s
+[05:15:28] concluído: results\rerodada\diferenciais\r4-obs120\bateria.csv
+gravado: results\rerodada\diferenciais\r4-obs120\casos.md
+diferenciais concluídos

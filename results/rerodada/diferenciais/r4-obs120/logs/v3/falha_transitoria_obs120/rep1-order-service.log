@@ -1,0 +1,338 @@
+2026-12-12T08:14:08.423Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T08:14:08.424Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T08:14:08.424Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-12T08:14:08.538Z  WARN 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: PedidoRequest#itens()
+2026-12-12T08:14:08.541Z  WARN 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: PedidoRequest#br.com.gabriel.pedidoeventos.order_service.pedido.dto.PedidoRequest(List)
+2026-12-12T08:14:08.542Z  WARN 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: itens
+2026-12-12T08:14:08.584Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:08.641Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:08.653Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [kafka:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = order-service-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-12-12T08:14:08.654Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T08:14:08.661Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=order-service-producer-1] Instantiated an idempotent producer.
+2026-12-12T08:14:08.671Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T08:14:08.671Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T08:14:08.671Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797063248671
+2026-12-12T08:14:08.675Z  INFO 1 --- [order-service] [vice-producer-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-12T08:14:08.676Z  INFO 1 --- [order-service] [vice-producer-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=order-service-producer-1] ProducerId set to 4 with epoch 0
+2026-12-12T08:14:08.789Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=14523f92-d32c-4cf5-a2bc-06c1865f6eb1] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:08.791Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=14523f92-d32c-4cf5-a2bc-06c1865f6eb1] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:09.019Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:09.329Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=14523f92-d32c-4cf5-a2bc-06c1865f6eb1] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:09.405Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:09.408Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a2e9084f-7107-442e-8e4c-845e4c957757] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:09.417Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=14523f92-d32c-4cf5-a2bc-06c1865f6eb1] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:09.420Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=14523f92-d32c-4cf5-a2bc-06c1865f6eb1] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:09.978Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=4f18f404-f365-4141-aea4-9a95ce7a8c57] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:09.981Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=4f18f404-f365-4141-aea4-9a95ce7a8c57] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:10.005Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=4f18f404-f365-4141-aea4-9a95ce7a8c57] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:10.019Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=4f18f404-f365-4141-aea4-9a95ce7a8c57] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:10.021Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=4f18f404-f365-4141-aea4-9a95ce7a8c57] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:10.417Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=50d8c88a-77d1-4465-9b2d-57ba633a1a18] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:10.419Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=50d8c88a-77d1-4465-9b2d-57ba633a1a18] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:10.444Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=6ca67c52-bb5d-4e9d-aa2c-7cbad3eab4fc] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:10.447Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=6ca67c52-bb5d-4e9d-aa2c-7cbad3eab4fc] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:10.453Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=50d8c88a-77d1-4465-9b2d-57ba633a1a18] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:10.467Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=50d8c88a-77d1-4465-9b2d-57ba633a1a18] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:10.469Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=50d8c88a-77d1-4465-9b2d-57ba633a1a18] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:10.475Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=6ca67c52-bb5d-4e9d-aa2c-7cbad3eab4fc] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:10.489Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=6ca67c52-bb5d-4e9d-aa2c-7cbad3eab4fc] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:10.491Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=6ca67c52-bb5d-4e9d-aa2c-7cbad3eab4fc] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:10.893Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=2433a70c-fbec-471b-b14e-92dbb7bb396d] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:10.894Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=2433a70c-fbec-471b-b14e-92dbb7bb396d] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:10.902Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=a0193c74-4b51-4fd3-a425-d7fbc88a1d09] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:10.904Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=a0193c74-4b51-4fd3-a425-d7fbc88a1d09] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:10.917Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=2433a70c-fbec-471b-b14e-92dbb7bb396d] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:10.926Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=a0193c74-4b51-4fd3-a425-d7fbc88a1d09] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:10.933Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=2433a70c-fbec-471b-b14e-92dbb7bb396d] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:10.936Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=2433a70c-fbec-471b-b14e-92dbb7bb396d] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:10.953Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a0193c74-4b51-4fd3-a425-d7fbc88a1d09] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:10.955Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a0193c74-4b51-4fd3-a425-d7fbc88a1d09] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:11.369Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=e4831897-45a5-4d14-9f40-d17334117284] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:11.370Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=e4831897-45a5-4d14-9f40-d17334117284] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:11.400Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=968560ef-0596-4bca-9824-4a66557ac414] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:11.401Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=968560ef-0596-4bca-9824-4a66557ac414] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:11.895Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=e4831897-45a5-4d14-9f40-d17334117284] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:11.909Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=e4831897-45a5-4d14-9f40-d17334117284] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:11.911Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=d9de9345-3a1b-4f8c-af1b-8590fd963bd0] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:11.916Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=e4831897-45a5-4d14-9f40-d17334117284] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:11.918Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=d9de9345-3a1b-4f8c-af1b-8590fd963bd0] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:11.933Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=968560ef-0596-4bca-9824-4a66557ac414] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:11.944Z  INFO 1 --- [order-service] [nio-8080-exec-8] [pedidoId=bf41af80-28a6-4b84-8daf-264ae3ed3894] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:11.946Z  INFO 1 --- [order-service] [nio-8080-exec-8] [pedidoId=bf41af80-28a6-4b84-8daf-264ae3ed3894] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:11.955Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=968560ef-0596-4bca-9824-4a66557ac414] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:11.958Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=968560ef-0596-4bca-9824-4a66557ac414] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:11.958Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=b98eef0b-430d-4e00-b393-f63f09ba8110] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:11.960Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=b98eef0b-430d-4e00-b393-f63f09ba8110] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:11.964Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=d9de9345-3a1b-4f8c-af1b-8590fd963bd0] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:11.972Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=bf41af80-28a6-4b84-8daf-264ae3ed3894] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:11.982Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=d9de9345-3a1b-4f8c-af1b-8590fd963bd0] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:11.984Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=d9de9345-3a1b-4f8c-af1b-8590fd963bd0] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:11.992Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=bf41af80-28a6-4b84-8daf-264ae3ed3894] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:11.996Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=bf41af80-28a6-4b84-8daf-264ae3ed3894] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:12.412Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=f37501f3-7152-4f81-9fa9-b782b444c792] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:12.413Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=f37501f3-7152-4f81-9fa9-b782b444c792] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:12.438Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=90f88b53-1668-4f69-9963-61db5186a8d1] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:12.440Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=90f88b53-1668-4f69-9963-61db5186a8d1] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:12.463Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=b98eef0b-430d-4e00-b393-f63f09ba8110] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:12.471Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=336c32cf-91b1-4a86-a23f-f1c80c1854a0] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:12.473Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=336c32cf-91b1-4a86-a23f-f1c80c1854a0] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:12.480Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=b98eef0b-430d-4e00-b393-f63f09ba8110] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:12.483Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=b98eef0b-430d-4e00-b393-f63f09ba8110] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:12.497Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=336c32cf-91b1-4a86-a23f-f1c80c1854a0] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:12.513Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=336c32cf-91b1-4a86-a23f-f1c80c1854a0] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:12.516Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=336c32cf-91b1-4a86-a23f-f1c80c1854a0] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:12.930Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=c70f53d8-f974-4568-b05f-86d4f2466f0f] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:12.933Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=c70f53d8-f974-4568-b05f-86d4f2466f0f] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:12.956Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=c70f53d8-f974-4568-b05f-86d4f2466f0f] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:12.966Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=f37501f3-7152-4f81-9fa9-b782b444c792] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:12.968Z  INFO 1 --- [order-service] [nio-8080-exec-4] [pedidoId=0b44f802-aab1-4cf3-bd22-5dd9434710e3] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:12.969Z  INFO 1 --- [order-service] [nio-8080-exec-4] [pedidoId=0b44f802-aab1-4cf3-bd22-5dd9434710e3] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:12.971Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=c70f53d8-f974-4568-b05f-86d4f2466f0f] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:12.973Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=c70f53d8-f974-4568-b05f-86d4f2466f0f] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:12.997Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=f37501f3-7152-4f81-9fa9-b782b444c792] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:13.005Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=f37501f3-7152-4f81-9fa9-b782b444c792] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:13.432Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=24f464d4-ceb5-46e2-8f42-8d7fd0d3c935] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:13.434Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=24f464d4-ceb5-46e2-8f42-8d7fd0d3c935] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:13.456Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=0b44f802-aab1-4cf3-bd22-5dd9434710e3] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:13.463Z  INFO 1 --- [order-service] [io-8080-exec-10] [pedidoId=a8a32bb5-f1cc-40bf-9e43-d571a72e37fd] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:13.466Z  INFO 1 --- [order-service] [io-8080-exec-10] [pedidoId=a8a32bb5-f1cc-40bf-9e43-d571a72e37fd] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:13.469Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=90f88b53-1668-4f69-9963-61db5186a8d1] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:13.469Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=0b44f802-aab1-4cf3-bd22-5dd9434710e3] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:13.473Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=0b44f802-aab1-4cf3-bd22-5dd9434710e3] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:13.474Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=77334fe8-b745-4626-8d95-d55cd6df2452] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:13.476Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=77334fe8-b745-4626-8d95-d55cd6df2452] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:13.482Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=90f88b53-1668-4f69-9963-61db5186a8d1] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:13.484Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=90f88b53-1668-4f69-9963-61db5186a8d1] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:13.487Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=a8a32bb5-f1cc-40bf-9e43-d571a72e37fd] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:13.500Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a8a32bb5-f1cc-40bf-9e43-d571a72e37fd] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:13.503Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a8a32bb5-f1cc-40bf-9e43-d571a72e37fd] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:13.957Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=24f464d4-ceb5-46e2-8f42-8d7fd0d3c935] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:13.958Z  INFO 1 --- [order-service] [nio-8080-exec-8] [pedidoId=96d82874-35b9-4a7a-903a-920c5e7c5cc6] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:13.959Z  INFO 1 --- [order-service] [nio-8080-exec-8] [pedidoId=96d82874-35b9-4a7a-903a-920c5e7c5cc6] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:13.967Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=c1888667-aeea-4862-b72f-3889e0ab1f9e] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:13.969Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=c1888667-aeea-4862-b72f-3889e0ab1f9e] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:13.970Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=24f464d4-ceb5-46e2-8f42-8d7fd0d3c935] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:13.971Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=24f464d4-ceb5-46e2-8f42-8d7fd0d3c935] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:13.982Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=77334fe8-b745-4626-8d95-d55cd6df2452] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:13.985Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=96d82874-35b9-4a7a-903a-920c5e7c5cc6] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:13.995Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=77334fe8-b745-4626-8d95-d55cd6df2452] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:13.998Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=77334fe8-b745-4626-8d95-d55cd6df2452] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:14.001Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=96d82874-35b9-4a7a-903a-920c5e7c5cc6] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:14.003Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=96d82874-35b9-4a7a-903a-920c5e7c5cc6] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:14.450Z  INFO 1 --- [order-service] [nio-8080-exec-4] [pedidoId=7a4be827-db60-42ac-83ab-2ea840bab93b] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:14.451Z  INFO 1 --- [order-service] [nio-8080-exec-4] [pedidoId=7a4be827-db60-42ac-83ab-2ea840bab93b] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:14.472Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=7a4be827-db60-42ac-83ab-2ea840bab93b] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:14.479Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=5aa45d53-8fa2-487f-beef-f6edb5e571b2] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:14.481Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=5aa45d53-8fa2-487f-beef-f6edb5e571b2] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:14.485Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=7a4be827-db60-42ac-83ab-2ea840bab93b] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:14.487Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=7a4be827-db60-42ac-83ab-2ea840bab93b] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:14.510Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=059778cb-f8d8-4e2e-a182-da5c244517f9] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:14.511Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=059778cb-f8d8-4e2e-a182-da5c244517f9] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:14.983Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=9919374d-6370-4eb5-80bd-7152299fce6f] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:14.985Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=9919374d-6370-4eb5-80bd-7152299fce6f] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:14.992Z  INFO 1 --- [order-service] [nio-8080-exec-4] [pedidoId=2e14ab1b-6b84-49b0-abbc-fd8c138b13f6] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:14.993Z  INFO 1 --- [order-service] [nio-8080-exec-4] [pedidoId=2e14ab1b-6b84-49b0-abbc-fd8c138b13f6] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:15.002Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=95d51187-f597-47b5-babd-7cb356454f21] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:15.003Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=95d51187-f597-47b5-babd-7cb356454f21] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:15.017Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=5aa45d53-8fa2-487f-beef-f6edb5e571b2] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:15.019Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=2e14ab1b-6b84-49b0-abbc-fd8c138b13f6] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:15.029Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=5aa45d53-8fa2-487f-beef-f6edb5e571b2] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:15.032Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=5aa45d53-8fa2-487f-beef-f6edb5e571b2] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:15.034Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=2e14ab1b-6b84-49b0-abbc-fd8c138b13f6] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:15.036Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=2e14ab1b-6b84-49b0-abbc-fd8c138b13f6] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:15.462Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=8b5f1da5-8f19-43fe-9ab4-7f1fbf753f6d] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:15.464Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=8b5f1da5-8f19-43fe-9ab4-7f1fbf753f6d] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:15.472Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=c148abf7-0363-4e24-9248-99429867ff3f] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:15.473Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=c148abf7-0363-4e24-9248-99429867ff3f] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:15.946Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=05272688-eb60-41da-9a10-2e88c8d94dc9] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:15.948Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=05272688-eb60-41da-9a10-2e88c8d94dc9] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:15.969Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=c148abf7-0363-4e24-9248-99429867ff3f] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:15.971Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=05272688-eb60-41da-9a10-2e88c8d94dc9] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:15.977Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=3dfb988c-17e5-4074-8efa-21667a02f513] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:15.978Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=3dfb988c-17e5-4074-8efa-21667a02f513] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:15.983Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=c148abf7-0363-4e24-9248-99429867ff3f] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:15.986Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=c148abf7-0363-4e24-9248-99429867ff3f] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:15.988Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=c1888667-aeea-4862-b72f-3889e0ab1f9e] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:15.988Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=05272688-eb60-41da-9a10-2e88c8d94dc9] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:15.990Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=05272688-eb60-41da-9a10-2e88c8d94dc9] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:15.994Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=059778cb-f8d8-4e2e-a182-da5c244517f9] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:15.997Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=95d51187-f597-47b5-babd-7cb356454f21] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:16.004Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=c1888667-aeea-4862-b72f-3889e0ab1f9e] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:16.004Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=8b5f1da5-8f19-43fe-9ab4-7f1fbf753f6d] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:16.007Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=c1888667-aeea-4862-b72f-3889e0ab1f9e] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:16.012Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=9919374d-6370-4eb5-80bd-7152299fce6f] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:16.014Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=059778cb-f8d8-4e2e-a182-da5c244517f9] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:16.015Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=3dfb988c-17e5-4074-8efa-21667a02f513] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:16.017Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=059778cb-f8d8-4e2e-a182-da5c244517f9] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:16.024Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=95d51187-f597-47b5-babd-7cb356454f21] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:16.026Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=95d51187-f597-47b5-babd-7cb356454f21] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:16.030Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=8b5f1da5-8f19-43fe-9ab4-7f1fbf753f6d] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:16.034Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=8b5f1da5-8f19-43fe-9ab4-7f1fbf753f6d] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:16.039Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=9919374d-6370-4eb5-80bd-7152299fce6f] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:16.042Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=9919374d-6370-4eb5-80bd-7152299fce6f] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:16.049Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=3dfb988c-17e5-4074-8efa-21667a02f513] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:16.052Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=3dfb988c-17e5-4074-8efa-21667a02f513] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:16.482Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=f1126eed-f928-4150-a151-e1782aefa213] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:16.484Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=f1126eed-f928-4150-a151-e1782aefa213] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:16.504Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=8bd33898-b7fd-419b-886c-34348e132062] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:16.505Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=8bd33898-b7fd-419b-886c-34348e132062] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:16.536Z  INFO 1 --- [order-service] [nio-8080-exec-4] [pedidoId=a8f33e89-4ce7-495b-b08d-f5ec79678099] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:16.537Z  INFO 1 --- [order-service] [nio-8080-exec-4] [pedidoId=a8f33e89-4ce7-495b-b08d-f5ec79678099] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:16.539Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=f1126eed-f928-4150-a151-e1782aefa213] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:16.542Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=8bd33898-b7fd-419b-886c-34348e132062] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:16.555Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=f1126eed-f928-4150-a151-e1782aefa213] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:16.557Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=f1126eed-f928-4150-a151-e1782aefa213] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:16.561Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=8bd33898-b7fd-419b-886c-34348e132062] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:16.563Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=8bd33898-b7fd-419b-886c-34348e132062] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:17.044Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=b3a25893-e6c9-40cb-b0e2-b60f05e5adb2] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:17.046Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=b3a25893-e6c9-40cb-b0e2-b60f05e5adb2] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:17.056Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=7c5e64d1-2ff7-4729-8418-cc6686789af5] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:17.057Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=7c5e64d1-2ff7-4729-8418-cc6686789af5] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:17.077Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=62c5a4af-bbd1-4317-b07e-b97b29c11d3b] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:17.079Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=62c5a4af-bbd1-4317-b07e-b97b29c11d3b] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:17.101Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=a8f33e89-4ce7-495b-b08d-f5ec79678099] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:17.120Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a8f33e89-4ce7-495b-b08d-f5ec79678099] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:17.123Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a8f33e89-4ce7-495b-b08d-f5ec79678099] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:17.529Z  INFO 1 --- [order-service] [nio-8080-exec-8] [pedidoId=305f5c71-8c18-4a6a-9c3a-28bede0adb16] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:17.530Z  INFO 1 --- [order-service] [nio-8080-exec-8] [pedidoId=305f5c71-8c18-4a6a-9c3a-28bede0adb16] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:17.551Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=b3a25893-e6c9-40cb-b0e2-b60f05e5adb2] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:17.554Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=305f5c71-8c18-4a6a-9c3a-28bede0adb16] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:17.560Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=4d52e7a8-2407-4404-8f32-d471bd000009] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:17.561Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=4d52e7a8-2407-4404-8f32-d471bd000009] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:17.563Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=b3a25893-e6c9-40cb-b0e2-b60f05e5adb2] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:17.564Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=b3a25893-e6c9-40cb-b0e2-b60f05e5adb2] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:17.566Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=305f5c71-8c18-4a6a-9c3a-28bede0adb16] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:17.568Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=305f5c71-8c18-4a6a-9c3a-28bede0adb16] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:18.023Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=e621dde4-e9bf-4e0a-9d10-16d79570fd86] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:18.024Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=e621dde4-e9bf-4e0a-9d10-16d79570fd86] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:18.054Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=7b5d3635-3fbe-4f87-b5ab-feb0a67f1a24] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T08:14:18.056Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=7b5d3635-3fbe-4f87-b5ab-feb0a67f1a24] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T08:14:18.587Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=62c5a4af-bbd1-4317-b07e-b97b29c11d3b] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:18.589Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=4d52e7a8-2407-4404-8f32-d471bd000009] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:18.600Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=62c5a4af-bbd1-4317-b07e-b97b29c11d3b] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:18.602Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=62c5a4af-bbd1-4317-b07e-b97b29c11d3b] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:18.604Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=4d52e7a8-2407-4404-8f32-d471bd000009] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:18.605Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=4d52e7a8-2407-4404-8f32-d471bd000009] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:19.088Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=7c5e64d1-2ff7-4729-8418-cc6686789af5] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:19.094Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=e621dde4-e9bf-4e0a-9d10-16d79570fd86] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:19.115Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=7c5e64d1-2ff7-4729-8418-cc6686789af5] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:19.118Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=7c5e64d1-2ff7-4729-8418-cc6686789af5] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:19.123Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=e621dde4-e9bf-4e0a-9d10-16d79570fd86] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:19.125Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=e621dde4-e9bf-4e0a-9d10-16d79570fd86] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T08:14:19.588Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=7b5d3635-3fbe-4f87-b5ab-feb0a67f1a24] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T08:14:19.601Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=7b5d3635-3fbe-4f87-b5ab-feb0a67f1a24] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T08:14:19.603Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=7b5d3635-3fbe-4f87-b5ab-feb0a67f1a24] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
