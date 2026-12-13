@@ -1,0 +1,1115 @@
+2026-12-13T06:05:46.987Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=0711d061-143f-4dbd-85c6-1baf988205a7] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:46.992Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=0711d061-143f-4dbd-85c6-1baf988205a7] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:05:47.172Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=0711d061-143f-4dbd-85c6-1baf988205a7] b.c.g.p.p.outbox.OutboxPublisher         : Evento bfa78cac-c205-4bf0-ae48-907cc9d9fda6 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:05:48.997Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=cea29dfb-437b-43f7-b8c7-527d4739c07e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:49.003Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=cea29dfb-437b-43f7-b8c7-527d4739c07e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:05:49.189Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=cea29dfb-437b-43f7-b8c7-527d4739c07e] b.c.g.p.p.outbox.OutboxPublisher         : Evento d6e5e6f9-ea72-4177-b21f-34458a03b58b publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:05:50.509Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=69550b1c-e6b5-4ff3-88d7-5176d077a60a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:50.514Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=69550b1c-e6b5-4ff3-88d7-5176d077a60a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:05:50.705Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=69550b1c-e6b5-4ff3-88d7-5176d077a60a] b.c.g.p.p.outbox.OutboxPublisher         : Evento 166582d8-6bfb-4ce4-9980-c399e9b12a88 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:05:51.521Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=76add3ed-f035-4126-a458-c385f564d632] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:51.526Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=76add3ed-f035-4126-a458-c385f564d632] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:05:51.719Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=76add3ed-f035-4126-a458-c385f564d632] b.c.g.p.p.outbox.OutboxPublisher         : Evento a2f0a325-a6e7-47d4-988c-38edd93bedf3 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:05:52.531Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=dcdd8290-3ee0-477f-80a9-9eef794832a7] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:52.535Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=dcdd8290-3ee0-477f-80a9-9eef794832a7] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:05:52.732Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=dcdd8290-3ee0-477f-80a9-9eef794832a7] b.c.g.p.p.outbox.OutboxPublisher         : Evento d6e6b7a8-570f-486d-9197-1717a2c4ed67 publicado em pagamentos.processados a partir da outbox
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-13T06:05:55.152Z  INFO 1 --- [payment-service] [           main] [pedidoId=] b.c.g.p.p.PaymentServiceApplication      : Starting PaymentServiceApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+2026-12-13T06:05:55.157Z  INFO 1 --- [payment-service] [           main] [pedidoId=] b.c.g.p.p.PaymentServiceApplication      : The following 6 profiles are active: "v6b", "producer-idempotente", "dedupe", "outbox", "retry-dlq", "transacoes-e-outbox"
+2026-12-13T06:05:55.631Z  INFO 1 --- [payment-service] [           main] [pedidoId=] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-13T06:05:55.664Z  INFO 1 --- [payment-service] [           main] [pedidoId=] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 27 ms. Found 3 JPA repository interfaces.
+2026-12-13T06:05:56.065Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-13T06:05:56.074Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-13T06:05:56.074Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-13T06:05:56.094Z  INFO 1 --- [payment-service] [           main] [pedidoId=] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 892 ms
+2026-12-13T06:05:56.225Z  INFO 1 --- [payment-service] [           main] [pedidoId=] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-13T06:05:56.269Z  INFO 1 --- [payment-service] [           main] [pedidoId=] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-13T06:05:56.599Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-13T06:05:56.626Z  INFO 1 --- [payment-service] [           main] [pedidoId=] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-13T06:05:56.754Z  INFO 1 --- [payment-service] [           main] [pedidoId=] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@20184ade
+2026-12-13T06:05:56.755Z  INFO 1 --- [payment-service] [           main] [pedidoId=] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-13T06:05:56.811Z  INFO 1 --- [payment-service] [           main] [pedidoId=] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://postgres:5432/tcc_pedidos?currentSchema=pagamento]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.16
+	Default catalog/schema: tcc_pedidos/pagamento
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-13T06:05:57.531Z  INFO 1 --- [payment-service] [           main] [pedidoId=] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-13T06:05:57.576Z  INFO 1 --- [payment-service] [           main] [pedidoId=] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13T06:05:57.631Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-13T06:05:58.207Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : AdminClientConfig values: 
+	bootstrap.controllers = []
+	bootstrap.servers = [kafka:9092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-service-admin-0
+	config.providers = []
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = false
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2026-12-13T06:05:58.298Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-13T06:05:58.298Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-13T06:05:58.298Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797141958297
+2026-12-13T06:05:58.524Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-12-13T06:05:58.524Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-13T06:05:58.524Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-12-13T06:05:58.525Z  INFO 1 --- [payment-service] [service-admin-0] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : App info kafka.admin.client for payment-service-admin-0 unregistered
+2026-12-13T06:05:58.527Z  INFO 1 --- [payment-service] [service-admin-0] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-12-13T06:05:58.527Z  INFO 1 --- [payment-service] [service-admin-0] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-13T06:05:58.528Z  INFO 1 --- [payment-service] [service-admin-0] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-12-13T06:05:58.538Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-13T06:05:58.553Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-payment-service-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = payment-service
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 1000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 6000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-13T06:05:58.578Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-13T06:05:58.612Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-13T06:05:58.613Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-13T06:05:58.613Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797141958612
+2026-12-13T06:05:58.614Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] Subscribed to topic(s): pedidos.criados
+2026-12-13T06:05:58.618Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-payment-service-2
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = payment-service
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 1000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 6000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-13T06:05:58.618Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-13T06:05:58.622Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-13T06:05:58.622Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-13T06:05:58.622Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797141958622
+2026-12-13T06:05:58.622Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] Subscribed to topic(s): pedidos.criados
+2026-12-13T06:05:58.624Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-payment-service-3
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = payment-service
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 1000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 6000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-13T06:05:58.624Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-13T06:05:58.627Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-13T06:05:58.627Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-13T06:05:58.627Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797141958627
+2026-12-13T06:05:58.627Z  INFO 1 --- [payment-service] [           main] [pedidoId=] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Subscribed to topic(s): pedidos.criados
+2026-12-13T06:05:58.635Z  INFO 1 --- [payment-service] [           main] [pedidoId=] b.c.g.p.p.PaymentServiceApplication      : Started PaymentServiceApplication in 3.823 seconds (process running for 4.183)
+2026-12-13T06:05:58.642Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-13T06:05:58.642Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-13T06:05:58.642Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-13T06:05:58.647Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-13T06:05:58.647Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-13T06:05:58.647Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-13T06:05:58.648Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] (Re-)joining group
+2026-12-13T06:05:58.648Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] (Re-)joining group
+2026-12-13T06:05:58.648Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] (Re-)joining group
+2026-12-13T06:05:58.659Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] Request joining group due to: need to re-join with the given member-id: consumer-payment-service-1-a9038e3c-76a4-4ec7-ae78-400a868dbe79
+2026-12-13T06:05:58.659Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Request joining group due to: need to re-join with the given member-id: consumer-payment-service-3-a1d52ed3-926a-469b-a2e0-26d2f2386016
+2026-12-13T06:05:58.660Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] (Re-)joining group
+2026-12-13T06:05:58.660Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] (Re-)joining group
+2026-12-13T06:05:58.660Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] Request joining group due to: need to re-join with the given member-id: consumer-payment-service-2-b899fc31-4209-406c-8b34-14f4df2482c2
+2026-12-13T06:05:58.660Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] (Re-)joining group
+2026-12-13T06:05:59.317Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] Successfully joined group with generation Generation{generationId=48, memberId='consumer-payment-service-2-b899fc31-4209-406c-8b34-14f4df2482c2', protocol='range'}
+2026-12-13T06:05:59.317Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Successfully joined group with generation Generation{generationId=48, memberId='consumer-payment-service-3-a1d52ed3-926a-469b-a2e0-26d2f2386016', protocol='range'}
+2026-12-13T06:05:59.317Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] Successfully joined group with generation Generation{generationId=48, memberId='consumer-payment-service-1-a9038e3c-76a4-4ec7-ae78-400a868dbe79', protocol='range'}
+2026-12-13T06:05:59.322Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Finished assignment for group at generation 48: {consumer-payment-service-3-a1d52ed3-926a-469b-a2e0-26d2f2386016=Assignment(partitions=[pedidos.criados-2]), consumer-payment-service-1-a9038e3c-76a4-4ec7-ae78-400a868dbe79=Assignment(partitions=[pedidos.criados-0]), consumer-payment-service-2-b899fc31-4209-406c-8b34-14f4df2482c2=Assignment(partitions=[pedidos.criados-1])}
+2026-12-13T06:05:59.325Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] Successfully synced group in generation Generation{generationId=48, memberId='consumer-payment-service-2-b899fc31-4209-406c-8b34-14f4df2482c2', protocol='range'}
+2026-12-13T06:05:59.325Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] Successfully synced group in generation Generation{generationId=48, memberId='consumer-payment-service-1-a9038e3c-76a4-4ec7-ae78-400a868dbe79', protocol='range'}
+2026-12-13T06:05:59.325Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Successfully synced group in generation Generation{generationId=48, memberId='consumer-payment-service-3-a1d52ed3-926a-469b-a2e0-26d2f2386016', protocol='range'}
+2026-12-13T06:05:59.326Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] Notifying assignor about the new Assignment(partitions=[pedidos.criados-0])
+2026-12-13T06:05:59.326Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Notifying assignor about the new Assignment(partitions=[pedidos.criados-2])
+2026-12-13T06:05:59.326Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] Notifying assignor about the new Assignment(partitions=[pedidos.criados-1])
+2026-12-13T06:05:59.327Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-2, groupId=payment-service] Adding newly assigned partitions: [pedidos.criados-1]
+2026-12-13T06:05:59.327Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-1, groupId=payment-service] Adding newly assigned partitions: [pedidos.criados-0]
+2026-12-13T06:05:59.327Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-3, groupId=payment-service] Adding newly assigned partitions: [pedidos.criados-2]
+2026-12-13T06:05:59.333Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pedidos.criados-0 to the committed offset FetchPosition{offset=251, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-13T06:05:59.333Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pedidos.criados-1 to the committed offset FetchPosition{offset=247, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-13T06:05:59.333Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pedidos.criados-2 to the committed offset FetchPosition{offset=254, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-13T06:05:59.338Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.s.k.l.KafkaMessageListenerContainer    : payment-service: partitions assigned: [pedidos.criados-1]
+2026-12-13T06:05:59.338Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.s.k.l.KafkaMessageListenerContainer    : payment-service: partitions assigned: [pedidos.criados-2]
+2026-12-13T06:05:59.338Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.s.k.l.KafkaMessageListenerContainer    : payment-service: partitions assigned: [pedidos.criados-0]
+2026-12-13T06:05:59.439Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [kafka:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-service-producer-3
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = pagamento-tx-2
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-12-13T06:05:59.439Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [kafka:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-service-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = pagamento-tx-1
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-12-13T06:05:59.439Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [kafka:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-service-producer-2
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = pagamento-tx-0
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-12-13T06:05:59.440Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-13T06:05:59.440Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-13T06:05:59.440Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-13T06:05:59.450Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-service-producer-1, transactionalId=pagamento-tx-1] Instantiated a transactional producer.
+2026-12-13T06:05:59.450Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-service-producer-3, transactionalId=pagamento-tx-2] Instantiated a transactional producer.
+2026-12-13T06:05:59.450Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-service-producer-2, transactionalId=pagamento-tx-0] Instantiated a transactional producer.
+2026-12-13T06:05:59.463Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-13T06:05:59.463Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-13T06:05:59.463Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797141959463
+2026-12-13T06:05:59.463Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-13T06:05:59.463Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-13T06:05:59.463Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797141959463
+2026-12-13T06:05:59.464Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-13T06:05:59.464Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-13T06:05:59.464Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797141959463
+2026-12-13T06:05:59.465Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-1, transactionalId=pagamento-tx-1] Invoking InitProducerId for the first time in order to acquire a producer ID
+2026-12-13T06:05:59.465Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-2, transactionalId=pagamento-tx-0] Invoking InitProducerId for the first time in order to acquire a producer ID
+2026-12-13T06:05:59.465Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-3, transactionalId=pagamento-tx-2] Invoking InitProducerId for the first time in order to acquire a producer ID
+2026-12-13T06:05:59.468Z  INFO 1 --- [payment-service] [vice-producer-2] [pedidoId=] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-service-producer-2, transactionalId=pagamento-tx-0] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-13T06:05:59.468Z  INFO 1 --- [payment-service] [vice-producer-3] [pedidoId=] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-service-producer-3, transactionalId=pagamento-tx-2] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-13T06:05:59.468Z  INFO 1 --- [payment-service] [vice-producer-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-service-producer-1, transactionalId=pagamento-tx-1] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-13T06:05:59.468Z  INFO 1 --- [payment-service] [vice-producer-3] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-3, transactionalId=pagamento-tx-2] Discovered transaction coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-13T06:05:59.468Z  INFO 1 --- [payment-service] [vice-producer-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-1, transactionalId=pagamento-tx-1] Discovered transaction coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-13T06:05:59.468Z  INFO 1 --- [payment-service] [vice-producer-2] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-2, transactionalId=pagamento-tx-0] Discovered transaction coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-13T06:05:59.573Z  INFO 1 --- [payment-service] [vice-producer-3] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-3, transactionalId=pagamento-tx-2] ProducerId set to 36 with epoch 5
+2026-12-13T06:05:59.573Z  INFO 1 --- [payment-service] [vice-producer-2] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-2, transactionalId=pagamento-tx-0] ProducerId set to 33 with epoch 5
+2026-12-13T06:05:59.573Z  INFO 1 --- [payment-service] [vice-producer-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-1, transactionalId=pagamento-tx-1] ProducerId set to 34 with epoch 5
+2026-12-13T06:05:59.579Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=dcdd8290-3ee0-477f-80a9-9eef794832a7] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:59.579Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:59.579Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=4f2bc3b9-b6b7-4f8e-a993-f7a87cd1e515] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:59.598Z  WARN 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=dcdd8290-3ee0-477f-80a9-9eef794832a7] b.c.g.p.p.kafka.PedidoCriadoListener     : Evento e15025fe-2f9a-437a-a219-7a3b6079f980 já processado, descartando sem reprocessar
+2026-12-13T06:05:59.603Z  INFO 1 --- [payment-service] [vice-producer-3] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-3, transactionalId=pagamento-tx-2] Discovered group coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-13T06:05:59.671Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:05:59.671Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=4f2bc3b9-b6b7-4f8e-a993-f7a87cd1e515] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:05:59.708Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=fa747431-1c3d-4313-92ab-926bec99cf62] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:05:59.715Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=fa747431-1c3d-4313-92ab-926bec99cf62] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:05:59.923Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [kafka:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-service-producer-4
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = pagamento-tx-3
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-12-13T06:05:59.923Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-13T06:05:59.924Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-service-producer-4, transactionalId=pagamento-tx-3] Instantiated a transactional producer.
+2026-12-13T06:05:59.925Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-13T06:05:59.925Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-13T06:05:59.925Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797141959925
+2026-12-13T06:05:59.926Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-4, transactionalId=pagamento-tx-3] Invoking InitProducerId for the first time in order to acquire a producer ID
+2026-12-13T06:05:59.928Z  INFO 1 --- [payment-service] [vice-producer-4] [pedidoId=] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-service-producer-4, transactionalId=pagamento-tx-3] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-13T06:05:59.928Z  INFO 1 --- [payment-service] [vice-producer-4] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-4, transactionalId=pagamento-tx-3] Discovered transaction coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-13T06:06:00.031Z  INFO 1 --- [payment-service] [vice-producer-4] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-4, transactionalId=pagamento-tx-3] ProducerId set to 37 with epoch 5
+2026-12-13T06:06:00.051Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7df98b98-faa7-4039-aca5-a2a1bb82ad9f] b.c.g.p.p.outbox.OutboxPublisher         : Evento 5e743e08-2cce-431f-96ca-d4b92b62b78a publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:00.060Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4f2bc3b9-b6b7-4f8e-a993-f7a87cd1e515] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4a1ae249-bdb7-403d-8421-ff56ee08b8f8 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:00.068Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=fa747431-1c3d-4313-92ab-926bec99cf62] b.c.g.p.p.outbox.OutboxPublisher         : Evento d6dc1170-c62a-46da-ab28-a2a34fb0d5d9 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:01.673Z  INFO 1 --- [payment-service] [vice-producer-2] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-2, transactionalId=pagamento-tx-0] Discovered group coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-13T06:06:01.673Z  INFO 1 --- [payment-service] [vice-producer-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-1, transactionalId=pagamento-tx-1] Discovered group coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-13T06:06:01.719Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=b5ad5291-ae12-44b5-8e36-4a716cb98014] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:01.725Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=b5ad5291-ae12-44b5-8e36-4a716cb98014] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:01.777Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=1c57e193-bdc8-436c-92eb-5465caa0f1b9] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:01.781Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=1c57e193-bdc8-436c-92eb-5465caa0f1b9] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:02.097Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b5ad5291-ae12-44b5-8e36-4a716cb98014] b.c.g.p.p.outbox.OutboxPublisher         : Evento e80f1428-adc2-46e8-b4c0-d9a2b10eb394 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:02.109Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1c57e193-bdc8-436c-92eb-5465caa0f1b9] b.c.g.p.p.outbox.OutboxPublisher         : Evento 736356e8-47d7-4bfe-aa65-f64919da6576 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:03.651Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=ab84fd21-d5ce-45a3-9cf1-31246be3e719] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:03.657Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=ab84fd21-d5ce-45a3-9cf1-31246be3e719] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:03.727Z  INFO 1 --- [payment-service] [vice-producer-4] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-4, transactionalId=pagamento-tx-3] Discovered group coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-13T06:06:03.785Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e46460b6-3f9e-4f5a-9b35-8d6fb4817c13] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:03.791Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e46460b6-3f9e-4f5a-9b35-8d6fb4817c13] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:03.831Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=71fc233e-e488-47d4-80e2-dd869e4248e9] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:03.836Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=71fc233e-e488-47d4-80e2-dd869e4248e9] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:04.129Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ab84fd21-d5ce-45a3-9cf1-31246be3e719] b.c.g.p.p.outbox.OutboxPublisher         : Evento e883d8dc-f01f-4171-910e-6bfedc2ce3c8 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:04.138Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e46460b6-3f9e-4f5a-9b35-8d6fb4817c13] b.c.g.p.p.outbox.OutboxPublisher         : Evento b9e8977c-b563-4440-96dc-b7098c52b1e3 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:04.147Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=71fc233e-e488-47d4-80e2-dd869e4248e9] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1a8b6d7d-5471-499d-b017-0478791179d6 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:05.796Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=958d293a-2edf-4a9f-9ece-d0bbba5c9a4b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:05.801Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=958d293a-2edf-4a9f-9ece-d0bbba5c9a4b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:05.840Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=4e897acc-ab4d-4086-8c45-ccb17bdb9215] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:05.845Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=4e897acc-ab4d-4086-8c45-ccb17bdb9215] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:06.166Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=958d293a-2edf-4a9f-9ece-d0bbba5c9a4b] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9514b8ec-ea93-4d15-984b-2c34000f6680 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:06.176Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4e897acc-ab4d-4086-8c45-ccb17bdb9215] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9269a7f3-66a9-4fc5-aa73-96dd93489a66 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:07.805Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=fbebb4cc-ed9e-48d0-8b1c-62ce4208cdc4] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:07.810Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=fbebb4cc-ed9e-48d0-8b1c-62ce4208cdc4] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:07.849Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=4c0bcd06-3feb-45b0-960a-2b163794d6fb] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:07.855Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=4c0bcd06-3feb-45b0-960a-2b163794d6fb] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:08.195Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=fbebb4cc-ed9e-48d0-8b1c-62ce4208cdc4] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4025b8fe-b74a-4f8e-b286-da2fb2216123 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:08.204Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4c0bcd06-3feb-45b0-960a-2b163794d6fb] b.c.g.p.p.outbox.OutboxPublisher         : Evento f59a896b-9c68-43a3-a15d-a435da37ab0d publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:09.813Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7efc8fde-2897-47c9-91e9-2f0880c3a6e7] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:09.818Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7efc8fde-2897-47c9-91e9-2f0880c3a6e7] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:09.858Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=834d9589-3532-4b5d-b1ce-8b212458e44e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:09.863Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=834d9589-3532-4b5d-b1ce-8b212458e44e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:10.222Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7efc8fde-2897-47c9-91e9-2f0880c3a6e7] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2c2da002-0058-4ffe-8a41-23494b2895a7 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:10.230Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=834d9589-3532-4b5d-b1ce-8b212458e44e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 87768f09-bc9b-4795-9618-71f5403ed062 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:11.823Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=ce2514a0-0d6c-45ca-a298-486929f27277] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:11.829Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=ce2514a0-0d6c-45ca-a298-486929f27277] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:12.247Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ce2514a0-0d6c-45ca-a298-486929f27277] b.c.g.p.p.outbox.OutboxPublisher         : Evento 8216c416-4bcd-4efb-be5b-614a67e7b968 publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:13.834Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=da0e5663-0d1f-41e6-96bd-00b3c735bdf6] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:13.839Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=da0e5663-0d1f-41e6-96bd-00b3c735bdf6] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:14.264Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=da0e5663-0d1f-41e6-96bd-00b3c735bdf6] b.c.g.p.p.outbox.OutboxPublisher         : Evento 15bbee21-3597-40a4-80d8-4bdbff99659d publicado em pagamentos.processados a partir da outbox
+2026-12-13T06:06:15.842Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=390d2956-94d9-40d3-85cf-f8cdce8d3670] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-13T06:06:15.847Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=390d2956-94d9-40d3-85cf-f8cdce8d3670] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-13T06:06:16.283Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=390d2956-94d9-40d3-85cf-f8cdce8d3670] b.c.g.p.p.outbox.OutboxPublisher         : Evento 55d7167b-4568-4155-b050-a86fce6b28e5 publicado em pagamentos.processados a partir da outbox
