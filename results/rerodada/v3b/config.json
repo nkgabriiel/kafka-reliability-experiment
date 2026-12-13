@@ -1,0 +1,80 @@
+{
+  "perfil": "completo",
+  "versoes": [
+    "v3",
+    "v3b"
+  ],
+  "cenarios": {
+    "kill_ack": {
+      "descricao": "queda do pagamento na janela do ack (gravou, ainda não confirmou)",
+      "env": {
+        "ATRASO_ACK_MS": "2000"
+      },
+      "pedidos": 20,
+      "taxa": 2,
+      "espera_max": 35,
+      "espera_pos": 22,
+      "acao": {
+        "tipo": "kill",
+        "alvo": "payment-service",
+        "em": 5.0
+      }
+    },
+    "kill_publicacao": {
+      "descricao": "queda do pagamento entre o commit e a publicação",
+      "env": {
+        "ATRASO_PUBLICACAO_PAYMENT_MS": "2000"
+      },
+      "pedidos": 20,
+      "taxa": 2,
+      "espera_max": 35,
+      "espera_pos": 22,
+      "acao": {
+        "tipo": "kill",
+        "alvo": "payment-service",
+        "em": 5.0
+      }
+    }
+  },
+  "repeticoes": 5,
+  "ambiente_base": {
+    "SESSION_TIMEOUT_MS": "6000",
+    "HEARTBEAT_MS": "1000",
+    "LISTENER_CONCURRENCY": "3"
+  },
+  "estoque_inicial": 1000,
+  "aquecimento": 2,
+  "tentativas_erro": 2,
+  "tentativas_validade": 2,
+  "sorteio_do_instante": true,
+  "semente": 42,
+  "jitter_s": 1.5,
+  "ordem_embaralhada": false,
+  "semente_ordem": null,
+  "ambiente_novo_por_bloco": false,
+  "ordem_dos_blocos": [
+    "v3/kill_ack",
+    "v3/kill_publicacao",
+    "v3b/kill_ack",
+    "v3b/kill_publicacao"
+  ],
+  "repeticoes_por_cenario": {},
+  "logs_preservados": true,
+  "relogio": "clock_timestamp() do PostgreSQL, lido por uma sessão psql aberta antes da carga, imediatamente antes da ação de falha; data_criacao e data_conclusao vêm da JVM do order-service (V0: do monólito). Todos os contêineres compartilham o relógio do kernel da VM do Docker Desktop (WSL2).",
+  "git_commit": "425420daaa144cfb8e2fa0bf11cdc62b93ee06d1",
+  "maquina": {
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "cpus_logicas": 12,
+    "processador": "AMD Ryzen 5 7600X 6-Core Processor",
+    "nucleos_fisicos": 6,
+    "ram_gb": 15.1,
+    "docker": {
+      "versao": "29.9.3",
+      "cpus": 12,
+      "memoria_gb": 7.29,
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "so": "Docker Desktop"
+    }
+  }
+}
