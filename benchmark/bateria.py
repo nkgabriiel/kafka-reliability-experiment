@@ -191,6 +191,50 @@ for _base, _versao in (("kill_publicacao", "v2"), ("falha_transitoria", "v3"), (
         JANELA_MS[_nome] = JANELA_MS[_base]
     OBS120.append(_nome)
 
+# R2: varredura do intervalo do poller da outbox (OUTBOX_INTERVALO_MS) nas versões com outbox, em C0 a 2 e 10
+# pedidos/s. Em 500 ms (o padrão) entra também a V1, como referência sem outbox. A checagem de integridade é o C2
+# na V4 com 50 ms: o intervalo curto não pode abrir defeito.
+POLLER = []
+for _ms in (50, 100, 250, 500):
+    for _taxa in (2, 10):
+        _nome = f"controle_{_taxa}_poller_{_ms}"
+        CENARIOS[_nome] = dict(CENARIOS[f"controle_{_taxa}"], env={"OUTBOX_INTERVALO_MS": str(_ms)},
+                               versoes=["v1", "v4", "v6", "v6b"] if _ms == 500 else ["v4", "v6", "v6b"],
+                               descricao=CENARIOS[f"controle_{_taxa}"]["descricao"] + f", poller de {_ms} ms")
+        POLLER.append(_nome)
+CENARIOS["kill_publicacao_poller_50"] = dict(
+    CENARIOS["kill_publicacao"], env=dict(CENARIOS["kill_publicacao"]["env"], OUTBOX_INTERVALO_MS="50"),
+    versoes=["v4"], descricao=CENARIOS["kill_publicacao"]["descricao"] + ", com poller de 50 ms")
+VALIDADE["kill_publicacao_poller_50"] = "em_voo"
+JANELA_MS["kill_publicacao_poller_50"] = JANELA_MS["kill_publicacao"]
+POLLER.append("kill_publicacao_poller_50")
+
+# R3: C7 com SIGKILL. Mesma carga do restart_consumer (gracioso), mas o pagamento morre com docker kill, sem
+# devolver as partições: a reentrega espera o session timeout (6 s, o da bateria).
+CENARIOS["kill_consumer"] = dict(
+    CENARIOS["restart_consumer"], acao=dict(tipo="kill", alvo="payment-service", em=5.0),
+    descricao="queda do consumer de pagamento (SIGKILL) no meio da carga, sem devolver as partições")
+
+# R5: C11 com session timeout de 6 s no consumer do order-service (o padrão do compose é 45 s). Só o order-service
+# muda: o pagamento e o estoque seguem com os 6 s da bateria.
+CENARIOS["queda_pedidos_order6"] = dict(
+    CENARIOS["queda_pedidos"], env={"ORDER_SESSION_TIMEOUT_MS": "6000", "ORDER_HEARTBEAT_MS": "1000"},
+    descricao=CENARIOS["queda_pedidos"]["descricao"] + ", com session timeout de 6 s no order-service")
+
+# R9: C3, C4 e C12 com 9 retentativas no retry (10 tentativas, como o DefaultErrorHandler da V4). O backoff de 9
+# retentativas soma até 55,5 s por mensagem envenenada, e o retry é bloqueante: a observação vai a 90 s (C3 e C4)
+# e a 200 s (C12, com até três venenos na mesma partição). Nas versões com DLQ, a repetição só termina quando os
+# venenos chegaram à DLQ (ou a observação acaba); sem isso, um veneno sem pedido normal atrás dele na partição
+# poderia ainda estar em retry na hora da contagem.
+RETRY10 = []
+for _base, _espera in (("poison", 90), ("falha_transitoria", 90), ("poison_10", 200)):
+    _nome = f"{_base}_r9"
+    CENARIOS[_nome] = dict(CENARIOS[_base], env=dict(CENARIOS[_base]["env"], RETRY_MAX_RETENTATIVAS="9"),
+                           espera_max=_espera, aguardar_dlq_veneno=True,
+                           descricao=CENARIOS[_base]["descricao"] + ", com 9 retentativas no retry")
+    VALIDADE[_nome] = VALIDADE[_base]
+    RETRY10.append(_nome)
+
 # V0 (monólito, controle): um único serviço síncrono, sem Kafka, no schema public. Só rodam os cenários que
 # fazem sentido sem broker, e a queda do "pagamento" vira a queda do próprio monólito.
 URL_MONOLITO = "http://localhost:8090/pedidos"
@@ -625,6 +669,7 @@ def repeticao(versao, nome, numero):
     thread_acao = None
     inicio = time.monotonic()
     fim_emissao = None
+    proxima_dlq = 0.0                     # R9: próxima leitura da DLQ enquanto o veneno segue em retry
     taxa, total = cfg["taxa"], cfg["pedidos"]
     veneno_indices = set(cfg.get("veneno_indices", [cfg["veneno_indice"]] if "veneno_indice" in cfg else []))
     inicio_utc = datetime.now(timezone.utc)
@@ -683,6 +728,15 @@ def repeticao(versao, nome, numero):
         if fim_emissao is not None:
             normais_ok = all(p["concluido_em"] for p in pedidos.values() if not p["veneno"])
             acao_ok = not acao or (acao_fim is not None and agora >= acao_fim + cfg["espera_pos"])
+            if normais_ok and acao_ok and cfg.get("aguardar_dlq_veneno") and versao in VERSOES_COM_DLQ:
+                # R9: com retry longo, o veneno pode seguir em retry depois que os normais concluíram; a leitura da
+                # DLQ custa alguns segundos, então só é feita a cada 10 s
+                venenos = [pid for pid, p in pedidos.items() if p["veneno"]]
+                if time.monotonic() >= proxima_dlq:
+                    proxima_dlq = time.monotonic() + 10
+                    if dlq_dos_pedidos(venenos) >= len(venenos):
+                        break
+                normais_ok = False
             if (normais_ok and acao_ok) or agora >= fim_emissao + cfg["espera_max"]:
                 break
         time.sleep(sondagem)

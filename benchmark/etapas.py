@@ -89,11 +89,31 @@ ETAPAS = {
                                "kill_publicacao_obs120", "falha_transitoria_obs120", "retry_9_obs120",
                                "--repeticoes", "10", "--logs"],
                          descricao="R4: casos anômalos (V2 em C2, V3 em C4, V6 em retry_9) com 120 s, n = 10"),
+    "r2-poller": dict(tipo="bateria", pasta="results/rerodada/poller",
+                      args=["--perfil", "completo", "--versoes", "v1", "v4", "v6", "v6b", "--cenarios",
+                            *[f"controle_{t}_poller_{ms}" for ms in (50, 100, 250, 500) for t in (2, 10)],
+                            "kill_publicacao_poller_50", "--repeticoes", "10",
+                            "--repeticoes-cenario", "kill_publicacao_poller_50=5", "--logs"],
+                      descricao="R2: varredura do poller (50, 100, 250 e 500 ms) em C0 nas V4, V6 e V6b, n = 10"),
+    "r3-c7-sigkill": dict(tipo="bateria", pasta="results/rerodada/c7-sigkill",
+                          args=["--perfil", "completo", "--versoes", "v1", "v2", "v3", "v4", "v5", "v5b", "v6",
+                                "v6b", "--cenarios", "restart_consumer", "kill_consumer", "--repeticoes", "5",
+                                "--logs"],
+                          descricao="R3: C7 gracioso e com SIGKILL, V1 a V6b, n = 5"),
+    "r5-c11-timeout": dict(tipo="bateria", pasta="results/rerodada/c11-timeout",
+                           args=["--perfil", "completo", "--versoes", "v1", "v3", "v4", "v5", "v6b", "--cenarios",
+                                 "queda_pedidos", "queda_pedidos_order6", "--repeticoes", "5", "--logs"],
+                           descricao="R5: C11 com session timeout de 45 s e de 6 s no order-service, n = 5"),
+    "r9-retry10": dict(tipo="bateria", pasta="results/rerodada/retry10",
+                       args=["--perfil", "completo", "--versoes", "v4", "v5", "v5b", "v6", "v6b", "--cenarios",
+                             "poison_r9", "falha_transitoria_r9", "poison_10_r9", "--repeticoes", "5", "--logs"],
+                       descricao="R9: C3, C4 e C12 com 9 retentativas no retry (V4 como referência), n = 5"),
 }
 GRUPOS = {"verificacao": ["suite", "geral-a", "geral-b", "geral-c"], "matriz": ["matriz", "sensibilidade"],
           "todas": ["suite", "geral-a", "geral-b", "geral-c", "matriz", "sensibilidade"],
           "revisao": ["controle", "timeout45", "robustez"],
-          "sessao1": ["r0-calibracao", "r1-controle", "r4-anomalias"]}
+          "sessao1": ["r0-calibracao", "r1-controle", "r4-anomalias"],
+          "sessao2": ["r2-poller", "r3-c7-sigkill", "r5-c11-timeout", "r9-retry10"]}
 
 
 def log(msg):

@@ -4,6 +4,10 @@
     py benchmark/resumo_rerodada.py calibracao   # R0: máquina antiga x nova, C1 e C2, V1, V3, V4 e V6b
     py benchmark/resumo_rerodada.py controle     # R1: C0 sem falha, latência pelo banco e por sondagem, dispersão
     py benchmark/resumo_rerodada.py anomalias    # R4: cada pedido que não concluiu, com os trechos de log
+    py benchmark/resumo_rerodada.py poller       # R2: p50 pelo banco por intervalo do poller, contra o modelo
+    py benchmark/resumo_rerodada.py c7           # R3: C7 gracioso x SIGKILL, defeitos e recuperação
+    py benchmark/resumo_rerodada.py c11          # R5: C11 com 45 s x 6 s no order-service, recuperação e latência
+    py benchmark/resumo_rerodada.py retry10      # R9: C3, C4 e C12 com 10 tentativas, defeitos e DLQ
 
 Cada tabela vai para a pasta da etapa (results/rerodada/<etapa>/), em .md e .csv.
 """
@@ -174,13 +178,121 @@ def anomalias(pasta=None, max_linhas=80):
     (pasta / "casos_logs.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Sessão 2 (R2, R3, R5, R9)
+SALTOS_OUTBOX = {"v4": 3, "v6b": 3, "v6": 1}   # saltos que passam pelo poller (modelo de meio intervalo por salto)
+
+
+def poller(pasta=None):
+    pasta = pasta or REROD / "poller"
+    linhas_csv = validas(carregar(pasta / "bateria.csv"))
+    ref = {}
+    for t in (2, 10):
+        rs = [r for r in linhas_csv if r["cenario"] == f"controle_{t}_poller_500" and r["versao"] == "v1"]
+        d = disp([num(r.get("lat_db_p50_s")) for r in rs])
+        ref[t] = float(d["med"]) if d["med"] else None
+    saida = []
+    for t in (2, 10):
+        for ms in (50, 100, 250, 500):
+            for v in ("v1", "v4", "v6", "v6b"):
+                rs = [r for r in linhas_csv if r["cenario"] == f"controle_{t}_poller_{ms}" and r["versao"] == v]
+                if not rs:
+                    continue
+                d = disp([num(r.get("lat_db_p50_s")) for r in rs])
+                d95 = disp([num(r.get("lat_db_p95_s")) for r in rs])
+                previsto = SALTOS_OUTBOX.get(v, 0) * ms / 2000
+                acima = f"{float(d['med']) - ref[t]:.3f}" if d["med"] and ref.get(t) is not None else ""
+                saida.append(dict(nivel_pedidos_s=t, intervalo_ms=ms, versao=v, reps=len(rs),
+                                  p50_db_med=d["med"], p50_db_min_max=d["faixa"], p95_db_med=d95["med"],
+                                  acima_v1_s=acima, previsto_modelo_s=f"{previsto:.3f}" if v != "v1" else ""))
+    rs = [r for r in carregar(pasta / "bateria.csv") if r["cenario"] == "kill_publicacao_poller_50"]
+    notas = ["p50_db: mediana entre repetições do p50 pelo banco (data_conclusao - data_criacao)",
+             "acima_v1_s: p50_db_med menos o da V1 no mesmo nível (a V1 não tem outbox: é o custo do poller)",
+             "previsto_modelo_s: saltos pelo poller x intervalo/2 (3 saltos na V4 e na V6b, 1 na V6)"]
+    if rs:
+        notas.append("checagem de integridade, C2 na V4 com poller de 50 ms: "
+                     + ", ".join(f"rep {r['repeticao']}: dup={r['duplicados']} perd={r['perdidos']} "
+                                 f"valida={r['valida']}" for r in rs))
+    gravar(saida, list(saida[0]) if saida else [], pasta / "tabela_poller",
+           "R2: varredura do intervalo do poller da outbox (C0)", notas)
+
+
+def por_bloco(linhas_csv, cenarios, versoes):
+    for c in cenarios:
+        for v in versoes:
+            rs = [r for r in linhas_csv if r["cenario"] == c and r["versao"] == v]
+            if rs:
+                yield c, v, rs
+
+
+def defeitos(rs):
+    return dict(reps=len(rs), invalidas=sum(1 for r in rs if r.get("valida") == "nao"),
+                dup_total=int(sum(float(r["duplicados"]) for r in rs)),
+                perdidos_total=int(sum(float(r["perdidos"]) for r in rs)),
+                dlq_total=int(sum(float(r["dlq"]) for r in rs)),
+                problema_pct=f"{statistics.mean(problema_pct(r) for r in rs):.1f}",
+                reps_com_defeito=f"{sum(1 for r in rs if problema_pct(r) > 0)}/{len(rs)}")
+
+
+def c7(pasta=None):
+    pasta = pasta or REROD / "c7-sigkill"
+    linhas_csv = carregar(pasta / "bateria.csv")
+    saida = []
+    for c, v, rs in por_bloco(linhas_csv, ("restart_consumer", "kill_consumer"), VERSOES):
+        rec_db, rec = disp([num(r.get("recuperacao_db_s")) for r in rs], 2), disp([num(r.get("recuperacao_s")) for r in rs], 2)
+        saida.append(dict(cenario=c, versao=v, **defeitos(rs), rec_db_med=rec_db["med"], rec_db_min_max=rec_db["faixa"],
+                          rec_sond_med=rec["med"], p95_db_med=disp([num(r.get("lat_db_p95_s")) for r in rs])["med"]))
+    gravar(saida, list(saida[0]) if saida else [], pasta / "tabela_c7",
+           "R3: C7 com reinício gracioso (restart_consumer) e com SIGKILL (kill_consumer)",
+           ["problema_pct: duplicados + perdidos fora da DLQ, em % dos pedidos (média entre repetições)",
+            "rec_db: da falha (relógio do banco) à conclusão do último pedido normal; mediana e mín.–máx.",
+            "session timeout de 6 s no pagamento e no estoque nos dois cenários"])
+
+
+def c11(pasta=None):
+    pasta = pasta or REROD / "c11-timeout"
+    linhas_csv = carregar(pasta / "bateria.csv")
+    saida = []
+    rot = {"queda_pedidos": "45 s (padrão)", "queda_pedidos_order6": "6 s"}
+    for c, v, rs in por_bloco(linhas_csv, rot, VERSOES):
+        rec_db = disp([num(r.get("recuperacao_db_s")) for r in rs], 2)
+        saida.append(dict(timeout_order=rot[c], versao=v, **defeitos(rs),
+                          rejeitados_med=disp([num(r.get("criacao_falhou")) for r in rs], 0)["med"],
+                          rec_db_med=rec_db["med"], rec_db_min_max=rec_db["faixa"],
+                          rec_sond_med=disp([num(r.get("recuperacao_s")) for r in rs], 2)["med"],
+                          p50_db_med=disp([num(r.get("lat_db_p50_s")) for r in rs])["med"],
+                          p95_db_med=disp([num(r.get("lat_db_p95_s")) for r in rs])["med"],
+                          max_db_med=disp([num(r.get("lat_db_max_s")) for r in rs])["med"]))
+    gravar(saida, list(saida[0]) if saida else [], pasta / "tabela_c11",
+           "R5: C11 (queda do order-service) com session timeout de 45 s e de 6 s no order-service",
+           ["rec_db: da queda (relógio do banco) à conclusão do último pedido aceito; mediana e mín.–máx.",
+            "rejeitados: pedidos recusados na porta de entrada enquanto o order-service estava fora",
+            "hipótese (#48): se a recuperação cair de ~45 s para 6 a 7 s, ela vem da sessão do consumer do order-service"])
+
+
+def retry10(pasta=None):
+    pasta = pasta or REROD / "retry10"
+    linhas_csv = carregar(pasta / "bateria.csv")
+    saida = []
+    for c, v, rs in por_bloco(linhas_csv, ("poison_r9", "falha_transitoria_r9", "poison_10_r9"), VERSOES):
+        saida.append(dict(cenario=c, versao=v, **defeitos(rs),
+                          concluidos_pct=f"{100.0 * sum(float(r['concluidos']) for r in rs) / sum(float(r['pedidos']) for r in rs):.1f}",
+                          p95_db_med=disp([num(r.get("lat_db_p95_s")) for r in rs])["med"],
+                          max_db_med=disp([num(r.get("lat_db_max_s")) for r in rs])["med"]))
+    gravar(saida, list(saida[0]) if saida else [], pasta / "tabela_retry10",
+           "R9: C3, C4 e C12 com 9 retentativas no retry (10 tentativas, como a V4)",
+           ["perdidos_total inclui o veneno; dlq_total conta os pedidos (venenos ou não) que chegaram a alguma DLQ",
+            "problema_pct: duplicados + perdidos fora da DLQ, em % dos pedidos (média entre repetições)",
+            "esperado: em C4, V5 com DLQ perto de zero; em C3 e C12, V5 contém o veneno na DLQ e a V4 o perde"])
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("tabela", choices=["calibracao", "controle", "anomalias"])
+    ap.add_argument("tabela", choices=["calibracao", "controle", "anomalias", "poller", "c7", "c11", "retry10"])
     ap.add_argument("--pasta", type=Path, help="pasta da etapa (padrão: a de results/rerodada/)")
     a = ap.parse_args()
-    dict(calibracao=calibracao, controle=controle, anomalias=anomalias)[a.tabela](a.pasta)
+    dict(calibracao=calibracao, controle=controle, anomalias=anomalias, poller=poller, c7=c7, c11=c11,
+         retry10=retry10)[a.tabela](a.pasta)
 
 
 if __name__ == "__main__":
