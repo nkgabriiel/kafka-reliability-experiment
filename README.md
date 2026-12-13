@@ -831,4 +831,6 @@ O profile `transacoes-e-outbox` liga o producer transacional e a leitura `read_c
 
 Se usar este repositório, cite o trabalho e a versão usada (tag `v-revisao` para os dados da revisão, `v-final-2` para os do artigo original). O DOI do arquivamento no Zenodo será informado aqui quando a versão `v-revisao` for publicada.
 
+Os dados de citação (título, autores, afiliação, versão e licença) estão em [`CITATION.cff`](CITATION.cff), que o GitHub usa no botão *Cite this repository* e o Zenodo usa no registro do DOI.
+
 A licença está no arquivo [`LICENSE`](LICENSE), na raiz do repositório.
