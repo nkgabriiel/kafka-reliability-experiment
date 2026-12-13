@@ -1,0 +1,11 @@
+\begin{table}[!ht]\centering\caption{Testes de integração (Testcontainers)}\label{tab:integracao}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.52\textwidth} l r@{}}\hline\textbf{Mecanismo} & \textbf{Cenário e resultado esperado} & \textbf{Resultado} & \textbf{Tempo (s)} \\ \hline
+Fluxo completo & pedido criado chega a CONCLUIDO & passou & 7,6 \\
+Deduplicação no \textit{consumer} & reprocessar as mensagens (\textit{offsets} reiniciados) não duplica pagamento nem reserva & passou & 43,7 \\
+\textit{Outbox} & \textit{kill} entre o \textit{commit} e a publicação: o evento é publicado ao reiniciar & passou & 54,8 \\
+\textit{Producer} idempotente & \textit{ack} perdido (Toxiproxy): o reenvio não gera registro duplicado no tópico & passou & 4,1 \\
+Controle do anterior & sem idempotência, o mesmo \textit{ack} perdido duplica o registro & passou & 3,0 \\
+\textit{Retry} e DLQ & mensagem envenenada vai à DLQ e os demais pedidos concluem & passou & 18,7 \\
+\hline\end{tabular}
+\nota{Execução de 01/11/2026 (\texttt{results/verificacao/suite}). Os testes rodam fora da bateria, cada um com seu próprio ambiente em contêineres; o teste do \textit{producer} idempotente é a única medição do efeito da V2 no \textit{broker}. Fonte: elaborado pelo autor, com os dados brutos do repositório.}
+\end{table}

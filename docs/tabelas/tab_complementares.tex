@@ -1,0 +1,23 @@
+\begin{table}[!t]
+  \centering
+  \caption{Testes complementares da revisão: pedidos afetados em cinco repetições de 20 pedidos}\label{tab:complementares}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \hline
+    & \multicolumn{2}{c}{\textbf{Janela ampliada}} & \multicolumn{2}{c}{\textbf{Queda dentro do processo}} \\
+    \textbf{Versão} & \textbf{C1} & \textbf{C2} & \textbf{antes do \textit{ack}} & \textbf{\textit{commit}--publicação} \\
+    \hline
+    V1 (sem proteção) & 15 D (5/5) & 16 D (5/5) & 5 D (5/5) & 5 D (5/5) \\
+    V2 (\textit{prod.} idemp.) & 16 D (5/5) & 17 D (5/5) & 5 D (5/5) & 5 D (5/5) \\
+    V3 (dedup.) & 0 & 14 P (5/5) & 0 & 5 P (5/5) \\
+    V3b (dedup. que reemite) & 0 & 0 & 0 & 0 \\
+    V4 (\textit{outbox}) & 0 & 0 & 0 & 0 \\
+    V4sd (\textit{outbox} sem dedup.) & 15 D (5/5) & 0 & -- & -- \\
+    V6 (transações) & -- & -- & 5 P (5/5) & 5 P (5/5) \\
+    V6sd (transações sem dedup.) & 14 D (5/5) & 13 D (5/5) & -- & -- \\
+    V6b (trans. + \textit{outbox}) & 0 & 0 & 0 & 0 \\
+    \hline
+  \end{tabular}
+  \nota{D: duplicados; P: presos; entre parênteses, repetições com defeito; --: não testado (V6 em C1 e C2: Tabela~\ref{tab:principal}). Na janela ampliada, cerca de 3 pedidos por repetição caem nela; na queda dentro do processo, só o 10.\textsuperscript{o}. Segunda máquina (Seção~\ref{sec:rerodada}; material suplementar, Tabelas~\ref{sup-tab:r0} e~\ref{sup-tab:r6} a~\ref{sup-tab:r8}). Fonte: elaborado pelo autor, com os dados da rerodada (\texttt{results/rerodada/}).}
+\end{table}

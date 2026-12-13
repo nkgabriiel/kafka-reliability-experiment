@@ -1,0 +1,248 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage{tikz}
+\usepackage{array}
+\usetikzlibrary{fit,arrows.meta,positioning,calc}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{xr}
+\externaldocument[art-]{artigo-tcc-revisao-banca}
+\makeatletter\AtBeginDocument{\expandafter\let\csname r@tab:principal\expandafter\endcsname\csname r@art-tab:principal\endcsname}\makeatother
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{patterns}
+
+% o hyperref redefine \@lbibitem e volta a imprimir o rótulo [Autor Ano] na lista;
+% aqui se restaura a lista sem rótulos do sbc-template, mantendo a âncora dos links
+\makeatletter
+\AtBeginDocument{\def\@lbibitem[#1]#2{\item[]\hyper@anchorstart{cite.#2}\hyper@anchorend\if@filesw
+  {\let\protect\noexpand\immediate\write\@auxout{\string\bibcite{#2}{#1}}}\fi\ignorespaces}}
+\makeatother
+
+\sloppy
+
+% termos em inglês
+\newcommand{\en}[1]{\textit{#1}}
+% nota curta sob tabela ou figura
+\newcommand{\pendente}[1]{\textcolor{red}{[#1]}}
+\newcommand{\nota}[1]{\par\vspace{3pt}\begin{minipage}{0.97\textwidth}\footnotesize\setlength{\parindent}{0pt}#1\end{minipage}}
+% célula com defeito em destaque
+\newcommand{\nz}[1]{\textbf{#1}}
+
+\title{Material suplementar --- Garantias de Entrega em Sistemas Orientados a Eventos com \en{Broker} Único: uma Avaliação Experimental Incremental sob Falhas Injetadas}
+
+\author{
+  Gabriel de Sá Lourenço\inst{1},
+  Felipe Roncalli de Paula Carneiro\inst{1} (orientador)
+}
+
+\address{
+  Centro Universitário Presidente Antônio Carlos (UNIPAC) \\
+  R. Dr. Antônino Sena Figueiredo, n° 807 -- Santa Tereza -- Barbacena -- MG -- Brasil
+  \email{231-001432@aluno.unipac.br, felipecarneiro@unipac.br}
+}
+\begin{document}
+
+\maketitle
+
+\section*{Apresentação}
+Este material acompanha o artigo e reúne o que não cabe nas suas 15 páginas: o desenho experimental completo (Seção~\ref{ap:desenho}), o ambiente e a execução (Seção~\ref{ap:ambiente}), os passos do pagamento e as janelas de queda (Seção~\ref{ap:sequencia}), os testes de integração (Seção~\ref{ap:integracao}), resultados complementares (Seção~\ref{ap:complementares}), o protocolo da busca bibliográfica (Seção~\ref{ap:busca}) e a rerodada feita depois da defesa (Seção~\ref{ap:rerodada}). Referências a tabelas, figuras e seções ``do artigo'' remetem ao texto principal. As tabelas de resultados são geradas pelos \en{scripts} \texttt{gen\_apendice.py} e \texttt{gen\_rerodada.py} a partir dos dados brutos do repositório.\footnote{\url{https://github.com/nkgabriiel/kafka-reliability-experiment}.}
+
+\appendix
+\counterwithin{table}{section}\renewcommand{\thetable}{\Alph{section}.\arabic{table}}\counterwithin{figure}{section}\renewcommand{\thefigure}{\Alph{section}.\arabic{figure}}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}\setcounter{topnumber}{3}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{5}
+
+\section{Desenho experimental}
+\label{ap:desenho}
+
+\begin{table}[!ht]
+  \centering
+  \caption{Desenho experimental}
+  \label{tab:desenho}
+  \footnotesize
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.7\textwidth}}
+    \hline
+    \textbf{Elemento} & \textbf{Níveis e valores} \\
+    \hline
+    Fator: versão & 9 níveis: V0 (monólito), V1 a V6, V5b e V6b (Tabela~\ref{art-tab:versoes} do artigo) \\
+    Fator: cenário & 13 níveis: controle sem falha (C0), onze cenários principais (C1 a C11) e um adicional (C12) (Tabela~\ref{art-tab:cenarios} do artigo) \\
+    Fatores de sensibilidade & S1, janela do \en{ack} em C1 (5 níveis); S2, taxa de falha em C4 (4); S3, retentativas em C4 (4) \\
+    Repetições & $n = 5$ por configuração (versão e cenário); 244 configurações, 1.220 repetições \\
+    Aleatorização & instante da falha sorteado por cenário e repetição (semente 42); ordem dos blocos sorteada, com ambiente recriado, só na etapa E3 (semente 7) \\
+    Fixos & domínio, código-base (V1 a V6b), ambiente, carga e falha de cada cenário \\
+    Respostas & duplicação, pedidos presos e contidos, taxa de rejeição, tempo de recuperação e latência \\
+    \hline
+  \end{tabular}
+  \nota{Fonte: elaborado pelo autor.}
+\end{table}
+
+\section{Ambiente e execução}
+\label{ap:ambiente}
+
+Cada repetição durou em média de 16 a 40 s, mais a recriação dos serviços a cada configuração; a matriz principal sem as famílias de sensibilidade (465 repetições) levou cerca de 7 h, e as etapas complementares, cerca de 5 h. O $n = 5$ foi o que coube nesse custo para 244 configurações em uma só máquina; na E1, de repetições curtas, um $n$ maior teria custo baixo. A carga vem de um \en{script} em Python, fora dos contêineres e no mesmo computador, com o qual divide a CPU: ele emite os pedidos em taxa fixa, por cronograma (laço aberto, embora cada criação aguarde a resposta da API), consulta o estado dos pedidos no mesmo laço e toma todos os instantes de um só relógio monotônico. Não houve fixação de CPU nem isolamento de outros processos.
+
+A bateria rodou em um único computador (Intel Core i7-8700K, 6 núcleos e 12 \en{threads}, 15,9 GB de RAM, Windows 10 Pro), sob Docker Desktop com WSL2 (Docker Engine 29.6.2), com 12 CPUs e 7,7 GB disponíveis ao Docker e sem limites por contêiner, \texttt{postgres:16-alpine}, Toxiproxy 2.5.0 e Java 21. O \en{consumer} do pagamento usa três \en{threads}, \en{session timeout} de 6 s (45 s na E2) e \en{heartbeat} de 1 s (3 s na E2); os \en{consumers} de pedidos e de estoque usam uma \en{thread} e os padrões do Kafka (45 s e 3 s).
+
+\section{Passos do pagamento e janelas de queda}
+\label{ap:sequencia}
+
+A Figura~\ref{fig:sequencia} detalha onde caem as quedas de C1 e C2 no \texttt{payment-service} (Seção~\ref{art-sec:cenarios} do artigo).
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[font=\footnotesize, >=Stealth,
+      st/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, text width=2.75cm, fill=white, font=\scriptsize},
+      fx/.style={draw=black, fill=black!12, rounded corners=1pt, font=\scriptsize\bfseries, inner sep=1.5pt},
+      tx/.style={anchor=north west, text width=13.8cm, align=left, font=\scriptsize}]
+    \node[anchor=west, font=\footnotesize\bfseries] at (-1.6,2.2) {V1 a V3 (sem \en{outbox} no pagamento)};
+    \node[st] (a1) at (0,1.3) {consome\\ \texttt{pedidos.criados}};
+    \node[st] (a2) at (3.6,1.3) {grava o pagamento (e o ID,\\ na V3): \en{commit}};
+    \node[st] (a3) at (7.2,1.3) {publica o evento\\ de pagamento};
+    \node[st] (a4) at (10.8,1.3) {confirma\\ o \en{offset}};
+    \draw[->] (a1) -- (a2); \draw[->] (a2) -- (a3); \draw[->] (a3) -- (a4);
+    \node[fx] at ($(a2.east)!0.5!(a3.west)+(0,0.3)$) {C2};
+    \node[fx] at ($(a3.east)!0.5!(a4.west)+(0,0.3)$) {C1};
+    \node[tx] at (-1.6,0.6) {Queda em C1 ou C2: a mensagem volta. V1 e V2 processam de novo e duplicam o pagamento; na V3, o ID gravado faz descartar a reentrega: em C1 o evento já tinha saído, mas em C2 ele nunca é publicado, e o pedido fica preso.};
+    \node[anchor=west, font=\footnotesize\bfseries] at (-1.6,-0.6) {V4 em diante (\en{outbox} no pagamento)};
+    \node[st] (b1) at (0,-1.5) {consome\\ \texttt{pedidos.criados}};
+    \node[st] (b2) at (3.6,-1.5) {grava pagamento, ID e evento na \en{outbox}: um \en{commit}};
+    \node[st] (b4) at (7.2,-1.5) {confirma\\ o \en{offset}};
+    \node[st] (b3) at (10.8,-1.5) {o \en{poller} lê a \en{outbox}\\ e publica o evento};
+    \draw[->] (b1) -- (b2); \draw[->] (b2) -- (b4); \draw[->, dashed] (b4) -- (b3);
+    \node[fx] at ($(b2.east)!0.5!(b4.west)+(0,0.3)$) {C1};
+    \node[fx] at ($(b4.east)!0.5!(b3.west)+(0,0.3)$) {C2};
+    \node[tx] at (-1.6,-2.2) {Queda em C1 ou C2: o evento já está na \en{outbox}, junto com o pagamento; a reentrega é descartada pela deduplicação, e o \en{poller} publica o evento guardado.};
+  \end{tikzpicture}
+  \caption{Passos do \texttt{payment-service} e onde caem as quedas de C1 e C2. A seta tracejada indica que a publicação ocorre depois, pelo \en{poller}}
+  \label{fig:sequencia}
+  \nota{Fonte: elaborado pelo autor.}
+\end{figure}
+
+\section{Testes de integração}
+\label{ap:integracao}
+
+Os testes de integração exercitam cada mecanismo isoladamente, com seu próprio ambiente em contêineres, fora da bateria (Tabela~\ref{tab:integracao}). O teste do \en{producer} idempotente e o seu controle, sem idempotência, mostram o efeito da V2 que a bateria não alcança: com o \en{ack} perdido, o reenvio duplica o registro no tópico sem idempotência e não o duplica com ela.
+
+\input{tab_integracao}
+
+\section{Resultados complementares}
+\label{ap:complementares}
+
+As tabelas a seguir trazem a latência e a taxa efetiva de conclusão sem falha (Tabela~\ref{tab:c0}), as famílias de sensibilidade (Tabela~\ref{tab:sensibilidade}), as rejeições na criação e o tempo de recuperação (Tabela~\ref{tab:recuperacao}), a dispersão entre repetições das células com defeito (Tabela~\ref{tab:dispersao}), a etapa E2 completa (Tabela~\ref{tab:e2}) e a dispersão da latência sem falha (Tabela~\ref{tab:dispc0}). 
+
+\begin{table}[!ht]
+  \centering
+  \caption{Latência e taxa efetiva de conclusão sem falha (C0)}
+  \label{tab:c0}
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lrrrrrrr}
+\hline
+ & \multicolumn{2}{c}{\textbf{2 pedidos/s}} & \multicolumn{2}{c}{\textbf{10 pedidos/s}} & \multicolumn{3}{c}{\textbf{25 pedidos/s}} \\
+\textbf{Versão} & p50 & p95 & p50 & p95 & p50 & p95 & taxa \\
+\hline
+V0 & 0,03 & 0,03 & 0,02 & 0,03 & 0,03 & 0,03 & 24,3 \\
+V1 & 0,22 & 0,23 & 0,23 & 0,29 & 0,13 & 0,38 & 24,1 \\
+V2 & 0,22 & 0,23 & 0,23 & 0,29 & 0,13 & 0,38 & 24,0 \\
+V3 & 0,22 & 0,23 & 0,24 & 0,29 & 0,12 & 0,38 & 24,0 \\
+V4 & 1,05 & 1,29 & 1,08 & 1,33 & 1,29 & 1,64 & 21,7 \\
+V5 & 1,06 & 1,32 & 0,99 & 1,25 & 1,34 & 1,68 & 21,8 \\
+V5b & 1,03 & 1,27 & 1,02 & 1,30 & 1,38 & 1,77 & 21,6 \\
+V6 & 0,36 & 0,61 & 0,48 & 0,73 & 0,65 & 0,93 & 23,3 \\
+V6b & 0,93 & 1,25 & 1,17 & 1,48 & 1,34 & 1,70 & 21,8 \\
+\hline
+\end{tabular}
+  \nota{Média, em 5 repetições, do p50 e do p95 de cada repetição, em segundos, da criação até CONCLUIDO, e taxa efetiva de conclusão a 25 pedidos/s, que reflete a carga oferecida, e não a capacidade. A 25 pedidos/s, a mediana das V1 a V3 cai para 0,12 a 0,13 s, sem explicação, e não é usada. Dispersão na Tabela~\ref{tab:dispc0}. Fonte: elaborado pelo autor.}
+\end{table}
+
+\input{tab_sensibilidade}
+\input{tab_recuperacao}
+\input{tab_dispersao}
+\input{tab_e2}
+\input{tab_dispc0}
+
+
+
+\section{Busca bibliográfica}
+\label{ap:busca}
+
+A busca sistemática foi executada em 11 de dezembro de 2026 no arXiv, no IEEE Xplore e na SBC OpenLib, e em 12 de dezembro de 2026 na ACM Digital Library e no Google Scholar, de 2011 (publicação do Kafka) a 2026. No arXiv, os termos foram buscados em título e resumo, com hífens trocados por espaço, pela forma como a base separa as palavras; no IEEE Xplore, em todos os metadados; na SBC OpenLib, em qualquer campo, nos anais, periódicos e livros; na ACM, no campo de resumo da ACM Full-Text Collection (as quatro \en{strings} devolveram zero; como conferência, \texttt{kafka} sozinho no mesmo campo e período devolveu 140 trabalhos); e, no Google Scholar, que busca no texto completo, com a interface em inglês, foram examinados os 100 primeiros resultados por relevância de cada \en{string}. As \en{strings} foram:
+\shorthandoff{"}
+\begin{itemize}[nosep, leftmargin=*]
+  \item[B1] \texttt{("transactional outbox" OR "outbox pattern") AND (Kafka OR "event-driven")}
+  \item[B2] \texttt{("exactly-once" OR "at-least-once" OR "delivery guarantee") AND Kafka AND ("fault injection" OR "failure injection" OR chaos)}
+  \item[B3] \texttt{("idempotent consumer" OR "idempotent receiver" OR deduplication) AND (microservice OR "event-driven") AND (evaluation OR experiment)}
+  \item[B4] \texttt{("dead letter queue" OR "dead-letter") AND (retry OR backoff) AND (Kafka OR microservice)}
+  \item[B5] (SBC OpenLib, em português) \texttt{("garantia de entrega" OR outbox OR idempotência) AND (Kafka OR "orientado a eventos")}
+\end{itemize}
+\shorthandon{"}
+Critérios de inclusão: (I1) o trabalho avalia experimentalmente ao menos um mecanismo de garantia de entrega (idempotência, \en{outbox}, \en{retry} com DLQ, transações ou configuração de confirmação) em sistema baseado em mensageria; (I2) sob falha injetada ou controlada. Critérios de exclusão: (E1) só descreve ou implementa o padrão, sem avaliação; (E2) avalia só desempenho, sem falha; (E3) fora do inglês e do português; (E4) sem texto completo acessível. A decisão de inclusão usou o resumo completo. Nos incluídos com referências acessíveis fez-se a busca retroativa. A lacuna se mantém se nenhum trabalho compara dois ou mais mecanismos aplicados de forma incremental sobre o mesmo sistema e sob as mesmas falhas, o que vale para todos os lidos (Tabela~\ref{art-tab:relacionados} do artigo). Três dissertações aprovadas pelo título e resumo no Google Scholar não puderam ser lidas na íntegra, porque o repositório não abriu no momento da busca, e não foram classificadas: Andersson (2026), \textit{Comparing Exactly-Once Delivery Strategies for External Sinks in Stream Processing Systems} (DiVA, diva2:2076245); Dupaya (2026), \textit{Resilient Cross-Service Consistency: Exploring Change Data Capture and Durable Execution in Saga-based Microservice Architectures} (DiVA, diva2:2085192); e Matar (2016), \textit{Benchmarking Fault-Tolerance in Stream Processing Systems} (TU Berlin). Por isso o artigo restringe a lacuna aos trabalhos lidos.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Busca bibliográfica sistemática}
+  \label{tab:busca}
+  \footnotesize
+  \begin{tabular}{lccc}
+    \hline
+    \textbf{Base (\en{strings})} & \textbf{Encontrados} & \textbf{Após título e resumo} & \textbf{Incluídos} \\
+    \hline
+    arXiv (B1 a B4) & 5 (0, 2, 3, 0) & 2 & 2 \\
+    IEEE Xplore (B1 a B4) & 8 (1, 0, 7, 0) & 1 & 0$^{a}$ \\
+    SBC OpenLib (B5) & 1 & 1 & 1 \\
+    ACM Digital Library (B1 a B4) & 0 (0, 0, 0, 0) & 0 & 0 \\
+    Google Scholar (B1 a B4, 100 primeiros) & 400$^{b}$ & 13 & 2 \\
+    Busca retroativa & 1 & 1 & 0$^{a}$ \\
+    \hline
+    Total & 415 & 18 & 5 \\
+    \hline
+  \end{tabular}
+  \nota{Entre parênteses, os encontrados por \en{string}. Incluídos: \cite{correa2021rack,kumar2026,sharma2026,gai2026,raza2021}. ($a$) Excluídos por E4, mas citados na Seção~\ref{art-sec:relacionados} do artigo pelo que o resumo informa: \cite{savajiyani2026}, do IEEE Xplore, e \cite{wu2019trak}, das referências de \cite{correa2021rack}. ($b$) O Scholar mostrou cerca de 353, 1.200, 4.560 e 696 resultados; os já encontrados em outras bases, e Vogel et al. (2024), já citado, não foram contados de novo nas duas últimas colunas. Dos 13 aprovados no Scholar, dois foram incluídos, oito foram excluídos (seis por E4, um por E1 e um por I2, após a leitura) e três não puderam ser lidos na íntegra. O total de encontrados soma as bases, com duplicatas. Busca exploratória anterior (agosto e setembro de 2026): sem registro de contagens. Fonte: elaborado pelo autor.}
+\end{table}
+
+
+
+\clearpage
+\section{Rerodada da revisão}
+\label{ap:rerodada}
+
+Depois da defesa, doze etapas novas da bateria responderam às dúvidas da banca: 1.100 repetições, todas válidas, rodadas a partir da \textit{tag} \texttt{v-final-2} em uma segunda máquina (AMD Ryzen 5 7600X, 6 núcleos e 12 \textit{threads}, 15,1 GB de RAM, Windows 11 Pro, Docker Desktop 29.9.3 sobre WSL2, com 12 CPUs e 7,3 GB para o Docker; Python 3.15.2; \texttt{kafka-clients} 4.2.1 nos três serviços). Os dados do artigo não foram alterados; os da rerodada estão em \texttt{results/rerodada/}. Toda mudança de código ficou desligada por padrão, a suíte de integração passou em 6 de 6 antes e depois de cada bloco de mudanças, e cada mecanismo novo passou por um teste de uma repetição antes da etapa longa. A latência e a recuperação passaram a ser medidas pelo relógio do banco: o \texttt{order-service} (e o monólito) grava o instante de conclusão no primeiro evento final.
+
+As mudanças, todas desligadas por padrão, foram: o intervalo do \textit{poller} e o \textit{session timeout} do \texttt{order-service} configuráveis (R2 e R5); o identificador do pedido nos \textit{logs} do \textit{poller}, do \textit{retry}, da DLQ e das tentativas que falham (R4); as variantes V4sd e V6sd, só de configuração, sem a deduplicação (R6); a V3b, em que o pagamento e o estoque, ao receber de novo um evento já processado, releem o que gravaram e reemitem o evento de saída com um id derivado do de entrada, para que a cópia seja descartada adiante (R7 e R8), com uma tabela de reserva por pedido no estoque; e uma queda dentro do processo (\texttt{Runtime.halt}) no \texttt{payment-service}, no ponto exato e só no pedido com o produto gatilho (R8). No primeiro teste da R8, a queda ``antes do \textit{ack}'' matava o processo com o evento de saída ainda no \textit{buffer} do \textit{producer}; o gancho passou a esvaziar o envio antes da queda, e o teste foi refeito antes da etapa longa.
+
+\begin{description}[nosep, leftmargin=1.2cm, labelwidth=1cm]
+  \item[R0] Calibração: a segunda máquina encontra os mesmos defeitos em C1 e C2 nas V1, V3, V4 e V6b, com diferença de até 3 pontos (Tabela~\ref{tab:r0}).
+  \item[R1] Sem falha, pelo relógio do banco, as V1 a V3 concluem em 0,027 a 0,029 s de mediana, e não nos 0,19 a 0,20 s da sondagem, que era o piso da medição; as versões com \textit{outbox} ficam em 0,79 a 0,91 s, a V6 em 0,29 s e a V0 em 0,001 s (Tabela~\ref{tab:r1}).
+  \item[R2] O custo da \textit{outbox} segue metade do intervalo do \textit{poller} por salto (três na V4 e na V6b, um na V6), de 50 a 500 ms; com 50 ms, a V4 fica em 0,12 s, sem defeitos em C2 (Tabela~\ref{tab:r2}).
+  \item[R3] Em C7, com SIGKILL e \textit{timeout} de 6 s, a recuperação é de 6,1 a 7,2 s; com 45 s, de 43,8 a 45,8 s em todas as versões, sem defeitos: no SIGKILL, quem manda é o \textit{session timeout} (Tabela~\ref{tab:r3}).
+  \item[R4] Com até 120 s de observação, a V2 em C2 e a V6 com nove retentativas não deixaram pedidos sem concluir; na V3 com 50\% de falha passageira, 2 pedidos em 10 repetições foram descartados depois de dez tentativas pelo tratamento padrão do Spring Kafka, sem DLQ, o que os \textit{logs} confirmam.
+  \item[R5] Em C11, a recuperação de cerca de 45 s vem da sessão do \textit{consumer} do \texttt{order-service}: com 6 s, cai para 6,1 a 6,4 s, sem defeitos (Tabela~\ref{tab:r5}).
+  \item[R6] Sem a deduplicação, a \textit{outbox} e as transações Kafka duplicam em C1 como a V2; em C2, a \textit{outbox} sozinha protege, e as transações sozinhas não (Tabela~\ref{tab:r6}).
+  \item[R7] A V3b não prende nem duplica pedidos em C2, onde a V3 prende 14\% (Tabela~\ref{tab:r7}).
+  \item[R8] Sem janela alargada, cada queda afeta exatamente o pedido que estava no ponto, só nas versões expostas, em 5 de 5 repetições (Tabela~\ref{tab:r8}).
+  \item[R9] Com dez tentativas, a falha passageira de 50\% quase não chega à DLQ, todo veneno chega a ela nas V5 a V6b, e a V4 o perde; o p95 em C3 vai a cerca de 47 s (Tabela~\ref{tab:r9}).
+  \item[R10] A 1 pedido/s, os defeitos aparecem nas mesmas células, e o p95 cai de 30\% a 50\% onde a janela do \textit{ack} pesa (Tabela~\ref{tab:r10}).
+\end{description}
+
+\input{tab_r0}
+\input{tab_r1}
+\input{tab_r2}
+\input{tab_r3}
+\input{tab_r5}
+\input{tab_r6}
+\input{tab_r7}
+\input{tab_r8}
+\input{tab_r9}
+\input{tab_r10}
+
+\clearpage
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

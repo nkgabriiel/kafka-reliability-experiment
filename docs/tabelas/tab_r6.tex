@@ -1,0 +1,19 @@
+\begin{table}[!ht]
+  \centering
+  \caption{R6: \textit{outbox} e transações Kafka sem a deduplicação (fora da sequência, $n = 5$)}\label{tab:r6}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrc}
+    \hline
+    \textbf{Cenário} & \textbf{Versão} & \textbf{Duplicados} & \textbf{Presos} & \textbf{Repetições com defeito} \\
+    \hline
+    C1 & V2 & 16 & 0 & 5/5 \\
+    C1 & V4sd & 15 & 0 & 5/5 \\
+    C1 & V6sd & 14 & 0 & 5/5 \\
+    C2 & V2 & 17 & 0 & 5/5 \\
+    C2 & V4sd & 0 & 0 & 0/5 \\
+    C2 & V6sd & 13 & 0 & 5/5 \\
+    \hline
+  \end{tabular}
+  \nota{V4sd: \textit{producer} idempotente e \textit{outbox}; V6sd: \textit{producer} idempotente e transações Kafka; ambas sem a deduplicação. V2 como referência. Totais nas cinco repetições de 20 pedidos. Fonte: elaborado pelo autor, com os dados da rerodada (\texttt{results/rerodada/}).}
+\end{table}

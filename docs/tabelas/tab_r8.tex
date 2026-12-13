@@ -1,0 +1,27 @@
+\begin{table}[!ht]
+  \centering
+  \caption{R8: queda dentro do processo do pagamento, sem janela alargada ($n = 5$)}\label{tab:r8}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrcc}
+    \hline
+    \textbf{Ponto da queda} & \textbf{Versão} & \textbf{Duplicados} & \textbf{Presos} & \textbf{Repetições com defeito} & \textbf{Afetados por repetição} \\
+    \hline
+    antes do \textit{ack} & V1 & 5 & 0 & 5/5 & 1, 1, 1, 1, 1 \\
+    antes do \textit{ack} & V2 & 5 & 0 & 5/5 & 1, 1, 1, 1, 1 \\
+    antes do \textit{ack} & V3 & 0 & 0 & 0/5 & 0, 0, 0, 0, 0 \\
+    antes do \textit{ack} & V3b & 0 & 0 & 0/5 & 0, 0, 0, 0, 0 \\
+    antes do \textit{ack} & V4 & 0 & 0 & 0/5 & 0, 0, 0, 0, 0 \\
+    antes do \textit{ack} & V6 & 0 & 5 & 5/5 & 1, 1, 1, 1, 1 \\
+    antes do \textit{ack} & V6b & 0 & 0 & 0/5 & 0, 0, 0, 0, 0 \\
+    entre \textit{commit} e publicação & V1 & 5 & 0 & 5/5 & 1, 1, 1, 1, 1 \\
+    entre \textit{commit} e publicação & V2 & 5 & 0 & 5/5 & 1, 1, 1, 1, 1 \\
+    entre \textit{commit} e publicação & V3 & 0 & 5 & 5/5 & 1, 1, 1, 1, 1 \\
+    entre \textit{commit} e publicação & V3b & 0 & 0 & 0/5 & 0, 0, 0, 0, 0 \\
+    entre \textit{commit} e publicação & V4 & 0 & 0 & 0/5 & 0, 0, 0, 0, 0 \\
+    entre \textit{commit} e publicação & V6 & 0 & 5 & 5/5 & 1, 1, 1, 1, 1 \\
+    entre \textit{commit} e publicação & V6b & 0 & 0 & 0/5 & 0, 0, 0, 0, 0 \\
+    \hline
+  \end{tabular}
+  \nota{O 10.\textsuperscript{o} de 20 pedidos derruba o \texttt{payment-service} por dentro (\texttt{Runtime.halt}), no ponto indicado; antes do \textit{ack}, o envio ao Kafka é esvaziado antes da queda. Fonte: elaborado pelo autor, com os dados da rerodada (\texttt{results/rerodada/}).}
+\end{table}

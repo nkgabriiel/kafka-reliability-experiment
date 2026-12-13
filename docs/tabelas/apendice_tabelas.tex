@@ -1,0 +1,108 @@
+\begin{table}[!ht]\centering\caption{Dispersão entre repetições das células não nulas da Tabela~\ref{tab:principal} do artigo}\label{tab:dispersao}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r r r@{}}\hline\textbf{Cenário} & \textbf{Versão} & \textbf{Média (\%)} & \textbf{Mín.--máx. (\%)} & \textbf{Repetições com defeito} \\ \hline
+\multicolumn{5}{@{}l}{\textit{Duplicação}} \\
+C1 & V1 & 18,0 & 15--20 & 5 de 5 \\
+C1 & V2 & 15,0 & 10--20 & 5 de 5 \\
+C2 & V1 & 15,0 & 10--20 & 5 de 5 \\
+C2 & V2 & 15,0 & 15--15 & 5 de 5 \\
+C5 & V1 & 13,1 & 4--20 & 5 de 5 \\
+C5 & V2 & 15,7 & 0--29 & 4 de 5 \\
+C9 & V1 & 10,0 & 7--13 & 5 de 5 \\
+C9 & V2 & 11,3 & 10--13 & 5 de 5 \\
+\multicolumn{5}{@{}l}{\textit{Preso}} \\
+C1 & V6 & 13,0 & 10--15 & 5 de 5 \\
+C2 & V2 & 1,0 & 0--5 & 1 de 5 \\
+C2 & V3 & 13,0 & 10--15 & 5 de 5 \\
+C2 & V6 & 13,0 & 10--15 & 5 de 5 \\
+C3 & V1 & 3,3 & 3--3 & 5 de 5 \\
+C3 & V2 & 3,3 & 3--3 & 5 de 5 \\
+C3 & V3 & 3,3 & 3--3 & 5 de 5 \\
+C3 & V4 & 3,3 & 3--3 & 5 de 5 \\
+C5 & V6 & 2,7 & 0--7 & 3 de 5 \\
+C9 & V6 & 10,0 & 10--10 & 5 de 5 \\
+C12 & V1 & 10,0 & 10--10 & 5 de 5 \\
+C12 & V2 & 10,0 & 10--10 & 5 de 5 \\
+C12 & V3 & 10,0 & 10--10 & 5 de 5 \\
+C12 & V4 & 10,0 & 10--10 & 5 de 5 \\
+\multicolumn{5}{@{}l}{\textit{Contido}} \\
+C3 & V5 & 3,3 & 3--3 & 5 de 5 \\
+C3 & V5b & 3,3 & 3--3 & 5 de 5 \\
+C3 & V6 & 3,3 & 3--3 & 5 de 5 \\
+C3 & V6b & 3,3 & 3--3 & 5 de 5 \\
+C4 & V5 & 7,5 & 2--15 & 5 de 5 \\
+C4 & V5b & 8,5 & 2--15 & 5 de 5 \\
+C4 & V6 & 5,5 & 2--8 & 5 de 5 \\
+C4 & V6b & 5,5 & 0--10 & 4 de 5 \\
+C12 & V5 & 10,0 & 10--10 & 5 de 5 \\
+C12 & V5b & 10,0 & 10--10 & 5 de 5 \\
+C12 & V6 & 10,0 & 10--10 & 5 de 5 \\
+C12 & V6b & 10,0 & 10--10 & 5 de 5 \\
+\hline\end{tabular}
+\nota{Porcentagem dos pedidos aceitos em cada repetição; mínimo e máximo entre as 5 repetições. Com $k$ de 5 repetições com defeito, o intervalo exato de Clopper--Pearson de 95\% para a fração de repetições afetadas é de 48\% a 100\% para 5 de 5 e de 0\% a 52\% para 0 de 5 (bilateral; o limite unilateral para 0 de 5 é de cerca de 45\%). Fonte: elaborado pelo autor, com os dados brutos do repositório.}
+\end{table}
+\begin{table}[!ht]\centering\caption{Pedidos rejeitados na criação (\%) e tempo de recuperação (s), por cenário e versão}\label{tab:recuperacao}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l *{9}{r}@{}}\hline\textbf{Cenário} & \textbf{V0} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} & \textbf{V5} & \textbf{V5b} & \textbf{V6} & \textbf{V6b} \\ \hline
+\multicolumn{10}{@{}l}{\textit{(a) Rejeitados na criação, média \%}} \\
+C5 \textit{broker} fora & -- & 4,0 & 6,7 & 2,7 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 \\
+C6 banco fora & 6,7 & 6,0 & 6,0 & 5,3 & 1,3 & 0,7 & 1,3 & 2,0 & 0,0 \\
+C11 queda do \texttt{order-service} & 48,0 & 47,0 & 48,0 & 47,0 & 48,0 & 46,0 & 47,0 & 47,0 & 48,0 \\
+\hline\multicolumn{10}{@{}l}{\textit{(b) Tempo de recuperação, mediana das repetições, s}} \\
+C1 queda no \textit{ack} & -- & 24,6 & 24,9 & 24,2 & 25,2 & 21,7 & 23,5 & $\infty$ & 19,5 \\
+C2 \textit{commit}--publicação & -- & 22,7 & 25,7$^{*}$ & $\infty$ & 14,7 & 13,5 & 13,3 & $\infty$ & 13,6 \\
+C5 \textit{broker} fora & -- & 27,6 & 27,9 & 27,9 & 28,8 & 28,5 & 28,7 & 28,5$^{*}$ & 28,9 \\
+C6 banco fora & -- & 14,6 & 14,7 & 14,7 & 12,8 & 15,5 & 15,2 & 11,9 & 15,4 \\
+C7 reinício do \textit{consumer} & -- & 11,7 & 12,6 & 12,5 & 13,1 & 12,1 & 11,9 & 12,0 & 12,8 \\
+C8 latência de rede & -- & 12,4 & 12,2 & 12,3 & 13,7 & 13,7 & 13,5 & 13,1 & 14,0 \\
+C9 partição do Kafka & -- & 27,4 & 28,5 & 27,3 & 26,8 & 26,9 & 27,3 & $\infty$ & 28,9 \\
+C10 partição do banco & -- & 9,1 & 9,1 & 9,1 & 10,5 & 10,6 & 10,8 & 10,0 & 10,6 \\
+C11 queda do \texttt{order-service} & -- & 7,2 & 8,2 & 8,5 & 45,2 & 45,3 & 45,4 & 45,1 & 45,3 \\
+\hline\end{tabular}
+\nota{Omitidos em (a): C8, C9 e C10, sem rejeição, e C1, C2 e C7, em que só a V0 rejeitou (44,0\%, 43,0\% e 40,0\%). Recuperação: da falha até o último pedido normal concluir. $\infty$: em todas as repetições algum pedido normal não concluiu; $^{*}$: mediana só das repetições em que todos concluíram. V0: sem recuperação comparável (a queda é a do processo inteiro). Os cenários diferem em duração da falha e em \textit{timeouts} (6 s no \textit{consumer} do pagamento; 45 s nos demais), e só cenários com a mesma configuração devem ser comparados entre si. Fonte: elaborado pelo autor, com os dados brutos do repositório.}
+\end{table}
+\begin{table}[!ht]\centering\caption{Famílias de sensibilidade (média \%, 5 repetições)}\label{tab:sensibilidade}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l *{5}{r}@{}}\hline
+\multicolumn{2}{@{}l}{\textbf{S1: janela do \textit{ack} em C1 (ms)}} & \textbf{0} & \textbf{200} & \textbf{400} & \textbf{800} & \textbf{2000} \\ \hline
+V1 & duplicação & 0,0 & 5,0 & 4,0 & 8,0 & 18,0 \\
+V2 & duplicação & 0,0 & 4,0 & 3,0 & 7,0 & 15,0 \\
+V6 & preso & 0,0 & 2,0 & 5,0 & 8,0 & 13,0 \\
+V3, V4, V5, V6b & duplicação e preso & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 \\ \hline
+\multicolumn{2}{@{}l}{\textbf{S2: taxa de falha em C4 (\%)}} & \textbf{5} & \textbf{15} & \textbf{30} & \textbf{50} & \\ \hline
+V5 & contido & 0,0 & 0,0 & 1,0 & 7,5 & \\
+V5b & contido & 0,0 & 0,0 & 1,5 & 8,5 & \\
+V6 & contido & 0,0 & 0,0 & 0,5 & 5,5 & \\
+V6b & contido & 0,0 & 0,0 & 1,5 & 5,5 & \\
+V1 a V4 & preso e contido & 0,0 & 0,0 & 0,0 & 0,0 & \\ \hline
+\multicolumn{2}{@{}l}{\textbf{S3: retentativas em C4 (tentativas)}} & \textbf{1 (2)} & \textbf{3 (4)} & \textbf{5 (6)} & \textbf{9 (10)} & \\ \hline
+V5 & contido & 23,5 & 7,5 & 3,0 & 0,0 & \\
+V6 & contido & 20,0 & 5,5 & 2,5 & 0,0 & \\
+\multicolumn{2}{@{}l}{Esperado, $0{,}5^{t}$} & 25,0 & 6,25 & 1,6 & 0,1 & \\
+\hline\end{tabular}
+\nota{Em S3, $t$ é o número total de tentativas (retentativas mais a entrega original). As V1 a V4 não têm DLQ e usam dez entregas em todas as linhas. Fonte: elaborado pelo autor, com os dados brutos do repositório.}
+\end{table}
+\begin{table}[!ht]\centering\caption{Etapa E2: \textit{session timeout} do pagamento de 6 s e de 45 s, em C1 e C7}\label{tab:e2}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l *{8}{r}@{}}\hline & & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} & \textbf{V5} & \textbf{V5b} & \textbf{V6} & \textbf{V6b} \\ \hline
+C1 & defeito, 6 s & 18,0 & 15,0 & 0,0 & 0,0 & 0,0 & 0,0 & 13,0 & 0,0 \\
+ & defeito, 45 s & 16,0 & 14,0 & 0,0 & 0,0 & 0,0 & 0,0 & 13,0 & 0,0 \\
+ & recuperação, 6 s & 24,6 & 24,9 & 24,2 & 25,2 & 21,7 & 23,5 & $\infty$ & 19,5 \\
+ & recuperação, 45 s & 57,5 & 60,8 & 55,4 & 57,6 & 57,3 & 58,0 & $\infty$ & 55,7 \\
+C7 & defeito, 6 s & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 \\
+ & defeito, 45 s & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 \\
+ & recuperação, 6 s & 11,7 & 12,6 & 12,5 & 13,1 & 12,1 & 11,9 & 12,0 & 12,8 \\
+ & recuperação, 45 s & 11,4 & 11,6 & 11,9 & 12,1 & 12,0 & 12,5 & 11,9 & 12,4 \\
+\hline\end{tabular}
+\nota{Defeito: pagamentos duplicados (V1 a V5b e V6b) ou pedidos presos (V6), em \% dos pedidos. Recuperação: mediana das repetições, em segundos; $\infty$: em todas as repetições algum pedido normal não concluiu. Fonte: elaborado pelo autor, com os dados brutos do repositório.}
+\end{table}
+\begin{table}[!ht]\centering\caption{Dispersão da mediana de latência sem falha (C0) entre repetições, em segundos}\label{tab:dispc0}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l *{3}{r}@{}}\hline\textbf{Versão} & \textbf{2 pedidos/s} & \textbf{10 pedidos/s} & \textbf{25 pedidos/s} \\ \hline
+V0 & 0,03 (0,02--0,03) & 0,02 (0,02--0,02) & 0,03 (0,03--0,03) \\
+V1 & 0,22 (0,22--0,23) & 0,23 (0,22--0,25) & 0,13 (0,12--0,15) \\
+V2 & 0,22 (0,22--0,22) & 0,23 (0,22--0,25) & 0,13 (0,11--0,17) \\
+V3 & 0,22 (0,21--0,23) & 0,24 (0,23--0,24) & 0,12 (0,11--0,14) \\
+V4 & 1,05 (0,93--1,44) & 1,08 (0,85--1,42) & 1,29 (1,14--1,37) \\
+V5 & 1,06 (0,75--1,29) & 0,99 (0,71--1,20) & 1,34 (1,20--1,63) \\
+V5b & 1,03 (0,90--1,28) & 1,02 (0,68--1,20) & 1,38 (1,20--1,60) \\
+V6 & 0,36 (0,23--0,40) & 0,48 (0,47--0,51) & 0,65 (0,59--0,74) \\
+V6b & 0,93 (0,89--0,97) & 1,17 (0,93--1,41) & 1,34 (1,23--1,53) \\
+\hline\end{tabular}
+\nota{Média do p50 das 5 repetições e, entre parênteses, o menor e o maior p50. Fonte: elaborado pelo autor, com os dados brutos do repositório.}
+\end{table}

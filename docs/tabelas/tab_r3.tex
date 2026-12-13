@@ -1,0 +1,21 @@
+\begin{table}[!ht]
+  \centering
+  \caption{R3: recuperação em C7 com reinício gracioso e com SIGKILL ($n = 5$)}\label{tab:r3}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccc}
+    \hline
+    \textbf{Versão} & \textbf{Gracioso, 6 s} & \textbf{SIGKILL, 6 s} & \textbf{SIGKILL, 45 s} \\
+    \hline
+    V1 & 8{,}0 (7{,}7--8{,}0) & 6{,}3 (6{,}2--6{,}3) & 45{,}3 (45{,}3--45{,}4) \\
+    V2 & 7{,}8 (7{,}8--8{,}0) & 6{,}3 (6{,}2--6{,}3) & 45{,}4 (45{,}3--45{,}4) \\
+    V3 & 8{,}0 (8{,}0--8{,}0) & 6{,}3 (6{,}3--6{,}3) & 45{,}4 (45{,}3--45{,}4) \\
+    V4 & 8{,}4 (8{,}2--8{,}7) & 6{,}9 (6{,}5--7{,}2) & 45{,}7 (45{,}4--45{,}9) \\
+    V5 & 8{,}8 (8{,}0--9{,}4) & 7{,}2 (6{,}7--7{,}2) & 45{,}8 (45{,}5--46{,}0) \\
+    V5b & 8{,}7 (7{,}9--9{,}1) & 6{,}8 (6{,}5--6{,}8) & 45{,}8 (45{,}7--45{,}9) \\
+    V6 & 8{,}0 (7{,}8--8{,}5) & 6{,}1 (5{,}7--6{,}2) & 43{,}8 (42{,}8--44{,}6) \\
+    V6b & 8{,}5 (8{,}0--9{,}0) & 7{,}0 (6{,}7--7{,}3) & 45{,}7 (44{,}9--46{,}1) \\
+    \hline
+  \end{tabular}
+  \nota{Recuperação mediana em segundos, da falha (relógio do banco) à conclusão do último pedido; entre parênteses, mín.--máx. Colunas: forma da falha e \textit{session timeout} do \textit{consumer} do pagamento. Nenhum defeito em nenhuma célula. Fonte: elaborado pelo autor, com os dados da rerodada (\texttt{results/rerodada/}).}
+\end{table}

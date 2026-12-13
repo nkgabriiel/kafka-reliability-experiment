@@ -1,0 +1,19 @@
+\begin{table}[!ht]\centering\caption{Pedidos rejeitados na criação (\%) e tempo de recuperação (s), por cenário e versão}\label{tab:recuperacao}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l *{9}{r}@{}}\hline\textbf{Cenário} & \textbf{V0} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} & \textbf{V5} & \textbf{V5b} & \textbf{V6} & \textbf{V6b} \\ \hline
+\multicolumn{10}{@{}l}{\textit{(a) Rejeitados na criação, média \%}} \\
+C5 \textit{broker} fora & -- & 4,0 & 6,7 & 2,7 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 \\
+C6 banco fora & 6,7 & 6,0 & 6,0 & 5,3 & 1,3 & 0,7 & 1,3 & 2,0 & 0,0 \\
+C11 queda do \texttt{order-service} & 48,0 & 47,0 & 48,0 & 47,0 & 48,0 & 46,0 & 47,0 & 47,0 & 48,0 \\
+\hline\multicolumn{10}{@{}l}{\textit{(b) Tempo de recuperação, mediana das repetições, s}} \\
+C1 queda no \textit{ack} & -- & 24,6 & 24,9 & 24,2 & 25,2 & 21,7 & 23,5 & $\infty$ & 19,5 \\
+C2 \textit{commit}--publicação & -- & 22,7 & 25,7$^{*}$ & $\infty$ & 14,7 & 13,5 & 13,3 & $\infty$ & 13,6 \\
+C5 \textit{broker} fora & -- & 27,6 & 27,9 & 27,9 & 28,8 & 28,5 & 28,7 & 28,5$^{*}$ & 28,9 \\
+C6 banco fora & -- & 14,6 & 14,7 & 14,7 & 12,8 & 15,5 & 15,2 & 11,9 & 15,4 \\
+C7 reinício do \textit{consumer} & -- & 11,7 & 12,6 & 12,5 & 13,1 & 12,1 & 11,9 & 12,0 & 12,8 \\
+C8 latência de rede & -- & 12,4 & 12,2 & 12,3 & 13,7 & 13,7 & 13,5 & 13,1 & 14,0 \\
+C9 partição do Kafka & -- & 27,4 & 28,5 & 27,3 & 26,8 & 26,9 & 27,3 & $\infty$ & 28,9 \\
+C10 partição do banco & -- & 9,1 & 9,1 & 9,1 & 10,5 & 10,6 & 10,8 & 10,0 & 10,6 \\
+C11 queda do \texttt{order-service} & -- & 7,2 & 8,2 & 8,5 & 45,2 & 45,3 & 45,4 & 45,1 & 45,3 \\
+\hline\end{tabular}
+\nota{Omitidos em (a): C8, C9 e C10, sem rejeição, e C1, C2 e C7, em que só a V0 rejeitou (44,0\%, 43,0\% e 40,0\%). Recuperação: da falha até o último pedido normal concluir. $\infty$: em todas as repetições algum pedido normal não concluiu; $^{*}$: mediana só das repetições em que todos concluíram. V0: sem recuperação comparável (a queda é a do processo inteiro). Os cenários diferem em duração da falha e em \textit{timeouts} (6 s no \textit{consumer} do pagamento; 45 s nos demais), e só cenários com a mesma configuração devem ser comparados entre si. Fonte: elaborado pelo autor, com os dados brutos do repositório.}
+\end{table}

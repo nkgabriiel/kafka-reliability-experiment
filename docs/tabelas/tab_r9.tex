@@ -1,0 +1,28 @@
+\begin{table}[!ht]
+  \centering
+  \caption{R9: \textit{retry} com dez tentativas, como na V4 ($n = 5$)}\label{tab:r9}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrrrr}
+    \hline
+    \textbf{Cenário} & \textbf{Versão} & \textbf{Presos} & \textbf{Na DLQ} & \textbf{Concluídos, \%} & \textbf{p95 (s)} & \textbf{Máx. (s)} \\
+    \hline
+    C3 & V4 & 5 & 0 & 96{,}7 & 2{,}0 & 3{,}0 \\
+    C3 & V5 & 5 & 5 & 96{,}7 & 46{,}9 & 48{,}5 \\
+    C3 & V5b & 0 & 5 & 96{,}7 & 47{,}1 & 47{,}6 \\
+    C3 & V6 & 5 & 5 & 96{,}7 & 49{,}0 & 49{,}9 \\
+    C3 & V6b & 5 & 5 & 96{,}7 & 46{,}7 & 48{,}2 \\
+    C4 & V4 & 0 & 0 & 100{,}0 & 2{,}0 & 3{,}6 \\
+    C4 & V5 & 0 & 0 & 100{,}0 & 37{,}2 & 37{,}2 \\
+    C4 & V5b & 0 & 1 & 99{,}5 & 51{,}8 & 52{,}3 \\
+    C4 & V6 & 0 & 0 & 100{,}0 & 24{,}0 & 24{,}7 \\
+    C4 & V6b & 1 & 1 & 99{,}5 & 26{,}6 & 27{,}0 \\
+    C12 & V4 & 15 & 0 & 90{,}0 & 4{,}2 & 5{,}2 \\
+    C12 & V5 & 15 & 15 & 90{,}0 & 94{,}3 & 96{,}1 \\
+    C12 & V5b & 0 & 15 & 90{,}0 & 96{,}3 & 96{,}3 \\
+    C12 & V6 & 15 & 15 & 90{,}0 & 52{,}5 & 89{,}5 \\
+    C12 & V6b & 15 & 15 & 90{,}0 & 91{,}8 & 91{,}8 \\
+    \hline
+  \end{tabular}
+  \nota{Presos inclui o veneno, exceto na V5b, em que o pedido do veneno é cancelado e não fica preso; na DLQ conta os pedidos que chegaram a alguma DLQ. Nenhum duplicado. Latência pelo relógio do banco, mediana entre repetições. Fonte: elaborado pelo autor, com os dados da rerodada (\texttt{results/rerodada/}).}
+\end{table}
