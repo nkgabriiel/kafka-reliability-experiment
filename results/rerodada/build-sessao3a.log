@@ -1,0 +1,216 @@
+ Image kafka-reliability-experiment-order-service Building 
+ Image kafka-reliability-experiment-payment-service Building 
+ Image kafka-reliability-experiment-stock-service Building 
+ Image kafka-reliability-experiment-monolito-pedidos Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.48kB 0.0s done
+#1 DONE 0.0s
+
+#2 [stock-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 387B 0.0s done
+#2 DONE 0.0s
+
+#3 [order-service internal] load build definition from Dockerfile
+#3 transferring dockerfile: 387B 0.0s done
+#3 DONE 0.0s
+
+#4 [monolito-pedidos internal] load build definition from Dockerfile
+#4 transferring dockerfile: 387B 0.0s done
+#4 DONE 0.0s
+
+#5 [payment-service internal] load build definition from Dockerfile
+#5 transferring dockerfile: 387B 0.0s done
+#5 DONE 0.0s
+
+#6 [payment-service internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+#6 ...
+
+#7 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [payment-service internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#8 DONE 1.2s
+
+#6 [monolito-pedidos internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+#6 DONE 1.2s
+
+#9 [payment-service internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [stock-service internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.0s
+
+#11 [monolito-pedidos internal] load .dockerignore
+#11 transferring context: 2B done
+#11 DONE 0.0s
+
+#12 [order-service internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.0s
+
+#13 [order-service stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#13 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+#13 DONE 0.0s
+
+#14 [order-service build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
+#14 resolve docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 0.0s done
+#14 DONE 0.0s
+
+#15 [order-service internal] load build context
+#15 transferring context: 5.49kB 0.0s done
+#15 DONE 0.0s
+
+#16 [payment-service internal] load build context
+#16 transferring context: 4.79kB 0.0s done
+#16 DONE 0.0s
+
+#17 [stock-service internal] load build context
+#17 transferring context: 4.61kB 0.0s done
+#17 DONE 0.0s
+
+#18 [monolito-pedidos internal] load build context
+#18 transferring context: 4.78kB 0.0s done
+#18 DONE 0.0s
+
+#19 [order-service build 4/7] COPY .mvn .mvn
+#19 CACHED
+
+#20 [order-service build 6/7] COPY src src
+#20 CACHED
+
+#21 [order-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+#21 CACHED
+
+#22 [order-service build 7/7] RUN ./mvnw package -DskipTests -q
+#22 CACHED
+
+#23 [order-service build 3/7] COPY mvnw pom.xml ./
+#23 CACHED
+
+#24 [order-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+#24 CACHED
+
+#25 [payment-service stage-1 2/3] WORKDIR /app
+#25 CACHED
+
+#26 [payment-service build 2/7] WORKDIR /app
+#26 CACHED
+
+#27 [payment-service build 6/7] COPY src src
+#27 CACHED
+
+#28 [payment-service build 4/7] COPY .mvn .mvn
+#28 CACHED
+
+#29 [payment-service build 7/7] RUN ./mvnw package -DskipTests -q
+#29 CACHED
+
+#30 [payment-service build 3/7] COPY mvnw pom.xml ./
+#30 CACHED
+
+#31 [payment-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+#31 CACHED
+
+#32 [payment-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+#32 CACHED
+
+#33 [stock-service build 3/7] COPY mvnw pom.xml ./
+#33 CACHED
+
+#34 [stock-service build 7/7] RUN ./mvnw package -DskipTests -q
+#34 CACHED
+
+#35 [stock-service build 4/7] COPY .mvn .mvn
+#35 CACHED
+
+#36 [stock-service build 6/7] COPY src src
+#36 CACHED
+
+#37 [stock-service build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+#37 CACHED
+
+#25 [stock-service stage-1 2/3] WORKDIR /app
+#25 CACHED
+
+#38 [monolito-pedidos build 6/7] COPY src src
+#38 CACHED
+
+#39 [monolito-pedidos build 7/7] RUN ./mvnw package -DskipTests -q
+#39 CACHED
+
+#40 [monolito-pedidos build 4/7] COPY .mvn .mvn
+#40 CACHED
+
+#26 [stock-service build 2/7] WORKDIR /app
+#26 CACHED
+
+#41 [monolito-pedidos build 5/7] RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+#41 CACHED
+
+#42 [monolito-pedidos build 3/7] COPY mvnw pom.xml ./
+#42 CACHED
+
+#43 [stock-service stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+#43 CACHED
+
+#44 [monolito-pedidos stage-1 3/3] COPY --from=build /app/target/*.jar app.jar
+#44 CACHED
+
+#45 [order-service] exporting to image
+#45 exporting layers done
+#45 exporting manifest sha256:ccd02d0e52b9b37f981d0d67ccb605de4b1033c4e46e140251ae41425a7b10d3 done
+#45 exporting config sha256:eab532dd19924a3be208a8cdc5473ca79821a4e5a167117c211900a3fe5b2f3b done
+#45 exporting attestation manifest sha256:588cba63eb16876172fe50ef6a10b6a2f065a69eb2de1c5a1c304dfdefd73afc 0.1s done
+#45 exporting manifest list sha256:eba76851298b6f431759b7b4504bbfba37754f9c2c8b68b7ee73ae13a1104c1a
+#45 exporting manifest list sha256:eba76851298b6f431759b7b4504bbfba37754f9c2c8b68b7ee73ae13a1104c1a 0.0s done
+#45 naming to docker.io/library/kafka-reliability-experiment-order-service:latest 0.0s done
+#45 unpacking to docker.io/library/kafka-reliability-experiment-order-service:latest 0.0s done
+#45 DONE 0.2s
+
+#46 [monolito-pedidos] exporting to image
+#46 exporting layers done
+#46 exporting manifest sha256:383f8af68e4c7b3c9282f0b46b30e56bdcdc8fc0ec711df2c95cb7e1164ddc82 done
+#46 exporting config sha256:0149bb84d8c06650e596aa56930b628a2e986bab8082054883b22de740095fd6 done
+#46 exporting attestation manifest sha256:7aba054e10196aa86bcccd17e7746f8ae4ec6651d44bdb775ee0450659ce0153 0.0s done
+#46 exporting manifest list sha256:0ef4029779c29b4e4e3c1ea3e8381476cfdeedacc93efa234386a96b950ff97c 0.0s done
+#46 naming to docker.io/library/kafka-reliability-experiment-monolito-pedidos:latest done
+#46 unpacking to docker.io/library/kafka-reliability-experiment-monolito-pedidos:latest 0.0s done
+#46 DONE 0.2s
+
+#47 [stock-service] exporting to image
+#47 exporting layers done
+#47 exporting manifest sha256:980bd31c09d01f20ef35416ca19b939dfa9ad03309d1b580e0443233fbbd40b1 done
+#47 exporting config sha256:4124bb78641ba93d02e4f497620b60d9738a09f350a9887616b8d184ff2e986c 0.0s done
+#47 exporting attestation manifest sha256:a8e2c405c6c063e5c8b0caab3be6ff29821f9ff183c24818e901606da8b57fc8 0.0s done
+#47 exporting manifest list sha256:989bd301cbb2933c694e46d1de854017b4d22deffb3b9af1fc2af7ad6b25494b 0.0s done
+#47 naming to docker.io/library/kafka-reliability-experiment-stock-service:latest done
+#47 unpacking to docker.io/library/kafka-reliability-experiment-stock-service:latest 0.0s done
+#47 DONE 0.2s
+
+#48 [payment-service] exporting to image
+#48 exporting layers done
+#48 exporting manifest sha256:bc64fe16e8355da760f6dfdfe02c35b09b4d37632598040db91c65e4b04ead3a done
+#48 exporting config sha256:c27fa05dbce04ee6fe359f6303b1a09510c3b127a356fd4bb0e6a2c32e7d09ee done
+#48 exporting attestation manifest sha256:e60d6c2c0cb8a53b364927e7df755467e7968693c5d790365259b9326e1d9435 0.0s done
+#48 exporting manifest list sha256:1a1d218a3a81a4af782610c0b6f5ee8267425dcf32055f112f89a1280f3ef3c7 0.0s done
+#48 naming to docker.io/library/kafka-reliability-experiment-payment-service:latest 0.0s done
+#48 unpacking to docker.io/library/kafka-reliability-experiment-payment-service:latest 0.0s done
+#48 DONE 0.2s
+
+#49 [order-service] resolving provenance for metadata file
+#49 DONE 0.1s
+
+#50 [monolito-pedidos] resolving provenance for metadata file
+#50 DONE 0.1s
+
+#51 [payment-service] resolving provenance for metadata file
+#51 DONE 0.0s
+
+#52 [stock-service] resolving provenance for metadata file
+#52 DONE 0.0s
+ Image kafka-reliability-experiment-stock-service Built 
+ Image kafka-reliability-experiment-monolito-pedidos Built 
+ Image kafka-reliability-experiment-order-service Built 
+ Image kafka-reliability-experiment-payment-service Built 

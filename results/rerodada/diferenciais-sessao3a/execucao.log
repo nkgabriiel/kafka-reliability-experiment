@@ -1,0 +1,16 @@
+[02:34:59] saída: results\rerodada\diferenciais-sessao3a\r10-taxa1
+[02:34:59] subindo kafka, postgres e toxiproxy
+[02:35:12] === [1/4] v1 / kill_ack_taxa1: queda do pagamento na janela do ack (gravou, ainda não confirmou), com chegada de 1 pedido/s
+[02:36:04]     rep 1/1: concluidos=20/20 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=1 estoque_extra=1 reserva_sem_pagamento=0 dlq=0 p50=3.55s p95=8.43s vazao=0.84/s valida=sim sinal=1 p50_db=3.329s rec_db=18.36s
+[02:36:04] === [2/4] v1 / kill_publicacao_taxa1: queda do pagamento entre o commit e a publicação, com chegada de 1 pedido/s
+[02:36:56]     rep 1/1: concluidos=20/20 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=3 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=10.0s p95=14.21s vazao=0.71/s valida=sim sinal=3 p50_db=9.712s rec_db=24.24s
+[02:36:56] === [3/4] v4 / kill_ack_taxa1: queda do pagamento na janela do ack (gravou, ainda não confirmou), com chegada de 1 pedido/s
+[02:37:48]     rep 1/1: concluidos=20/20 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=2.47s p95=6.62s vazao=0.94/s valida=sim sinal=2 p50_db=2.235s rec_db=15.75s
+[02:37:48] === [4/4] v4 / kill_publicacao_taxa1: queda do pagamento entre o commit e a publicação, com chegada de 1 pedido/s
+[02:38:39]     rep 1/1: concluidos=20/20 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=3.22s p95=8.23s vazao=0.89/s valida=sim sinal=2 p50_db=2.954s rec_db=18.41s
+[02:38:41] concluído: results\rerodada\diferenciais-sessao3a\r10-taxa1\bateria.csv
+[02:38:45] saída: results\rerodada\diferenciais-sessao3a\r3-kill-consumer-t45
+[02:38:45] subindo kafka, postgres e toxiproxy
+[02:38:57] === [1/1] v4 / kill_consumer_t45: queda do consumer de pagamento (SIGKILL) no meio da carga, sem devolver as partições, com session timeout de 45 s
+[02:40:38]     rep 1/1: concluidos=30/30 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=6.34s p95=45.63s vazao=0.58/s valida=sim sinal= p50_db=6.175s rec_db=45.91s
+[02:40:40] concluído: results\rerodada\diferenciais-sessao3a\r3-kill-consumer-t45\bateria.csv
