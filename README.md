@@ -1,5 +1,7 @@
 # Garantias de entrega em sistemas orientados a eventos: um experimento controlado com Apache Kafka
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25151377.svg)](https://doi.org/10.5281/zenodo.25151377)
+
 Experimento prático do Trabalho de Conclusão de Curso sobre **garantias de entrega de mensagens** em arquiteturas orientadas a eventos. O mesmo fluxo de e-commerce (pedido → pagamento → estoque) é implementado em versões que acrescentam, uma a uma, as técnicas de proteção mais usadas com o Kafka. Todas as versões passam pelas mesmas falhas injetadas, com a mesma carga e as mesmas métricas, lidas de fora do sistema.
 
 O repositório tem o código, a bateria de experimentos, os dados brutos de todas as rodadas (CSV, configuração e logs) e as instruções para reproduzi-las.
@@ -829,7 +831,9 @@ O profile `transacoes-e-outbox` liga o producer transacional e a leitura `read_c
 
 ## Como citar e licença
 
-Se usar este repositório, cite o trabalho e a versão usada (tag `v-revisao` para os dados da revisão, `v-final-2` para os do artigo original). O DOI do arquivamento no Zenodo será informado aqui quando a versão `v-revisao` for publicada.
+Se usar este repositório, cite o trabalho e a versão usada (tag `v-revisao` para os dados da revisão, `v-final-2` para os do artigo original). A versão `v-revisao` está arquivada no Zenodo com o DOI [10.5281/zenodo.25151378](https://doi.org/10.5281/zenodo.25151378) (o DOI [10.5281/zenodo.25151377](https://doi.org/10.5281/zenodo.25151377), do selo no topo, representa todas as versões e leva sempre à mais recente):
+
+> de Sá Lourenço, G.; Carneiro, F. R. de P. (2026). *Garantias de Entrega em Sistemas Orientados a Eventos com Broker Único: uma Avaliação Experimental Incremental sob Falhas Injetadas* (v-revisao) [software e dados]. Zenodo. https://doi.org/10.5281/zenodo.25151378
 
 Os dados de citação (título, autores, afiliação, versão e licença) estão em [`CITATION.cff`](CITATION.cff), que o GitHub usa no botão *Cite this repository* e o Zenodo usa no registro do DOI.
 
