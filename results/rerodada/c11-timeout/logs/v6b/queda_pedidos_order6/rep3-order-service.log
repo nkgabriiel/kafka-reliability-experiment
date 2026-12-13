@@ -1,0 +1,638 @@
+2026-12-12T16:34:14.458Z  WARN 1 --- [order-service] [nio-8080-exec-6] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: PedidoRequest#itens()
+2026-12-12T16:34:14.460Z  WARN 1 --- [order-service] [nio-8080-exec-6] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: PedidoRequest#br.com.gabriel.pedidoeventos.order_service.pedido.dto.PedidoRequest(List)
+2026-12-12T16:34:14.461Z  WARN 1 --- [order-service] [nio-8080-exec-6] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: itens
+2026-12-12T16:34:14.489Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=a8047149-48c8-4a87-b7ea-48ccef2be5c6] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:14.501Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=a8047149-48c8-4a87-b7ea-48ccef2be5c6] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:14.519Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=cf0c59c2-92d2-49b6-9644-3b1195e7eda9] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:14.520Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=cf0c59c2-92d2-49b6-9644-3b1195e7eda9] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:14.678Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=a8047149-48c8-4a87-b7ea-48ccef2be5c6] b.c.g.p.o.outbox.OutboxPublisher         : Evento fdd942de-872e-4cf2-9b44-951aa87c5c92 publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:14.684Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=cf0c59c2-92d2-49b6-9644-3b1195e7eda9] b.c.g.p.o.outbox.OutboxPublisher         : Evento c8fadc5f-6d50-4bfc-a472-fcde6c6ad756 publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:14.966Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=a8047149-48c8-4a87-b7ea-48ccef2be5c6] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:14.973Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=cf0c59c2-92d2-49b6-9644-3b1195e7eda9] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:14.997Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a8047149-48c8-4a87-b7ea-48ccef2be5c6] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:14.999Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=a8047149-48c8-4a87-b7ea-48ccef2be5c6] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:15.003Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=cf0c59c2-92d2-49b6-9644-3b1195e7eda9] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:15.004Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=cf0c59c2-92d2-49b6-9644-3b1195e7eda9] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:15.212Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=ae12efd1-a241-49cd-88ef-4450aed3b332] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:15.214Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=ae12efd1-a241-49cd-88ef-4450aed3b332] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:15.698Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=ae12efd1-a241-49cd-88ef-4450aed3b332] b.c.g.p.o.outbox.OutboxPublisher         : Evento c565eb3c-4313-4eb6-8528-7cbedead177d publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:15.986Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=ae12efd1-a241-49cd-88ef-4450aed3b332] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:16.015Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=ae12efd1-a241-49cd-88ef-4450aed3b332] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:16.017Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=ae12efd1-a241-49cd-88ef-4450aed3b332] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:16.053Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=730ead47-31ca-4ba9-bb7b-b4839a4434c8] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:16.055Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=730ead47-31ca-4ba9-bb7b-b4839a4434c8] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:16.209Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=730ead47-31ca-4ba9-bb7b-b4839a4434c8] b.c.g.p.o.outbox.OutboxPublisher         : Evento af96d87f-598b-4fa3-909e-c50b3affffa6 publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:16.490Z  INFO 1 --- [order-service] [nio-8080-exec-8] [pedidoId=07291e5a-5873-44b1-8cac-5887e7ea78b2] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:16.492Z  INFO 1 --- [order-service] [nio-8080-exec-8] [pedidoId=07291e5a-5873-44b1-8cac-5887e7ea78b2] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:16.498Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=730ead47-31ca-4ba9-bb7b-b4839a4434c8] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:16.527Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=730ead47-31ca-4ba9-bb7b-b4839a4434c8] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:16.529Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=730ead47-31ca-4ba9-bb7b-b4839a4434c8] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:16.721Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=07291e5a-5873-44b1-8cac-5887e7ea78b2] b.c.g.p.o.outbox.OutboxPublisher         : Evento e2bc0658-efe3-4fe4-b0db-196647a95e7f publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:16.912Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=7f51a399-9c09-4d3c-8c15-3fcd0e8bae57] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:16.914Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=7f51a399-9c09-4d3c-8c15-3fcd0e8bae57] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:17.009Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=07291e5a-5873-44b1-8cac-5887e7ea78b2] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:17.037Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=07291e5a-5873-44b1-8cac-5887e7ea78b2] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:17.039Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=07291e5a-5873-44b1-8cac-5887e7ea78b2] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:17.232Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=7f51a399-9c09-4d3c-8c15-3fcd0e8bae57] b.c.g.p.o.outbox.OutboxPublisher         : Evento 65d654db-0ed6-447f-bfb3-6e8d53256edb publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:17.362Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=48671ab3-c50f-4dcd-a0ae-f25ac6266a13] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:17.363Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=48671ab3-c50f-4dcd-a0ae-f25ac6266a13] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:17.520Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=7f51a399-9c09-4d3c-8c15-3fcd0e8bae57] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:17.547Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=7f51a399-9c09-4d3c-8c15-3fcd0e8bae57] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:17.550Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=7f51a399-9c09-4d3c-8c15-3fcd0e8bae57] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:17.742Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=48671ab3-c50f-4dcd-a0ae-f25ac6266a13] b.c.g.p.o.outbox.OutboxPublisher         : Evento f491b0fc-fc5d-4c83-9b5f-4a293e371325 publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:17.828Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=1550e8e6-fd5c-4843-b7fb-a236f76bd114] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:17.829Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=1550e8e6-fd5c-4843-b7fb-a236f76bd114] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:18.030Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=48671ab3-c50f-4dcd-a0ae-f25ac6266a13] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:18.057Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=48671ab3-c50f-4dcd-a0ae-f25ac6266a13] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:18.059Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=48671ab3-c50f-4dcd-a0ae-f25ac6266a13] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:18.253Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=1550e8e6-fd5c-4843-b7fb-a236f76bd114] b.c.g.p.o.outbox.OutboxPublisher         : Evento f59f2598-c6cc-43b7-be97-6286c4dc0efb publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:18.294Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=fab9853b-8726-4d73-b865-b5affc5ef859] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:18.296Z  INFO 1 --- [order-service] [nio-8080-exec-3] [pedidoId=fab9853b-8726-4d73-b865-b5affc5ef859] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:18.541Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=1550e8e6-fd5c-4843-b7fb-a236f76bd114] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:18.567Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=1550e8e6-fd5c-4843-b7fb-a236f76bd114] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:18.569Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=1550e8e6-fd5c-4843-b7fb-a236f76bd114] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:18.730Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=4f7ce80e-426d-482e-a408-a7da20acd696] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:18.731Z  INFO 1 --- [order-service] [nio-8080-exec-7] [pedidoId=4f7ce80e-426d-482e-a408-a7da20acd696] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:18.763Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=fab9853b-8726-4d73-b865-b5affc5ef859] b.c.g.p.o.outbox.OutboxPublisher         : Evento 668270bd-100f-47f9-a0ad-ff966e66b457 publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:18.771Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=4f7ce80e-426d-482e-a408-a7da20acd696] b.c.g.p.o.outbox.OutboxPublisher         : Evento a55a462b-8ba9-4ead-8454-bd9b171fbf1f publicado em pedidos.criados a partir da outbox
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-12T16:34:19.821Z  INFO 1 --- [order-service] [           main] [pedidoId=] b.c.g.p.o.OrderServiceApplication        : Starting OrderServiceApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+2026-12-12T16:34:19.823Z  INFO 1 --- [order-service] [           main] [pedidoId=] b.c.g.p.o.OrderServiceApplication        : The following 6 profiles are active: "v6b", "producer-idempotente", "dedupe", "outbox", "retry-dlq", "transacoes-e-outbox"
+2026-12-12T16:34:20.250Z  INFO 1 --- [order-service] [           main] [pedidoId=] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-12T16:34:20.283Z  INFO 1 --- [order-service] [           main] [pedidoId=] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 26 ms. Found 3 JPA repository interfaces.
+2026-12-12T16:34:20.632Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-12T16:34:20.641Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T16:34:20.641Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-12T16:34:20.658Z  INFO 1 --- [order-service] [           main] [pedidoId=] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 794 ms
+2026-12-12T16:34:20.772Z  INFO 1 --- [order-service] [           main] [pedidoId=] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-12T16:34:20.813Z  INFO 1 --- [order-service] [           main] [pedidoId=] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-12T16:34:21.072Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-12T16:34:21.090Z  INFO 1 --- [order-service] [           main] [pedidoId=] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-12T16:34:21.196Z  INFO 1 --- [order-service] [           main] [pedidoId=] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1115be8c
+2026-12-12T16:34:21.197Z  INFO 1 --- [order-service] [           main] [pedidoId=] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-12T16:34:21.240Z  INFO 1 --- [order-service] [           main] [pedidoId=] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://postgres:5432/tcc_pedidos?currentSchema=pedido]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.16
+	Default catalog/schema: tcc_pedidos/pedido
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-12T16:34:21.871Z  INFO 1 --- [order-service] [           main] [pedidoId=] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-12T16:34:21.920Z  INFO 1 --- [order-service] [           main] [pedidoId=] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-12T16:34:21.964Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-12T16:34:22.459Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : AdminClientConfig values: 
+	bootstrap.controllers = []
+	bootstrap.servers = [kafka:9092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = order-service-admin-0
+	config.providers = []
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = false
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2026-12-12T16:34:22.542Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T16:34:22.542Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T16:34:22.542Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797093262541
+2026-12-12T16:34:22.734Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-12-12T16:34:22.734Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-12T16:34:22.734Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-12-12T16:34:22.735Z  INFO 1 --- [order-service] [service-admin-0] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : App info kafka.admin.client for order-service-admin-0 unregistered
+2026-12-12T16:34:22.736Z  INFO 1 --- [order-service] [service-admin-0] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-12-12T16:34:22.737Z  INFO 1 --- [order-service] [service-admin-0] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-12T16:34:22.737Z  INFO 1 --- [order-service] [service-admin-0] [pedidoId=] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-12-12T16:34:22.747Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-12T16:34:22.760Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-order-service-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = order-service
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 1000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 6000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-12T16:34:22.777Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T16:34:22.808Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T16:34:22.808Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T16:34:22.808Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797093262808
+2026-12-12T16:34:22.809Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-order-service-1, groupId=order-service] Subscribed to topic(s): estoque.processado
+2026-12-12T16:34:22.813Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-order-service-2
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = order-service
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 1000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 6000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-12T16:34:22.814Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T16:34:22.817Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T16:34:22.817Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T16:34:22.817Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797093262817
+2026-12-12T16:34:22.817Z  INFO 1 --- [order-service] [           main] [pedidoId=] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-order-service-2, groupId=order-service] Subscribed to topic(s): pagamentos.processados
+2026-12-12T16:34:22.821Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-order-service-2, groupId=order-service] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-12T16:34:22.821Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-order-service-1, groupId=order-service] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-12T16:34:22.822Z  INFO 1 --- [order-service] [           main] [pedidoId=] b.c.g.p.o.OrderServiceApplication        : Started OrderServiceApplication in 3.311 seconds (process running for 3.632)
+2026-12-12T16:34:22.824Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-2, groupId=order-service] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-12T16:34:22.824Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-1, groupId=order-service] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-12T16:34:22.825Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-1, groupId=order-service] (Re-)joining group
+2026-12-12T16:34:22.825Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-2, groupId=order-service] (Re-)joining group
+2026-12-12T16:34:22.833Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-1, groupId=order-service] Request joining group due to: need to re-join with the given member-id: consumer-order-service-1-de318290-58f0-4794-9c09-8ae0e3ae108e
+2026-12-12T16:34:22.833Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-2, groupId=order-service] Request joining group due to: need to re-join with the given member-id: consumer-order-service-2-ff3695e9-4253-41eb-9d28-914d9f1a8e65
+2026-12-12T16:34:22.833Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-1, groupId=order-service] (Re-)joining group
+2026-12-12T16:34:22.833Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-2, groupId=order-service] (Re-)joining group
+2026-12-12T16:34:23.066Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T16:34:23.066Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T16:34:23.067Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-12T16:34:23.155Z  WARN 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: itens
+2026-12-12T16:34:23.157Z  WARN 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: PedidoRequest#br.com.gabriel.pedidoeventos.order_service.pedido.dto.PedidoRequest(List)
+2026-12-12T16:34:23.158Z  WARN 1 --- [order-service] [nio-8080-exec-1] [pedidoId=] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: PedidoRequest#itens()
+2026-12-12T16:34:23.187Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:23.215Z  INFO 1 --- [order-service] [nio-8080-exec-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:23.572Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [kafka:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = order-service-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-12-12T16:34:23.573Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T16:34:23.580Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=order-service-producer-1] Instantiated an idempotent producer.
+2026-12-12T16:34:23.587Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T16:34:23.587Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T16:34:23.587Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797093263587
+2026-12-12T16:34:23.590Z  INFO 1 --- [order-service] [vice-producer-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-12T16:34:23.594Z  INFO 1 --- [order-service] [vice-producer-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=order-service-producer-1] ProducerId set to 60 with epoch 0
+2026-12-12T16:34:23.616Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] b.c.g.p.o.outbox.OutboxPublisher         : Evento 88a7d78e-3a2c-4cc7-bcd6-b5c8cf3fb67c publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:23.757Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=2aa33589-caf5-402e-9329-26c5e6b59326] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:23.759Z  INFO 1 --- [order-service] [nio-8080-exec-5] [pedidoId=2aa33589-caf5-402e-9329-26c5e6b59326] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:23.780Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=01b6b4f4-7321-4b1f-823e-b1530f000d75] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:23.781Z  INFO 1 --- [order-service] [nio-8080-exec-6] [pedidoId=01b6b4f4-7321-4b1f-823e-b1530f000d75] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:24.131Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=2aa33589-caf5-402e-9329-26c5e6b59326] b.c.g.p.o.outbox.OutboxPublisher         : Evento 8ea2675b-0fcc-4e82-8c67-1fb1c6d13e6d publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:24.138Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=01b6b4f4-7321-4b1f-823e-b1530f000d75] b.c.g.p.o.outbox.OutboxPublisher         : Evento 785bac08-5f34-4e2e-9e34-130c2cca884e publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:24.278Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=ffa3e200-c348-49fa-a42f-f8c86a6557e2] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:24.280Z  INFO 1 --- [order-service] [nio-8080-exec-2] [pedidoId=ffa3e200-c348-49fa-a42f-f8c86a6557e2] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:24.574Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-1, groupId=order-service] Successfully joined group with generation Generation{generationId=67, memberId='consumer-order-service-1-de318290-58f0-4794-9c09-8ae0e3ae108e', protocol='range'}
+2026-12-12T16:34:24.574Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-2, groupId=order-service] Successfully joined group with generation Generation{generationId=67, memberId='consumer-order-service-2-ff3695e9-4253-41eb-9d28-914d9f1a8e65', protocol='range'}
+2026-12-12T16:34:24.580Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-1, groupId=order-service] Finished assignment for group at generation 67: {consumer-order-service-1-de318290-58f0-4794-9c09-8ae0e3ae108e=Assignment(partitions=[estoque.processado-0, estoque.processado-1, estoque.processado-2]), consumer-order-service-2-ff3695e9-4253-41eb-9d28-914d9f1a8e65=Assignment(partitions=[pagamentos.processados-0, pagamentos.processados-1, pagamentos.processados-2])}
+2026-12-12T16:34:24.582Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-1, groupId=order-service] Successfully synced group in generation Generation{generationId=67, memberId='consumer-order-service-1-de318290-58f0-4794-9c09-8ae0e3ae108e', protocol='range'}
+2026-12-12T16:34:24.582Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-2, groupId=order-service] Successfully synced group in generation Generation{generationId=67, memberId='consumer-order-service-2-ff3695e9-4253-41eb-9d28-914d9f1a8e65', protocol='range'}
+2026-12-12T16:34:24.582Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-1, groupId=order-service] Notifying assignor about the new Assignment(partitions=[estoque.processado-0, estoque.processado-1, estoque.processado-2])
+2026-12-12T16:34:24.582Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-2, groupId=order-service] Notifying assignor about the new Assignment(partitions=[pagamentos.processados-0, pagamentos.processados-1, pagamentos.processados-2])
+2026-12-12T16:34:24.583Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-2, groupId=order-service] Adding newly assigned partitions: [pagamentos.processados-0, pagamentos.processados-1, pagamentos.processados-2]
+2026-12-12T16:34:24.583Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-1, groupId=order-service] Adding newly assigned partitions: [estoque.processado-0, estoque.processado-1, estoque.processado-2]
+2026-12-12T16:34:24.589Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estoque.processado-2 to the committed offset FetchPosition{offset=238, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T16:34:24.589Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pagamentos.processados-2 to the committed offset FetchPosition{offset=238, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T16:34:24.591Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estoque.processado-1 to the committed offset FetchPosition{offset=264, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T16:34:24.591Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pagamentos.processados-1 to the committed offset FetchPosition{offset=264, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T16:34:24.592Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estoque.processado-0 to the committed offset FetchPosition{offset=283, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T16:34:24.592Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pagamentos.processados-0 to the committed offset FetchPosition{offset=283, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T16:34:24.592Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=] o.s.k.l.KafkaMessageListenerContainer    : order-service: partitions assigned: [estoque.processado-0, estoque.processado-1, estoque.processado-2]
+2026-12-12T16:34:24.592Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=] o.s.k.l.KafkaMessageListenerContainer    : order-service: partitions assigned: [pagamentos.processados-0, pagamentos.processados-1, pagamentos.processados-2]
+2026-12-12T16:34:24.619Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=4f7ce80e-426d-482e-a408-a7da20acd696] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:24.619Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=4f7ce80e-426d-482e-a408-a7da20acd696] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:24.638Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=fab9853b-8726-4d73-b865-b5affc5ef859] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:24.639Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=4f7ce80e-426d-482e-a408-a7da20acd696] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:24.640Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:24.642Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=fab9853b-8726-4d73-b865-b5affc5ef859] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:24.643Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=fab9853b-8726-4d73-b865-b5affc5ef859] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:24.645Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:24.646Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=2aa33589-caf5-402e-9329-26c5e6b59326] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:24.647Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=3fe97e48-8e92-4534-9b60-ff4fc07ca13b] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:24.648Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=01b6b4f4-7321-4b1f-823e-b1530f000d75] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:24.650Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=2aa33589-caf5-402e-9329-26c5e6b59326] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:24.651Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=2aa33589-caf5-402e-9329-26c5e6b59326] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:24.651Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=ffa3e200-c348-49fa-a42f-f8c86a6557e2] b.c.g.p.o.outbox.OutboxPublisher         : Evento 635f552f-8156-452c-8b46-c9906f0a1818 publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:24.655Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=01b6b4f4-7321-4b1f-823e-b1530f000d75] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:24.657Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=01b6b4f4-7321-4b1f-823e-b1530f000d75] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:24.730Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=bb931729-54a3-4bb4-8d5a-0141aea541c8] b.c.g.p.o.pedido.PedidoService           : Recebendo novo pedido com 1 item(ns)
+2026-12-12T16:34:24.732Z  INFO 1 --- [order-service] [nio-8080-exec-9] [pedidoId=bb931729-54a3-4bb4-8d5a-0141aea541c8] b.c.g.p.o.pedido.PedidoService           : Pedido persistido como PENDENTE, publicando evento (pedidos.criados)
+2026-12-12T16:34:25.119Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=ffa3e200-c348-49fa-a42f-f8c86a6557e2] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:25.144Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=ffa3e200-c348-49fa-a42f-f8c86a6557e2] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:25.146Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=ffa3e200-c348-49fa-a42f-f8c86a6557e2] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
+2026-12-12T16:34:25.161Z  INFO 1 --- [order-service] [   scheduling-1] [pedidoId=bb931729-54a3-4bb4-8d5a-0141aea541c8] b.c.g.p.o.outbox.OutboxPublisher         : Evento 83960657-7378-41a3-ae6d-11b215bc301e publicado em pedidos.criados a partir da outbox
+2026-12-12T16:34:25.630Z  INFO 1 --- [order-service] [ntainer#1-0-C-1] [pedidoId=bb931729-54a3-4bb4-8d5a-0141aea541c8] b.c.g.p.o.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T16:34:25.655Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=bb931729-54a3-4bb4-8d5a-0141aea541c8] b.c.g.p.o.k.EstoqueProcessadoListener    : Evento recebido de estoque.processado: status=ESTOQUE_RESERVADO
+2026-12-12T16:34:25.657Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] [pedidoId=bb931729-54a3-4bb4-8d5a-0141aea541c8] b.c.g.p.o.pedido.PedidoService           : Pedido concluído: estoque reservado com sucesso
