@@ -1,0 +1,438 @@
+2026-12-12T13:34:42.984Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-stock-service-1, groupId=stock-service] Successfully joined group with generation Generation{generationId=25, memberId='consumer-stock-service-1-780012e7-1418-4792-a9c2-23172ce70f07', protocol='range'}
+2026-12-12T13:34:42.988Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-stock-service-1, groupId=stock-service] Finished assignment for group at generation 25: {consumer-stock-service-1-780012e7-1418-4792-a9c2-23172ce70f07=Assignment(partitions=[pagamentos.processados-0, pagamentos.processados-1, pagamentos.processados-2])}
+2026-12-12T13:34:42.990Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-stock-service-1, groupId=stock-service] Successfully synced group in generation Generation{generationId=25, memberId='consumer-stock-service-1-780012e7-1418-4792-a9c2-23172ce70f07', protocol='range'}
+2026-12-12T13:34:42.991Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-stock-service-1, groupId=stock-service] Notifying assignor about the new Assignment(partitions=[pagamentos.processados-0, pagamentos.processados-1, pagamentos.processados-2])
+2026-12-12T13:34:42.992Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-stock-service-1, groupId=stock-service] Adding newly assigned partitions: [pagamentos.processados-0, pagamentos.processados-1, pagamentos.processados-2]
+2026-12-12T13:34:42.996Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pagamentos.processados-2 to the committed offset FetchPosition{offset=4030, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T13:34:42.998Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pagamentos.processados-1 to the committed offset FetchPosition{offset=4053, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T13:34:42.998Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition pagamentos.processados-0 to the committed offset FetchPosition{offset=3964, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}
+2026-12-12T13:34:42.998Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.s.k.l.KafkaMessageListenerContainer    : stock-service: partitions assigned: [pagamentos.processados-0, pagamentos.processados-1, pagamentos.processados-2]
+2026-12-12T13:34:45.958Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [kafka:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = stock-service-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = estoque-tx-0
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-12-12T13:34:45.959Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T13:34:45.965Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.clients.producer.KafkaProducer     : [Producer clientId=stock-service-producer-1, transactionalId=estoque-tx-0] Instantiated a transactional producer.
+2026-12-12T13:34:45.973Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T13:34:45.973Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T13:34:45.973Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797082485973
+2026-12-12T13:34:45.974Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=]o.a.k.c.p.internals.TransactionManager   : [Producer clientId=stock-service-producer-1, transactionalId=estoque-tx-0] Invoking InitProducerId for the first time in order to acquire a producer ID
+2026-12-12T13:34:45.976Z  INFO 1 --- [stock-service] [vice-producer-1] [pedidoId=]org.apache.kafka.clients.Metadata        : [Producer clientId=stock-service-producer-1, transactionalId=estoque-tx-0] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-12T13:34:45.977Z  INFO 1 --- [stock-service] [vice-producer-1] [pedidoId=]o.a.k.c.p.internals.TransactionManager   : [Producer clientId=stock-service-producer-1, transactionalId=estoque-tx-0] Discovered transaction coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-12T13:34:46.080Z  INFO 1 --- [stock-service] [vice-producer-1] [pedidoId=]o.a.k.c.p.internals.TransactionManager   : [Producer clientId=stock-service-producer-1, transactionalId=estoque-tx-0] ProducerId set to 35 with epoch 1
+2026-12-12T13:34:46.086Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3340a0cf-8fe3-4a4b-a4a2-be2d1c726b69]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:46.343Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3340a0cf-8fe3-4a4b-a4a2-be2d1c726b69]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:46.362Z  INFO 1 --- [stock-service] [vice-producer-1] [pedidoId=]o.a.k.c.p.internals.TransactionManager   : [Producer clientId=stock-service-producer-1, transactionalId=estoque-tx-0] Discovered group coordinator kafka:9092 (id: 1 rack: null isFenced: false)
+2026-12-12T13:34:46.474Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9a5a9e3e-377d-47bf-a3b1-b26ab4f79d84]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:46.478Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9a5a9e3e-377d-47bf-a3b1-b26ab4f79d84]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:46.733Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=73571960-ee7d-48eb-9170-555c94c0d410]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:46.737Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=73571960-ee7d-48eb-9170-555c94c0d410]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:46.899Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6f592071-d8f7-4753-967a-3ffc0b2f1571]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:46.903Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6f592071-d8f7-4753-967a-3ffc0b2f1571]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.119Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=bd706a0b-ffea-401c-8059-e2d171a7ff4e]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.124Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=bd706a0b-ffea-401c-8059-e2d171a7ff4e]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.130Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=a4215c1e-a91c-4046-b132-7f0c2ed98366]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.134Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=a4215c1e-a91c-4046-b132-7f0c2ed98366]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.347Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ed109072-db02-49e8-bd4e-51641ac8a4b1]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.352Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ed109072-db02-49e8-bd4e-51641ac8a4b1]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.566Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=625ace4e-ad5b-4f55-aa32-59515180c588]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.569Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=625ace4e-ad5b-4f55-aa32-59515180c588]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.575Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c69aaf5a-2b42-406e-a056-f0413f4187d4]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.579Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c69aaf5a-2b42-406e-a056-f0413f4187d4]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.585Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e85b60af-2946-48dc-b691-d10e771c3c83]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.589Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e85b60af-2946-48dc-b691-d10e771c3c83]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.593Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=bdec78c5-d4f3-42db-b8d6-16a6824ab05a]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.597Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=bdec78c5-d4f3-42db-b8d6-16a6824ab05a]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.811Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5e9e098c-edc1-4efc-99dc-ea103f7ab67f]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.814Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5e9e098c-edc1-4efc-99dc-ea103f7ab67f]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.819Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=adee4441-7b0a-49cf-805f-1c1aeefe1fad]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.823Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=adee4441-7b0a-49cf-805f-1c1aeefe1fad]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:47.982Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=1899a3b1-6652-4ca0-9556-40ad312011ca]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:47.987Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=1899a3b1-6652-4ca0-9556-40ad312011ca]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.043Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ad610004-5f10-43f0-9295-93e24b00659c]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.047Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ad610004-5f10-43f0-9295-93e24b00659c]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.206Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6d849f35-f201-4b44-8cd1-ffca95de7f8a]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.210Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6d849f35-f201-4b44-8cd1-ffca95de7f8a]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.215Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=79816d37-ca9c-4c71-9973-7ba7a40b106f]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.218Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=79816d37-ca9c-4c71-9973-7ba7a40b106f]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.376Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f2cc92c7-9608-450c-b5cf-ba77cec3bcba]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.380Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f2cc92c7-9608-450c-b5cf-ba77cec3bcba]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.437Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=209c5a82-7a2b-43dd-a3ff-f300bcc192e3]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.441Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=209c5a82-7a2b-43dd-a3ff-f300bcc192e3]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.604Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=eeb4079c-3f4d-4695-80e2-16c761f641da]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.608Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=eeb4079c-3f4d-4695-80e2-16c761f641da]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.613Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e70b0221-13c9-4592-8a26-46a69efba8c7]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.617Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e70b0221-13c9-4592-8a26-46a69efba8c7]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.775Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=21faa404-193e-43b1-a36b-68236a6abcb8]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.779Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=21faa404-193e-43b1-a36b-68236a6abcb8]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:48.784Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6f6c7ce5-8178-4e5d-8818-80437bad1d40]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:48.788Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6f6c7ce5-8178-4e5d-8818-80437bad1d40]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.000Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9b5b724e-2c33-4ee1-8e64-596716a30dae]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.004Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9b5b724e-2c33-4ee1-8e64-596716a30dae]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.009Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=326241ad-1e55-42a7-bc8c-58e2ff3da1e1]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.013Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=326241ad-1e55-42a7-bc8c-58e2ff3da1e1]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.224Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9a041964-2fe7-425d-8a86-4f6f28080159]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.228Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9a041964-2fe7-425d-8a86-4f6f28080159]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.234Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=67bb571c-0bb5-4d89-a409-d1a740a70709]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.238Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=67bb571c-0bb5-4d89-a409-d1a740a70709]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.395Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c06e86cc-369f-4ac8-8169-11347a54792c]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.399Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c06e86cc-369f-4ac8-8169-11347a54792c]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.454Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3835303d-059b-428a-9eaa-29f035b9b790]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.458Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3835303d-059b-428a-9eaa-29f035b9b790]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.619Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=65d31260-fdf9-4898-bc54-e1297db09d26]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.623Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=65d31260-fdf9-4898-bc54-e1297db09d26]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.680Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e0de29ff-0b7f-420d-bd59-ac1472fdeead]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.683Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e0de29ff-0b7f-420d-bd59-ac1472fdeead]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.845Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ca2fb9ed-db79-4c7a-b023-f51b0d0f11e4]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.850Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ca2fb9ed-db79-4c7a-b023-f51b0d0f11e4]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.855Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=65a65515-1853-4543-bab3-fb4bd816b85f]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.859Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=65a65515-1853-4543-bab3-fb4bd816b85f]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:49.863Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=d4b3ce29-b744-47e1-86f1-4381cb2592bd]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:49.867Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=d4b3ce29-b744-47e1-86f1-4381cb2592bd]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.073Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5c75159b-00d4-4ede-86f3-f09e236766a1]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.076Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5c75159b-00d4-4ede-86f3-f09e236766a1]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.081Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=998dee71-2474-4dea-8c75-6061a720f9c4]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.084Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=998dee71-2474-4dea-8c75-6061a720f9c4]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.244Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=cc5b5b8c-a567-4f62-a6f2-1e0001e43451]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.248Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=cc5b5b8c-a567-4f62-a6f2-1e0001e43451]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.253Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=95797871-fa59-4d9c-bf3b-8e3b3b37f979]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.257Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=95797871-fa59-4d9c-bf3b-8e3b3b37f979]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.466Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=8aec6eb9-79a2-49e2-84dc-b3786b7b64d0]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.469Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=8aec6eb9-79a2-49e2-84dc-b3786b7b64d0]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.475Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=38797f58-128a-478d-9afe-52cf33ee4296]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.478Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=38797f58-128a-478d-9afe-52cf33ee4296]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.638Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=dcd8510d-de95-4296-b7f0-3db69dc23ba1]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.642Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=dcd8510d-de95-4296-b7f0-3db69dc23ba1]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.646Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=dc8bd57d-9e8d-4511-801e-36b32fb82eb9]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.651Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=dc8bd57d-9e8d-4511-801e-36b32fb82eb9]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.860Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=a1e4fb9a-049f-4a51-9197-487e6943ff19]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.865Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=a1e4fb9a-049f-4a51-9197-487e6943ff19]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:50.870Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=94442604-ed77-4dd3-9323-02253618a5e7]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:50.874Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=94442604-ed77-4dd3-9323-02253618a5e7]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.081Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=0bead578-45e4-4c04-9c95-ab5452072d8a]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.085Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=0bead578-45e4-4c04-9c95-ab5452072d8a]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.090Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9e51b250-7d72-4c46-b449-f4ec8363a55d]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.093Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9e51b250-7d72-4c46-b449-f4ec8363a55d]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.253Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3278b359-7636-46a8-84b3-6d2600d1117b]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.256Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3278b359-7636-46a8-84b3-6d2600d1117b]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.261Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=8d498a64-326d-46f0-af0d-e4770c843292]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.265Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=8d498a64-326d-46f0-af0d-e4770c843292]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.422Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5b6b9f2e-71cb-4280-a0b9-09a557d77990]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.426Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5b6b9f2e-71cb-4280-a0b9-09a557d77990]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.482Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=30250a81-5575-4472-9660-d4d77063b2c6]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.486Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=30250a81-5575-4472-9660-d4d77063b2c6]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.700Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=47b9ecd6-e18c-4779-865e-d222c19aace0]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.704Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=47b9ecd6-e18c-4779-865e-d222c19aace0]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.709Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f1891be5-a213-477e-b66d-33fdc29ff0f1]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.712Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f1891be5-a213-477e-b66d-33fdc29ff0f1]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.871Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c126d84d-ef08-4caa-8107-718b174bb338]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.875Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c126d84d-ef08-4caa-8107-718b174bb338]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:51.880Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=71908ccb-4068-4b34-868f-3a77296429ca]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:51.883Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=71908ccb-4068-4b34-868f-3a77296429ca]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.092Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6a0f80ff-410b-4a4f-8d56-b34f2683117b]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.095Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6a0f80ff-410b-4a4f-8d56-b34f2683117b]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.100Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=85881e2b-63f7-46da-b4be-e23920d815a8]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.103Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=85881e2b-63f7-46da-b4be-e23920d815a8]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.262Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=7cd74c30-7f1b-489d-a201-4ecbb22f96ad]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.265Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=7cd74c30-7f1b-489d-a201-4ecbb22f96ad]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.321Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=587ae183-5249-42ae-99f3-764c250282e3]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.325Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=587ae183-5249-42ae-99f3-764c250282e3]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.485Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=46faed54-864c-4273-b3af-afe52a4ccc97]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.489Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=46faed54-864c-4273-b3af-afe52a4ccc97]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.493Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=977e5045-01bb-4f3e-86d5-c4031682dc6f]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.497Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=977e5045-01bb-4f3e-86d5-c4031682dc6f]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.654Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e7ca7029-fd34-410e-8a1b-540c23c5bd5e]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.657Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e7ca7029-fd34-410e-8a1b-540c23c5bd5e]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.713Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=40fa386f-2d3f-4102-8941-ed0eaf5316a3]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.716Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=40fa386f-2d3f-4102-8941-ed0eaf5316a3]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.878Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e80f85b5-f365-4bc2-8324-9e56007a5328]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.882Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e80f85b5-f365-4bc2-8324-9e56007a5328]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:52.887Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=2045b201-4d9d-46a7-a526-623aff1098a5]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:52.894Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=2045b201-4d9d-46a7-a526-623aff1098a5]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.101Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9235e4df-22a5-4a2a-9ba7-79d4d6ef99f3]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.105Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9235e4df-22a5-4a2a-9ba7-79d4d6ef99f3]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.110Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=19e7f56d-1735-45a7-b87e-69756486db3a]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.113Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=19e7f56d-1735-45a7-b87e-69756486db3a]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.269Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5af25a43-fb5d-4253-8ed8-ed86b6a4ccb4]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.272Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5af25a43-fb5d-4253-8ed8-ed86b6a4ccb4]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.276Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=b388e2db-dae9-41ae-a6b3-313266dbf173]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.280Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=b388e2db-dae9-41ae-a6b3-313266dbf173]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.491Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=fe5de147-0526-43a1-b3f9-642a945650a4]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.494Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=fe5de147-0526-43a1-b3f9-642a945650a4]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.498Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=d237dafe-0c03-4267-bf75-566d075d72bf]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.501Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=d237dafe-0c03-4267-bf75-566d075d72bf]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.659Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c081095a-502b-426c-b09e-670737a46b19]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.663Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c081095a-502b-426c-b09e-670737a46b19]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.667Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9f3e38a9-1f22-4a92-91d3-0d7c6358bb6c]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.671Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9f3e38a9-1f22-4a92-91d3-0d7c6358bb6c]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.830Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6433512b-a65e-4b06-ae65-de69de0ff173]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.833Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6433512b-a65e-4b06-ae65-de69de0ff173]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:53.838Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ba636779-2c8a-45dc-966d-7c3d9989ef8c]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:53.841Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ba636779-2c8a-45dc-966d-7c3d9989ef8c]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.050Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5f30ad13-9409-446b-9f52-808df117f369]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.054Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5f30ad13-9409-446b-9f52-808df117f369]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.058Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=04467b05-bf53-4bae-a107-9c572b1ee9aa]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.061Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=04467b05-bf53-4bae-a107-9c572b1ee9aa]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.272Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ec580e73-6a01-4d9f-99ae-0772741bc677]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.275Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ec580e73-6a01-4d9f-99ae-0772741bc677]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.280Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5f3f0b27-e84b-4099-bc65-4f8420c842a4]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.283Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=5f3f0b27-e84b-4099-bc65-4f8420c842a4]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.442Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f4c1d555-2be0-4d77-8938-e9fe1648c849]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.445Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f4c1d555-2be0-4d77-8938-e9fe1648c849]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.450Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9eb3fc87-0936-4689-a0fb-82a8e5ee6437]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.453Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9eb3fc87-0936-4689-a0fb-82a8e5ee6437]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.611Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c555d6bf-5e35-4799-9170-81d8fce1daf8]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.615Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c555d6bf-5e35-4799-9170-81d8fce1daf8]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.827Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=d80cb038-0430-42f8-bc61-6bb43fc088a9]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.830Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=d80cb038-0430-42f8-bc61-6bb43fc088a9]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.834Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=de12377e-c366-4bce-a530-6656808e55b6]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.837Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=de12377e-c366-4bce-a530-6656808e55b6]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:54.995Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=476d4080-db51-4a2a-8758-e6d734333781]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:54.999Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=476d4080-db51-4a2a-8758-e6d734333781]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.003Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=86682cf4-4559-40ea-8fe9-471e1f3c8fef]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.007Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=86682cf4-4559-40ea-8fe9-471e1f3c8fef]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.217Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=0d7dfa93-8866-4c4b-bb11-0dc3ae588b5f]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.221Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=0d7dfa93-8866-4c4b-bb11-0dc3ae588b5f]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.275Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=cefbb3de-4d84-4c01-aa19-f723b3377ce3]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.278Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=cefbb3de-4d84-4c01-aa19-f723b3377ce3]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.438Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3bfcf09b-3b7a-4de9-96b7-75a57a714890]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.441Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3bfcf09b-3b7a-4de9-96b7-75a57a714890]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.446Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=dd645024-b332-4777-a276-31cbf35c7031]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.449Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=dd645024-b332-4777-a276-31cbf35c7031]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.608Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=cd567819-1b43-4abf-b29f-5016c7d7544f]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.611Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=cd567819-1b43-4abf-b29f-5016c7d7544f]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.615Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=035530f3-7277-4cbb-ae9a-40375137c0a1]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.618Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=035530f3-7277-4cbb-ae9a-40375137c0a1]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.777Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3b326d87-04b6-4927-b500-90357d9b48d7]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.780Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3b326d87-04b6-4927-b500-90357d9b48d7]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.835Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c37fbf2b-334e-45b3-90b5-d2366752899e]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:55.838Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c37fbf2b-334e-45b3-90b5-d2366752899e]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:55.999Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3162e98f-95ec-4b21-afa2-d09a19b0eb09]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.002Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3162e98f-95ec-4b21-afa2-d09a19b0eb09]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.006Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=20c885ae-1e24-4155-b1d8-2472d1a1af84]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.009Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=20c885ae-1e24-4155-b1d8-2472d1a1af84]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.168Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=73a4cde5-b9b2-44a5-b8c2-371840af98ae]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.172Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=73a4cde5-b9b2-44a5-b8c2-371840af98ae]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.176Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=30f841d0-d94d-4a33-97ae-66e4485fc89e]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.179Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=30f841d0-d94d-4a33-97ae-66e4485fc89e]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.337Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=80691b01-1b01-48a4-9d06-4c1a75ebe5b0]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.340Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=80691b01-1b01-48a4-9d06-4c1a75ebe5b0]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.501Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3cedc7ea-dae2-4a66-9261-4e73563aba32]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.505Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=3cedc7ea-dae2-4a66-9261-4e73563aba32]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.509Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=27750029-1a7f-4d25-a594-91ddb7cc9016]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.512Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=27750029-1a7f-4d25-a594-91ddb7cc9016]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.672Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=fde17d69-d642-403c-9a68-c0999aa52908]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.676Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=fde17d69-d642-403c-9a68-c0999aa52908]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.680Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=623d1aa4-10f8-4741-a920-6962cd56bc0d]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.683Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=623d1aa4-10f8-4741-a920-6962cd56bc0d]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.842Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=20ad4bf4-4d10-40ff-9c60-d6523c712bb9]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.846Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=20ad4bf4-4d10-40ff-9c60-d6523c712bb9]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:56.902Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=81fd3db7-ac1c-4618-8bff-58b062d297f2]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:56.905Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=81fd3db7-ac1c-4618-8bff-58b062d297f2]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.064Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=2c6af415-1729-482c-b4d0-2762316bc74b]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.067Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=2c6af415-1729-482c-b4d0-2762316bc74b]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.071Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=88c1737e-dd29-4e31-b8e4-50fc7861aefd]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.075Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=88c1737e-dd29-4e31-b8e4-50fc7861aefd]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.234Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=73aed4e2-263d-4f11-8113-b4d41ab503f4]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.237Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=73aed4e2-263d-4f11-8113-b4d41ab503f4]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.241Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=592ff50d-1be2-4811-87d3-cf847ae2d2bb]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.245Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=592ff50d-1be2-4811-87d3-cf847ae2d2bb]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.454Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ea7cd130-8f8b-4d34-b901-abbc499bcbbf]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.458Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ea7cd130-8f8b-4d34-b901-abbc499bcbbf]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.462Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=250f0261-77fb-4c3a-bfe3-c9a252c78767]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.466Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=250f0261-77fb-4c3a-bfe3-c9a252c78767]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.675Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=8b8c80e6-fdf7-4ea9-a588-1183431261c7]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.679Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=8b8c80e6-fdf7-4ea9-a588-1183431261c7]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.684Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=99066375-7f8e-4e99-adea-f74a670bb64d]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.687Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=99066375-7f8e-4e99-adea-f74a670bb64d]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.845Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=b6c1e208-cae7-4935-bcd2-252a83c49dbd]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.849Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=b6c1e208-cae7-4935-bcd2-252a83c49dbd]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:57.853Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=613bf447-9973-4930-ac97-5c7ee6aa886d]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:57.856Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=613bf447-9973-4930-ac97-5c7ee6aa886d]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.068Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=2f5e0f88-d507-4cb2-b298-aaad4f1988e6]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.071Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=2f5e0f88-d507-4cb2-b298-aaad4f1988e6]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.076Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e770ea3a-2d3d-4000-9507-9748c676d1e7]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.079Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e770ea3a-2d3d-4000-9507-9748c676d1e7]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.240Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=7e86e697-b0f9-4a89-9a83-2f415bed4651]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.244Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=7e86e697-b0f9-4a89-9a83-2f415bed4651]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.300Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=bbf7ac19-affa-4881-ade1-f2ae769d2fca]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.304Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=bbf7ac19-affa-4881-ade1-f2ae769d2fca]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.467Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f2c80894-bb31-40df-83c7-b37b88d5f187]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.471Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f2c80894-bb31-40df-83c7-b37b88d5f187]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.475Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c6d9f1e2-af3e-4773-86f2-a29f99600fe4]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.478Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c6d9f1e2-af3e-4773-86f2-a29f99600fe4]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.638Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f7712e10-fbae-4890-bc73-b05cd58fa25e]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.641Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f7712e10-fbae-4890-bc73-b05cd58fa25e]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.646Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=67e157e6-17a6-48bc-af0c-87f98905fbc7]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.649Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=67e157e6-17a6-48bc-af0c-87f98905fbc7]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.807Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=8a8b81f3-0f02-4a74-aa54-15cd37ff75bb]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.811Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=8a8b81f3-0f02-4a74-aa54-15cd37ff75bb]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:58.970Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=596ee588-49cd-440f-be9b-31903ead48e5]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:58.974Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=596ee588-49cd-440f-be9b-31903ead48e5]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.030Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e59741c6-e296-447a-9f0a-2624f32a9520]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.034Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=e59741c6-e296-447a-9f0a-2624f32a9520]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.195Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=932ba894-9333-45ac-82bb-f7260b8e303f]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.198Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=932ba894-9333-45ac-82bb-f7260b8e303f]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.203Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6151de7f-9d95-4ca2-9294-640937682037]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.206Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6151de7f-9d95-4ca2-9294-640937682037]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.423Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=561e5a17-fdd3-40c5-aaaf-58766007d7e3]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.428Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=561e5a17-fdd3-40c5-aaaf-58766007d7e3]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.434Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=90509d6b-8511-4ffd-b9f6-7a2f28736a6a]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.438Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=90509d6b-8511-4ffd-b9f6-7a2f28736a6a]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.587Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=120b37b8-7084-4d13-a1f9-75cd4245b868]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.590Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=120b37b8-7084-4d13-a1f9-75cd4245b868]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.594Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ed2e5746-55f2-4305-b689-e9ea22d75c6b]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.598Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ed2e5746-55f2-4305-b689-e9ea22d75c6b]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.755Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=b61913c5-2e99-44c8-bd67-45fae7e020a6]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.758Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=b61913c5-2e99-44c8-bd67-45fae7e020a6]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.764Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=37ff5527-2d9f-4022-8f93-9c780b09c5eb]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.769Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=37ff5527-2d9f-4022-8f93-9c780b09c5eb]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.977Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f6bfdfa5-6d92-4b15-8078-9878fb17fdfd]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.980Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=f6bfdfa5-6d92-4b15-8078-9878fb17fdfd]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:34:59.984Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=d3a5fb02-2ff8-452f-8973-c568153f91ae]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:34:59.987Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=d3a5fb02-2ff8-452f-8973-c568153f91ae]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.148Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=97a81e3a-fe52-4c89-9e25-d9dc344cb13b]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.152Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=97a81e3a-fe52-4c89-9e25-d9dc344cb13b]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.156Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c0a7e7dd-1681-416b-a43c-0bdd602b645b]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.159Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=c0a7e7dd-1681-416b-a43c-0bdd602b645b]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.316Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=48066d3e-e4e2-43af-8cc3-986793e7f598]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.320Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=48066d3e-e4e2-43af-8cc3-986793e7f598]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.533Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=03f0e47b-6f9b-4b1d-b256-c3ba035e6939]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.536Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=03f0e47b-6f9b-4b1d-b256-c3ba035e6939]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.541Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9d3167de-1431-4b2a-a40b-a8dd600851de]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.544Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=9d3167de-1431-4b2a-a40b-a8dd600851de]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.702Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ec6c4be7-bcbd-42b3-9af5-49aa7c5c9436]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.705Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ec6c4be7-bcbd-42b3-9af5-49aa7c5c9436]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.709Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=0c83b2ed-e714-4423-aee8-e7ca263f5011]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.712Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=0c83b2ed-e714-4423-aee8-e7ca263f5011]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.871Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=94456140-6321-4aea-8d64-3bb84a2ff87e]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.875Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=94456140-6321-4aea-8d64-3bb84a2ff87e]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:00.929Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=b392e6a0-8389-4b64-8e87-36382281d813]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:00.932Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=b392e6a0-8389-4b64-8e87-36382281d813]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:01.093Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=0054c74c-79f3-4141-b69b-e9bdd047e4e6]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:01.097Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=0054c74c-79f3-4141-b69b-e9bdd047e4e6]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:01.101Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=609b852a-2eeb-48a0-bc5d-29d9b6a74397]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:01.104Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=609b852a-2eeb-48a0-bc5d-29d9b6a74397]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:01.261Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6c8b2185-ff1c-441d-8b10-e3e40bf78168]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:01.264Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=6c8b2185-ff1c-441d-8b10-e3e40bf78168]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:01.269Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ec6fde32-7f23-45d1-84ab-2a6b0af3de12]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:01.272Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=ec6fde32-7f23-45d1-84ab-2a6b0af3de12]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:01.431Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=17430b92-73e2-48ec-a093-f7caefbf1bf6]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:01.434Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=17430b92-73e2-48ec-a093-f7caefbf1bf6]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:01.490Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=fa08284a-362f-425f-bedb-a00f86012ec3]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:01.493Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=fa08284a-362f-425f-bedb-a00f86012ec3]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:01.654Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=94edde8c-8acf-410b-a70e-e80b3b0eda7b]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:01.657Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=94edde8c-8acf-410b-a70e-e80b3b0eda7b]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
+2026-12-12T13:35:01.661Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=af5324d4-4f8c-479a-b4d5-93f822a2b64a]b.c.g.p.s.k.PagamentoProcessadoListener  : Evento recebido de pagamentos.processados: status=APROVADO
+2026-12-12T13:35:01.665Z  INFO 1 --- [stock-service] [ntainer#0-0-C-1] [pedidoId=af5324d4-4f8c-479a-b4d5-93f822a2b64a]b.c.g.p.s.k.PagamentoProcessadoListener  : Estoque reservado com sucesso
