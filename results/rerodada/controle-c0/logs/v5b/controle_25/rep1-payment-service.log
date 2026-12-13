@@ -1,0 +1,878 @@
+2026-12-12T11:07:03.717Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=6776e14c-8125-41dd-8979-54ce45393559] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:03.717Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:03.791Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=6776e14c-8125-41dd-8979-54ce45393559] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:03.791Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:04.240Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [kafka:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-service-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-12-12T11:07:04.240Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T11:07:04.248Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-service-producer-1] Instantiated an idempotent producer.
+2026-12-12T11:07:04.255Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T11:07:04.255Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T11:07:04.255Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797073624255
+2026-12-12T11:07:04.259Z  INFO 1 --- [payment-service] [vice-producer-1] [pedidoId=] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-service-producer-1] Cluster ID: MkU3OEVBNTcwNTJENDM2Qk
+2026-12-12T11:07:04.259Z  INFO 1 --- [payment-service] [vice-producer-1] [pedidoId=] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-service-producer-1] ProducerId set to 43 with epoch 0
+2026-12-12T11:07:04.275Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=41a54f6a-f017-492d-aaa1-91fa9d4901cc] b.c.g.p.p.outbox.OutboxPublisher         : Evento 05485107-4f79-49b8-8808-ae6af4d521d8 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:04.282Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6776e14c-8125-41dd-8979-54ce45393559] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4aedb807-a109-455d-b1ea-d2c354eb30cc publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.183Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=fff5b13b-323b-4649-9037-57390acf6085] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.188Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=fff5b13b-323b-4649-9037-57390acf6085] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.303Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=fff5b13b-323b-4649-9037-57390acf6085] b.c.g.p.p.outbox.OutboxPublisher         : Evento 58069ec1-2e1d-477c-9e02-c7afa12ca987 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.695Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f0a2829f-91d7-4ac5-a914-4b9f7aa03844] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.700Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f0a2829f-91d7-4ac5-a914-4b9f7aa03844] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.704Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=f133dc5e-125e-4d35-900e-5dd1dd2b12ce] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.708Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=f133dc5e-125e-4d35-900e-5dd1dd2b12ce] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.709Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a066fa2e-8e0b-40c4-9331-056c92fc992c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.713Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a066fa2e-8e0b-40c4-9331-056c92fc992c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.716Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=3272bc37-d97b-4b40-800f-0c7ace6ffa12] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.720Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=3272bc37-d97b-4b40-800f-0c7ace6ffa12] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.722Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=3e170f40-ea05-4ecb-9b6a-25f34000caf0] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.727Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=3e170f40-ea05-4ecb-9b6a-25f34000caf0] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.729Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d5f5cb6e-2900-425a-a8c0-4706b5df4af6] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.733Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d5f5cb6e-2900-425a-a8c0-4706b5df4af6] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.737Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=280c2741-c6df-48d9-91a4-ca25dad99cf4] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.742Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=280c2741-c6df-48d9-91a4-ca25dad99cf4] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.744Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=172edbb8-24f6-4648-8581-e44a45c33859] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.748Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=172edbb8-24f6-4648-8581-e44a45c33859] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.750Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=41f0cb24-e625-46c8-bcfb-13c9e8caf201] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:05.755Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=41f0cb24-e625-46c8-bcfb-13c9e8caf201] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:05.816Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f0a2829f-91d7-4ac5-a914-4b9f7aa03844] b.c.g.p.p.outbox.OutboxPublisher         : Evento 031feea9-7e9e-430f-8119-364bf75db313 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.823Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f133dc5e-125e-4d35-900e-5dd1dd2b12ce] b.c.g.p.p.outbox.OutboxPublisher         : Evento 533d4602-6f89-4a0e-973d-ca5e22cdd6dc publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.830Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a066fa2e-8e0b-40c4-9331-056c92fc992c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 069dc57d-0c20-4d7d-a1b7-88f93aee84e6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.837Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=3272bc37-d97b-4b40-800f-0c7ace6ffa12] b.c.g.p.p.outbox.OutboxPublisher         : Evento b10c5c98-d3d1-401e-82ad-d078482543c3 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.844Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=3e170f40-ea05-4ecb-9b6a-25f34000caf0] b.c.g.p.p.outbox.OutboxPublisher         : Evento c9f89971-9931-4b01-b6f8-f994f512638a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.850Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d5f5cb6e-2900-425a-a8c0-4706b5df4af6] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2eeabead-1ff3-4ec7-ae9e-a1ddf0093c66 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.857Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=280c2741-c6df-48d9-91a4-ca25dad99cf4] b.c.g.p.p.outbox.OutboxPublisher         : Evento f08fb9e8-4c35-48ed-be52-85548f408f65 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.864Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=172edbb8-24f6-4648-8581-e44a45c33859] b.c.g.p.p.outbox.OutboxPublisher         : Evento 07d4c0b3-724a-490a-940c-7cea656e8435 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:05.871Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=41f0cb24-e625-46c8-bcfb-13c9e8caf201] b.c.g.p.p.outbox.OutboxPublisher         : Evento e01e59b8-380c-449c-bcc8-82322f792a04 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.265Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=04958018-e708-438e-acde-498c1ff25d23] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.270Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=04958018-e708-438e-acde-498c1ff25d23] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.272Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=167f6699-9456-48a5-8744-f55bc7933127] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.276Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=167f6699-9456-48a5-8744-f55bc7933127] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.278Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1965b8fc-82d7-4748-b153-ed93fa690812] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.283Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1965b8fc-82d7-4748-b153-ed93fa690812] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.285Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=251c2981-e75e-4136-b847-4b9de3a2051d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.290Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=251c2981-e75e-4136-b847-4b9de3a2051d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.292Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1bd12105-9d37-42a1-93b1-8fb35c7dc345] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.295Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1bd12105-9d37-42a1-93b1-8fb35c7dc345] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.299Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=bf1101d7-b280-4ece-bbbe-795b36150739] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.303Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=bf1101d7-b280-4ece-bbbe-795b36150739] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.305Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=199cbf96-ea14-4ea4-bb0e-5f12554ce14f] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.309Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=199cbf96-ea14-4ea4-bb0e-5f12554ce14f] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.311Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=dca9438f-ffc9-4945-a385-32429e0a2316] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.316Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=dca9438f-ffc9-4945-a385-32429e0a2316] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.318Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=b1bc4a96-3db8-4584-9c09-09c3df34ea16] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.322Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=b1bc4a96-3db8-4584-9c09-09c3df34ea16] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.324Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=ea4d4826-46a2-45cc-a22e-cdf8fcb93859] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.329Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=ea4d4826-46a2-45cc-a22e-cdf8fcb93859] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.331Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=6e42bee4-6ecc-457e-bfdd-d393ece24c81] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.335Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=6e42bee4-6ecc-457e-bfdd-d393ece24c81] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.337Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f16ed134-0246-4e63-b02f-137684835098] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.341Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f16ed134-0246-4e63-b02f-137684835098] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.344Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=27f7df72-c514-4cb1-a6a3-b734de9d81fc] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.349Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=27f7df72-c514-4cb1-a6a3-b734de9d81fc] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.388Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=04958018-e708-438e-acde-498c1ff25d23] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4db17c53-1e49-45ed-9a25-7b21f1020eb0 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.395Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=167f6699-9456-48a5-8744-f55bc7933127] b.c.g.p.p.outbox.OutboxPublisher         : Evento 26b38d8d-1c85-47e9-9bc2-3f897cfc83bf publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.401Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1965b8fc-82d7-4748-b153-ed93fa690812] b.c.g.p.p.outbox.OutboxPublisher         : Evento b13fbfbd-ca04-4fa1-9ea4-e08df0af4e89 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.408Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=251c2981-e75e-4136-b847-4b9de3a2051d] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1094f252-a456-4e00-87fa-de31973d0e7f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.415Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1bd12105-9d37-42a1-93b1-8fb35c7dc345] b.c.g.p.p.outbox.OutboxPublisher         : Evento bdbbe56e-18ad-46fd-913e-47b60e36fb1d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.422Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=bf1101d7-b280-4ece-bbbe-795b36150739] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4a8efdaa-44b8-427f-b281-bf1dcc6b11cc publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.429Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=199cbf96-ea14-4ea4-bb0e-5f12554ce14f] b.c.g.p.p.outbox.OutboxPublisher         : Evento c6a4eaa2-8b0e-41cc-9fcd-4aa72803291a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.436Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=dca9438f-ffc9-4945-a385-32429e0a2316] b.c.g.p.p.outbox.OutboxPublisher         : Evento 318935a9-8b93-46d4-9472-d3d3453a3604 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.443Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b1bc4a96-3db8-4584-9c09-09c3df34ea16] b.c.g.p.p.outbox.OutboxPublisher         : Evento f0f1fd93-120c-4571-80a9-6d6ee56d85dd publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.450Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ea4d4826-46a2-45cc-a22e-cdf8fcb93859] b.c.g.p.p.outbox.OutboxPublisher         : Evento d558d90f-3476-4857-b472-8834845fd81f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.457Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6e42bee4-6ecc-457e-bfdd-d393ece24c81] b.c.g.p.p.outbox.OutboxPublisher         : Evento 61f08c29-d2ef-4531-ad0e-26de91f14f84 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.464Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f16ed134-0246-4e63-b02f-137684835098] b.c.g.p.p.outbox.OutboxPublisher         : Evento 36070573-bdbf-40a1-9e96-1c717881e477 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.471Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=27f7df72-c514-4cb1-a6a3-b734de9d81fc] b.c.g.p.p.outbox.OutboxPublisher         : Evento f3d93ece-2661-486c-9a94-2d9bcd918855 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.861Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ee0c3024-136e-4193-bd7e-8e4b821f13f1] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.867Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ee0c3024-136e-4193-bd7e-8e4b821f13f1] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.869Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=79de3610-37e2-4038-890c-9df5246926ee] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.873Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=79de3610-37e2-4038-890c-9df5246926ee] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.875Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=e869f8fd-4312-4178-8d2c-6ddd178de263] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.878Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=e869f8fd-4312-4178-8d2c-6ddd178de263] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.880Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=2f83becf-818e-4bfe-9076-d87b741f161b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.884Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=2f83becf-818e-4bfe-9076-d87b741f161b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.887Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=c36f7d93-7cea-42cf-bc0e-f75279539727] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.890Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=c36f7d93-7cea-42cf-bc0e-f75279539727] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.894Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=fb0cb923-1549-417c-8d32-3abb789442a0] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.897Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=fb0cb923-1549-417c-8d32-3abb789442a0] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.900Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b9fdb102-fdde-456d-872d-e1c47e170b9b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.904Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b9fdb102-fdde-456d-872d-e1c47e170b9b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.907Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=926745fc-e856-4ae2-8a93-f8458697f1a5] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.910Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=926745fc-e856-4ae2-8a93-f8458697f1a5] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.913Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ea5fde34-4962-4d99-8cd3-ddab623777c6] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.917Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ea5fde34-4962-4d99-8cd3-ddab623777c6] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.920Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=91f90340-8759-4d75-9f3b-89ce8f2d5e04] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.924Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=91f90340-8759-4d75-9f3b-89ce8f2d5e04] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.926Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f747f0ec-a0a1-4c44-b07c-a06b87ee79aa] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.931Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f747f0ec-a0a1-4c44-b07c-a06b87ee79aa] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.933Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d09e2cd6-4a9d-438d-9222-c3c9a8afbfee] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.937Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d09e2cd6-4a9d-438d-9222-c3c9a8afbfee] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.940Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=6ea4c3fa-7510-4dfd-89fc-ea3b8ae74839] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.944Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=6ea4c3fa-7510-4dfd-89fc-ea3b8ae74839] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.947Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=3978d069-4086-4719-82b5-32fe47657ae8] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.953Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=8f212d59-ab9e-40bf-b1a2-32e1a5dc0ae6] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.954Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=3978d069-4086-4719-82b5-32fe47657ae8] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.960Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=8f212d59-ab9e-40bf-b1a2-32e1a5dc0ae6] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.961Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1199500e-6a83-4a97-9bdf-a163f6d40322] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:06.966Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1199500e-6a83-4a97-9bdf-a163f6d40322] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:06.989Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ee0c3024-136e-4193-bd7e-8e4b821f13f1] b.c.g.p.p.outbox.OutboxPublisher         : Evento 661e557f-20b4-423e-a1a4-efe63233cca7 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:06.995Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=79de3610-37e2-4038-890c-9df5246926ee] b.c.g.p.p.outbox.OutboxPublisher         : Evento 46f5ccf0-1f0f-4737-acd5-c02cb5844584 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.002Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e869f8fd-4312-4178-8d2c-6ddd178de263] b.c.g.p.p.outbox.OutboxPublisher         : Evento aaf613de-cfa5-4c7f-b51c-6b44c19f8d66 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.009Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=2f83becf-818e-4bfe-9076-d87b741f161b] b.c.g.p.p.outbox.OutboxPublisher         : Evento 7d373ea2-feee-4a78-8826-b909d4401413 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.016Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c36f7d93-7cea-42cf-bc0e-f75279539727] b.c.g.p.p.outbox.OutboxPublisher         : Evento 449413d2-694b-42e6-8d08-4211a3447d50 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.022Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=fb0cb923-1549-417c-8d32-3abb789442a0] b.c.g.p.p.outbox.OutboxPublisher         : Evento 986ea967-7503-422f-b3be-fa585f1c5d0c publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.028Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b9fdb102-fdde-456d-872d-e1c47e170b9b] b.c.g.p.p.outbox.OutboxPublisher         : Evento add70999-3bd3-448e-8292-bde4d115cfca publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.035Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=926745fc-e856-4ae2-8a93-f8458697f1a5] b.c.g.p.p.outbox.OutboxPublisher         : Evento 57326d6c-805f-4aec-84e0-4a5178616c6c publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.042Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ea5fde34-4962-4d99-8cd3-ddab623777c6] b.c.g.p.p.outbox.OutboxPublisher         : Evento 253e47f9-6e5d-429d-aa5f-cd0e11df79b8 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.049Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=91f90340-8759-4d75-9f3b-89ce8f2d5e04] b.c.g.p.p.outbox.OutboxPublisher         : Evento 416da91f-5952-49a9-a93d-35a279147ab9 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.056Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f747f0ec-a0a1-4c44-b07c-a06b87ee79aa] b.c.g.p.p.outbox.OutboxPublisher         : Evento b9d334cb-8443-4902-87da-0bed3d8dca1b publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.064Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d09e2cd6-4a9d-438d-9222-c3c9a8afbfee] b.c.g.p.p.outbox.OutboxPublisher         : Evento 0129ea44-9bea-4e1d-9d5e-005627fdd05c publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.071Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6ea4c3fa-7510-4dfd-89fc-ea3b8ae74839] b.c.g.p.p.outbox.OutboxPublisher         : Evento df1e16df-bdb9-4b10-8221-c58eb8932165 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.078Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=3978d069-4086-4719-82b5-32fe47657ae8] b.c.g.p.p.outbox.OutboxPublisher         : Evento 86b58b47-a1e9-47a5-83fd-02dc437f717e publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.084Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=8f212d59-ab9e-40bf-b1a2-32e1a5dc0ae6] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1b298c09-b31b-440b-bfca-41f5a17e3c7e publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.092Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1199500e-6a83-4a97-9bdf-a163f6d40322] b.c.g.p.p.outbox.OutboxPublisher         : Evento 22514de2-7f23-4e00-b8a4-9baf58f6d871 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.481Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=cafaa3d7-88c7-4cd8-a462-1af6f86d5166] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.485Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=cafaa3d7-88c7-4cd8-a462-1af6f86d5166] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.487Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e3d76bda-7d28-4260-a2b5-3c72a7f4f425] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.490Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e3d76bda-7d28-4260-a2b5-3c72a7f4f425] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.493Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=e1fccef8-ddee-4a3f-bda0-6b05d9c7fc1b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.498Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=e1fccef8-ddee-4a3f-bda0-6b05d9c7fc1b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.500Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=dec32a8c-2efb-4e2f-be81-eda99447e9ca] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.504Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=dec32a8c-2efb-4e2f-be81-eda99447e9ca] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.505Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d7148a9b-5514-4267-beb3-6cf55b0e3822] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.509Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d7148a9b-5514-4267-beb3-6cf55b0e3822] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.513Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=d6ea3df4-cf69-441b-89f7-c3ba34a5f4f8] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.519Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=d6ea3df4-cf69-441b-89f7-c3ba34a5f4f8] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.521Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b7068e38-948a-451b-be58-296912259827] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.527Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b7068e38-948a-451b-be58-296912259827] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.527Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1c0034a4-9ab5-44b8-9dee-8be110141e1f] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.532Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1c0034a4-9ab5-44b8-9dee-8be110141e1f] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.534Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f31eaa77-0763-4525-964e-198eae5b83a8] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.541Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=80858ce6-f733-4755-b037-557567a1fdbb] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.541Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f31eaa77-0763-4525-964e-198eae5b83a8] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.549Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=80858ce6-f733-4755-b037-557567a1fdbb] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.550Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ae72e12c-9c91-4283-a8ec-769c508098b7] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.555Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=51f9fe0d-35df-4e1e-8cb3-3d2f1cdbd90c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.555Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ae72e12c-9c91-4283-a8ec-769c508098b7] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.559Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=51f9fe0d-35df-4e1e-8cb3-3d2f1cdbd90c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.561Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=c414be2c-4b24-4e87-9069-b86a8d0107ff] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.565Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=c414be2c-4b24-4e87-9069-b86a8d0107ff] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.568Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=20578155-61aa-4996-85de-a6de937bd283] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.571Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=20578155-61aa-4996-85de-a6de937bd283] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.574Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=abfaae01-40e5-46a5-aef5-9b267033c26a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.578Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=abfaae01-40e5-46a5-aef5-9b267033c26a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.580Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=05303cba-bdf6-4c7e-ba8f-a861e52c6ff1] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.584Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=05303cba-bdf6-4c7e-ba8f-a861e52c6ff1] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.587Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=058d7eea-defb-4b64-9f8e-0a2460d022bb] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:07.590Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=058d7eea-defb-4b64-9f8e-0a2460d022bb] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:07.611Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=cafaa3d7-88c7-4cd8-a462-1af6f86d5166] b.c.g.p.p.outbox.OutboxPublisher         : Evento c8f8c2a9-7ccc-494d-af63-f358f6b0ba47 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.617Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e3d76bda-7d28-4260-a2b5-3c72a7f4f425] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4c2e5756-73e1-44c7-8b34-78e3af0a69d9 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.624Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e1fccef8-ddee-4a3f-bda0-6b05d9c7fc1b] b.c.g.p.p.outbox.OutboxPublisher         : Evento 58dba95a-53be-48af-84d2-d45271f7ec86 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.631Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=dec32a8c-2efb-4e2f-be81-eda99447e9ca] b.c.g.p.p.outbox.OutboxPublisher         : Evento 717c38cc-9482-4e72-8fa9-f2b31f4081a9 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.638Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d7148a9b-5514-4267-beb3-6cf55b0e3822] b.c.g.p.p.outbox.OutboxPublisher         : Evento 23bb5bc9-cec0-4d2d-8af4-96b7828a62c2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.645Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d6ea3df4-cf69-441b-89f7-c3ba34a5f4f8] b.c.g.p.p.outbox.OutboxPublisher         : Evento 457ff447-8f28-450f-a059-36cd6497883f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.652Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b7068e38-948a-451b-be58-296912259827] b.c.g.p.p.outbox.OutboxPublisher         : Evento 38edb675-422b-44f8-942c-84ba92393a1d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.659Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1c0034a4-9ab5-44b8-9dee-8be110141e1f] b.c.g.p.p.outbox.OutboxPublisher         : Evento e571b0f4-9615-4d00-8309-37028f0d470f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.666Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f31eaa77-0763-4525-964e-198eae5b83a8] b.c.g.p.p.outbox.OutboxPublisher         : Evento c0a6f059-6e81-434e-89dc-c8bd8258d0f0 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.673Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=80858ce6-f733-4755-b037-557567a1fdbb] b.c.g.p.p.outbox.OutboxPublisher         : Evento 595b1bd6-cb00-472f-8034-715b54500753 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.680Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ae72e12c-9c91-4283-a8ec-769c508098b7] b.c.g.p.p.outbox.OutboxPublisher         : Evento 51b9feac-2ce7-40c1-b258-a1298fcf9c35 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.687Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=51f9fe0d-35df-4e1e-8cb3-3d2f1cdbd90c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 8ca914d8-acc3-4205-867a-2be87da4b7ec publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.694Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c414be2c-4b24-4e87-9069-b86a8d0107ff] b.c.g.p.p.outbox.OutboxPublisher         : Evento 7bc3a629-cb69-4bb2-b010-388bbdd01a94 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.701Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=20578155-61aa-4996-85de-a6de937bd283] b.c.g.p.p.outbox.OutboxPublisher         : Evento afdc9020-1d82-41bc-b755-c614e0786e63 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.708Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=abfaae01-40e5-46a5-aef5-9b267033c26a] b.c.g.p.p.outbox.OutboxPublisher         : Evento 441d811d-e73a-4695-a0be-2e35037b5fac publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.715Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=05303cba-bdf6-4c7e-ba8f-a861e52c6ff1] b.c.g.p.p.outbox.OutboxPublisher         : Evento b3a0b31c-d4fe-4461-b126-bca3a451f32a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:07.721Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=058d7eea-defb-4b64-9f8e-0a2460d022bb] b.c.g.p.p.outbox.OutboxPublisher         : Evento 772fa1c8-b473-4202-bfe4-f4b859057435 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.104Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=6dda4cf4-1313-458d-a441-bd424b2bde01] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.109Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=6dda4cf4-1313-458d-a441-bd424b2bde01] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.111Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=4dcf751b-ae41-479a-81bf-8ba9200c0055] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.115Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=4dcf751b-ae41-479a-81bf-8ba9200c0055] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.117Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1eb8cc37-bd1e-4d04-8e79-bdc5ff2b0eda] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.122Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1eb8cc37-bd1e-4d04-8e79-bdc5ff2b0eda] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.124Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a3dc764b-357f-4c97-a689-102e6e4459cd] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.130Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a3dc764b-357f-4c97-a689-102e6e4459cd] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.132Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d41c1eb6-9c3b-4a5d-9a57-4c8d9a5dd20f] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.140Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d41c1eb6-9c3b-4a5d-9a57-4c8d9a5dd20f] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.143Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=9e844e6d-2408-4793-a37f-55743f488a5e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.150Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7d053eec-174a-45f7-8e66-8691249d2c18] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.150Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=9e844e6d-2408-4793-a37f-55743f488a5e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.157Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7d053eec-174a-45f7-8e66-8691249d2c18] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.159Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=1eb9e2d3-4593-4ff5-b583-3b202252dd51] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.162Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=c99aef0c-8766-4ee2-8879-5a4397ad8513] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.163Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=1eb9e2d3-4593-4ff5-b583-3b202252dd51] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.166Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=c99aef0c-8766-4ee2-8879-5a4397ad8513] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.169Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d5c51db3-6473-4cbf-a4ca-d6f6622c8985] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.173Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d5c51db3-6473-4cbf-a4ca-d6f6622c8985] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.176Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=6234f318-c927-48b2-b826-a64747663012] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.180Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=6234f318-c927-48b2-b826-a64747663012] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.182Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=090d9196-648c-4612-a19b-861e06f6f43e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.187Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=090d9196-648c-4612-a19b-861e06f6f43e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.189Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1098eddd-af0a-45dd-ae79-a6be452229fb] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.193Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1098eddd-af0a-45dd-ae79-a6be452229fb] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.195Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=1aa2db0c-9d23-486a-9235-46356dc29490] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.199Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=1aa2db0c-9d23-486a-9235-46356dc29490] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.202Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=7b083793-a43e-4a39-814a-5bb4b4adcda1] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.206Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=7b083793-a43e-4a39-814a-5bb4b4adcda1] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.207Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=466e33c8-6568-444c-9092-cf4d8751f504] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.211Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=466e33c8-6568-444c-9092-cf4d8751f504] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.239Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6dda4cf4-1313-458d-a441-bd424b2bde01] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2f5c8c8e-e10c-4658-b648-396fa61de93f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.246Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4dcf751b-ae41-479a-81bf-8ba9200c0055] b.c.g.p.p.outbox.OutboxPublisher         : Evento c2e31963-5432-41e7-8eff-a2a05558ad1d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.253Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1eb8cc37-bd1e-4d04-8e79-bdc5ff2b0eda] b.c.g.p.p.outbox.OutboxPublisher         : Evento aad18c8f-688b-464f-a535-a5ddaa0cdcfe publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.260Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a3dc764b-357f-4c97-a689-102e6e4459cd] b.c.g.p.p.outbox.OutboxPublisher         : Evento a92aaa92-0d06-4c1d-9d08-426c2a617cab publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.267Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d41c1eb6-9c3b-4a5d-9a57-4c8d9a5dd20f] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4a9cddb7-79be-4728-9d8f-5a5beacda3f1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.274Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=9e844e6d-2408-4793-a37f-55743f488a5e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 45c686a4-b4dd-40d6-b76f-65c6335b9bcc publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.281Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7d053eec-174a-45f7-8e66-8691249d2c18] b.c.g.p.p.outbox.OutboxPublisher         : Evento 38073eaf-e845-4ce1-b919-fc5cf5681068 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.288Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1eb9e2d3-4593-4ff5-b583-3b202252dd51] b.c.g.p.p.outbox.OutboxPublisher         : Evento c758cb35-60b8-403f-bf74-f57667ee83a8 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.295Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c99aef0c-8766-4ee2-8879-5a4397ad8513] b.c.g.p.p.outbox.OutboxPublisher         : Evento d491e7d0-bf5e-464c-96d5-a28e99e7707d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.301Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d5c51db3-6473-4cbf-a4ca-d6f6622c8985] b.c.g.p.p.outbox.OutboxPublisher         : Evento 24070a1a-725a-4d0b-b931-77b1d76df935 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.308Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6234f318-c927-48b2-b826-a64747663012] b.c.g.p.p.outbox.OutboxPublisher         : Evento be485f01-899e-4ece-88b0-b8aa38c345f0 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.314Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=090d9196-648c-4612-a19b-861e06f6f43e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2772c30a-1f58-4669-b3de-c9ed8823bef2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.321Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1098eddd-af0a-45dd-ae79-a6be452229fb] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2cf9645b-a362-48d2-9e01-a8e479f18001 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.328Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1aa2db0c-9d23-486a-9235-46356dc29490] b.c.g.p.p.outbox.OutboxPublisher         : Evento d487c53d-ab7d-4035-b8d6-901011d8f4e5 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.334Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7b083793-a43e-4a39-814a-5bb4b4adcda1] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1c59a4e5-7ee9-4a63-b48c-1b040563df71 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.341Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=466e33c8-6568-444c-9092-cf4d8751f504] b.c.g.p.p.outbox.OutboxPublisher         : Evento 7a56b923-61c3-473a-9bbf-74ab71382ed3 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.725Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d71bf0ee-ef5f-41cd-8e1d-4c6542b64e8c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.731Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d71bf0ee-ef5f-41cd-8e1d-4c6542b64e8c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.731Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=8c8dfcec-f7ce-49cf-b6b8-674fad22a9b7] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.736Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=8c8dfcec-f7ce-49cf-b6b8-674fad22a9b7] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.738Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=9087c234-8365-4373-8cb2-e701253fed1b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.743Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=9087c234-8365-4373-8cb2-e701253fed1b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.745Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=da88fe72-6695-46db-8d66-511da21e6549] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.749Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=da88fe72-6695-46db-8d66-511da21e6549] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.752Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=63e4ee60-d484-4fbb-a240-4ac759c2a6c5] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.756Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=63e4ee60-d484-4fbb-a240-4ac759c2a6c5] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.757Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=9dd3def8-8cd9-4d6c-a533-d2961af17228] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.761Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=9dd3def8-8cd9-4d6c-a533-d2961af17228] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.764Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1e773b2f-456e-4e48-8147-8e2e96b2bec0] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.767Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1e773b2f-456e-4e48-8147-8e2e96b2bec0] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.769Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=c7fc7b8f-6fc7-4a30-97cf-c3c117a67d9a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.772Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=c7fc7b8f-6fc7-4a30-97cf-c3c117a67d9a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.775Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=16e1d061-8259-4a6f-beea-f0fc558981de] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.778Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=16e1d061-8259-4a6f-beea-f0fc558981de] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.782Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=50280a4c-ada2-407d-97f5-e77d97ffe871] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.786Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=50280a4c-ada2-407d-97f5-e77d97ffe871] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.788Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1922d3d0-bcaa-4d46-8739-672b2d995c78] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.792Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1922d3d0-bcaa-4d46-8739-672b2d995c78] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.795Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d3d6591f-df43-4170-b965-f635cdf80490] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.800Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d3d6591f-df43-4170-b965-f635cdf80490] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.802Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=d1729311-e9e3-4585-8be4-0e59c923eca5] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.806Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=d1729311-e9e3-4585-8be4-0e59c923eca5] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.809Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ad707b6e-f334-4ef4-bcd2-dabfb2bb6bac] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.813Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ad707b6e-f334-4ef4-bcd2-dabfb2bb6bac] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.816Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=ce2c0905-7991-42d8-a109-6bd8c1fdc75c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.820Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=ce2c0905-7991-42d8-a109-6bd8c1fdc75c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.822Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=0786a924-3bf2-43c4-8c74-7d141a2c71d9] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.826Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=0786a924-3bf2-43c4-8c74-7d141a2c71d9] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.829Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=d0f307f3-83a9-4204-9e78-2c16b23b5822] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:08.833Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=d0f307f3-83a9-4204-9e78-2c16b23b5822] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:08.859Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d71bf0ee-ef5f-41cd-8e1d-4c6542b64e8c] b.c.g.p.p.outbox.OutboxPublisher         : Evento edce2335-919c-41fb-a2e6-7c64568c166f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.866Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=8c8dfcec-f7ce-49cf-b6b8-674fad22a9b7] b.c.g.p.p.outbox.OutboxPublisher         : Evento 88ed4b8c-f950-4881-a76c-0de29d76f3e0 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.873Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=9087c234-8365-4373-8cb2-e701253fed1b] b.c.g.p.p.outbox.OutboxPublisher         : Evento 82cc051e-08ba-412c-9c2a-b515d3b25dd6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.879Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=da88fe72-6695-46db-8d66-511da21e6549] b.c.g.p.p.outbox.OutboxPublisher         : Evento 961d15e2-8ea9-42e1-8d94-264636cf0a55 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.886Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=63e4ee60-d484-4fbb-a240-4ac759c2a6c5] b.c.g.p.p.outbox.OutboxPublisher         : Evento a47a3418-72cd-4f0a-a5b6-eda30c5355f2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.893Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=9dd3def8-8cd9-4d6c-a533-d2961af17228] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1ed41a09-1a28-49f7-81c9-59e6ef1fb49e publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.900Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1e773b2f-456e-4e48-8147-8e2e96b2bec0] b.c.g.p.p.outbox.OutboxPublisher         : Evento 975360aa-dd2e-4f0c-aee0-2a5c68934d3a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.907Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c7fc7b8f-6fc7-4a30-97cf-c3c117a67d9a] b.c.g.p.p.outbox.OutboxPublisher         : Evento 295be106-ff5a-43c4-8db1-0757a58ee6a8 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.914Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=16e1d061-8259-4a6f-beea-f0fc558981de] b.c.g.p.p.outbox.OutboxPublisher         : Evento 7b5d268a-e33a-4ace-bc25-e7bdb2e42ead publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.921Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=50280a4c-ada2-407d-97f5-e77d97ffe871] b.c.g.p.p.outbox.OutboxPublisher         : Evento 101a8fd5-faef-407e-9a3c-f281b1aa5295 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.928Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1922d3d0-bcaa-4d46-8739-672b2d995c78] b.c.g.p.p.outbox.OutboxPublisher         : Evento 6749c1c3-cbae-417e-bc94-4c661dc1b844 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.935Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d3d6591f-df43-4170-b965-f635cdf80490] b.c.g.p.p.outbox.OutboxPublisher         : Evento d2b5a7ae-f233-4834-8006-8bafb170a0b8 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.941Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d1729311-e9e3-4585-8be4-0e59c923eca5] b.c.g.p.p.outbox.OutboxPublisher         : Evento 753e1503-d277-46cd-8b8d-3ad5ace03e5b publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.947Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ad707b6e-f334-4ef4-bcd2-dabfb2bb6bac] b.c.g.p.p.outbox.OutboxPublisher         : Evento b8529cb9-da7a-4b8d-920f-45fbfc6aa057 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.954Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ce2c0905-7991-42d8-a109-6bd8c1fdc75c] b.c.g.p.p.outbox.OutboxPublisher         : Evento cefbf660-bcc7-4193-a0d5-c811d52ca260 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.961Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=0786a924-3bf2-43c4-8c74-7d141a2c71d9] b.c.g.p.p.outbox.OutboxPublisher         : Evento e160ffe2-3669-41b2-b4b4-fa8fd6f99bf9 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:08.968Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d0f307f3-83a9-4204-9e78-2c16b23b5822] b.c.g.p.p.outbox.OutboxPublisher         : Evento aaa0a8e8-6b4a-4102-803f-f311680b95d5 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.344Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=6dd970c0-12e4-4b66-91a5-8e318d129dcc] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.349Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=6dd970c0-12e4-4b66-91a5-8e318d129dcc] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.350Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=0d67c798-1e14-4fa0-9aa5-f8323425b893] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.354Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=0d67c798-1e14-4fa0-9aa5-f8323425b893] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.357Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=a485de95-77f9-4248-98f5-eb092fead516] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.360Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=a485de95-77f9-4248-98f5-eb092fead516] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.362Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7407bfc2-3269-41ef-b652-e185ffd82bf6] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.365Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7407bfc2-3269-41ef-b652-e185ffd82bf6] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.368Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=63fcd34d-675e-41b6-ab79-6fd7b936e10e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.371Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=63fcd34d-675e-41b6-ab79-6fd7b936e10e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.374Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=fcde9bf8-0d46-4ba7-b2bd-ea3b693cba5e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.377Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=fcde9bf8-0d46-4ba7-b2bd-ea3b693cba5e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.381Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=bed31b5e-c51a-4eca-889b-71c9beaa6379] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.383Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=bed31b5e-c51a-4eca-889b-71c9beaa6379] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.386Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=bf06ded3-6ed3-40fd-9c46-b454b3cffcea] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.389Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=bf06ded3-6ed3-40fd-9c46-b454b3cffcea] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.391Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=e67b118d-f0f2-48b0-9792-3b06fc74ef15] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.394Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=e67b118d-f0f2-48b0-9792-3b06fc74ef15] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.397Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=9983f493-72b7-4043-bd1a-da6e2409c953] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.400Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=9983f493-72b7-4043-bd1a-da6e2409c953] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.403Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=4ed2f72c-477f-40c4-91fa-5a4f9f1d53e4] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.406Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=4ed2f72c-477f-40c4-91fa-5a4f9f1d53e4] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.409Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f67e8045-36db-438b-a52d-4e4cf69b530a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.413Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f67e8045-36db-438b-a52d-4e4cf69b530a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.415Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f4d07e2b-e6c3-4a8e-a503-80f87c51c624] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.420Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f4d07e2b-e6c3-4a8e-a503-80f87c51c624] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.422Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=a5913ba1-2a06-4858-813f-8e4d4fce19a3] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.426Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=a5913ba1-2a06-4858-813f-8e4d4fce19a3] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.428Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=4d4e7ccf-6c74-4b6d-9e41-82e89b7ce9df] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.432Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=4d4e7ccf-6c74-4b6d-9e41-82e89b7ce9df] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.435Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=18d67cdd-8c33-405f-82a2-9b75e2d3e0fb] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.438Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=18d67cdd-8c33-405f-82a2-9b75e2d3e0fb] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.485Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6dd970c0-12e4-4b66-91a5-8e318d129dcc] b.c.g.p.p.outbox.OutboxPublisher         : Evento 11afcbbd-9a51-4b24-9989-e1b474d7581f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.491Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=0d67c798-1e14-4fa0-9aa5-f8323425b893] b.c.g.p.p.outbox.OutboxPublisher         : Evento 6beb1b75-65c7-4730-a2eb-7d23070afb0e publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.497Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a485de95-77f9-4248-98f5-eb092fead516] b.c.g.p.p.outbox.OutboxPublisher         : Evento d3511995-4b31-4d2b-8e25-9da208ffb402 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.503Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7407bfc2-3269-41ef-b652-e185ffd82bf6] b.c.g.p.p.outbox.OutboxPublisher         : Evento 10e8a7c1-8efd-4410-9073-e818fa9057f0 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.510Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=63fcd34d-675e-41b6-ab79-6fd7b936e10e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4067cb7e-30f8-4f59-bb0f-ea28122c3aac publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.517Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=fcde9bf8-0d46-4ba7-b2bd-ea3b693cba5e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 94309a77-3f95-4599-8c03-01f8c1f71cb1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.524Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=bed31b5e-c51a-4eca-889b-71c9beaa6379] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2d28bce0-6df7-4d67-911c-e920a4a1de8d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.530Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=bf06ded3-6ed3-40fd-9c46-b454b3cffcea] b.c.g.p.p.outbox.OutboxPublisher         : Evento 35653ec1-b549-4202-a0d9-46b5d1f36583 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.536Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e67b118d-f0f2-48b0-9792-3b06fc74ef15] b.c.g.p.p.outbox.OutboxPublisher         : Evento 56835308-119f-4992-9ddd-cbb9e0d9e310 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.544Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=9983f493-72b7-4043-bd1a-da6e2409c953] b.c.g.p.p.outbox.OutboxPublisher         : Evento 8b01eb6c-f7cf-4b8e-bac5-77f811922c07 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.551Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4ed2f72c-477f-40c4-91fa-5a4f9f1d53e4] b.c.g.p.p.outbox.OutboxPublisher         : Evento 6d1064c3-8614-4691-815a-1277e468042a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.559Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f67e8045-36db-438b-a52d-4e4cf69b530a] b.c.g.p.p.outbox.OutboxPublisher         : Evento d6913655-a0c6-4b26-8388-8c2d1c154656 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.566Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f4d07e2b-e6c3-4a8e-a503-80f87c51c624] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1f2ec85b-a328-4238-862b-3f8d8bbebd5b publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.575Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a5913ba1-2a06-4858-813f-8e4d4fce19a3] b.c.g.p.p.outbox.OutboxPublisher         : Evento dfea2a1d-a6b4-4d0b-ac8f-6e09c106bb1d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.582Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4d4e7ccf-6c74-4b6d-9e41-82e89b7ce9df] b.c.g.p.p.outbox.OutboxPublisher         : Evento 5e11f314-0162-4f55-82eb-1e1134e6c257 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.590Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=18d67cdd-8c33-405f-82a2-9b75e2d3e0fb] b.c.g.p.p.outbox.OutboxPublisher         : Evento d5219725-a046-400a-962b-59ec3aabd8e1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:09.949Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=d02623ad-bdaf-4859-9da1-4be38351748a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.953Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=d02623ad-bdaf-4859-9da1-4be38351748a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.955Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=6473de9b-0b93-47d4-bad3-4652d44ec14c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.959Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=6473de9b-0b93-47d4-bad3-4652d44ec14c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.962Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=da847ce3-29f2-477b-aed3-44f77187a57b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.965Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=da847ce3-29f2-477b-aed3-44f77187a57b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.967Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1ae4955d-b724-404c-93b6-f3638ea95a04] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.970Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=1ae4955d-b724-404c-93b6-f3638ea95a04] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.973Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f8ca2288-5d1b-4976-b5d2-94bb388a2707] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.976Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f8ca2288-5d1b-4976-b5d2-94bb388a2707] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.980Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=ca454021-7a77-4919-b320-51309425fde1] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.983Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=ca454021-7a77-4919-b320-51309425fde1] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.986Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=6ed7a395-df98-4b0a-8159-aad5d025622c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.989Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=6ed7a395-df98-4b0a-8159-aad5d025622c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.992Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=2fcd43c2-97a6-4c19-b99c-154413851fab] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:09.995Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=2fcd43c2-97a6-4c19-b99c-154413851fab] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:09.998Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f6bec381-d4fc-49cc-a45a-0b2cd4d8d931] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.001Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f6bec381-d4fc-49cc-a45a-0b2cd4d8d931] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.004Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=c74a97eb-57da-499a-9e36-3ae1047e1810] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.008Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=c74a97eb-57da-499a-9e36-3ae1047e1810] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.011Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=5f190656-4be4-48d4-9d04-71976d9d69a3] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.014Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=5f190656-4be4-48d4-9d04-71976d9d69a3] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.017Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=51004aef-9167-46df-b298-eb6b34694531] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.020Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=51004aef-9167-46df-b298-eb6b34694531] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.024Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=46dee86f-9490-487f-93dd-a2bd24cb557c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.028Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=46dee86f-9490-487f-93dd-a2bd24cb557c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.107Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d02623ad-bdaf-4859-9da1-4be38351748a] b.c.g.p.p.outbox.OutboxPublisher         : Evento e13d8bb1-a783-4057-9919-6ada82db1da6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.114Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6473de9b-0b93-47d4-bad3-4652d44ec14c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 31f63a69-5ddc-4b20-846c-aeb3365617d6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.126Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=da847ce3-29f2-477b-aed3-44f77187a57b] b.c.g.p.p.outbox.OutboxPublisher         : Evento 742260be-9662-4202-b3c3-6697b4ba8a7f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.138Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1ae4955d-b724-404c-93b6-f3638ea95a04] b.c.g.p.p.outbox.OutboxPublisher         : Evento d27027b2-bdd5-48a3-b4a7-a0decd531390 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.147Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f8ca2288-5d1b-4976-b5d2-94bb388a2707] b.c.g.p.p.outbox.OutboxPublisher         : Evento 80caaa4d-8af6-4100-a827-129abf3d24f2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.154Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ca454021-7a77-4919-b320-51309425fde1] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2b1c97f1-72f4-4bd3-9a7a-1791286760a9 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.161Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6ed7a395-df98-4b0a-8159-aad5d025622c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9c6475f4-add9-47c7-8df3-390d2c455cc1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.167Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=2fcd43c2-97a6-4c19-b99c-154413851fab] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1551d637-8e4b-4e15-b059-0118fd5fc130 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.173Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f6bec381-d4fc-49cc-a45a-0b2cd4d8d931] b.c.g.p.p.outbox.OutboxPublisher         : Evento d4af20b8-d203-4e8e-8006-c0fbf0b50c1b publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.179Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c74a97eb-57da-499a-9e36-3ae1047e1810] b.c.g.p.p.outbox.OutboxPublisher         : Evento c404dbaa-f8e7-4920-b820-e17dff70ab01 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.186Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=5f190656-4be4-48d4-9d04-71976d9d69a3] b.c.g.p.p.outbox.OutboxPublisher         : Evento aeacd37b-a2c7-4157-96eb-976b90906d05 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.192Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=51004aef-9167-46df-b298-eb6b34694531] b.c.g.p.p.outbox.OutboxPublisher         : Evento 87366ab7-f4c5-430a-9f70-f598d0962bfa publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.199Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=46dee86f-9490-487f-93dd-a2bd24cb557c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 0f2163cd-ad4a-4b2b-832c-7a58a28529ef publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.537Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=eb190003-7a6e-4807-96dd-ed422593cbe7] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.542Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=eb190003-7a6e-4807-96dd-ed422593cbe7] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.544Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=aece8719-75f5-49d6-bac2-d69414bdc69e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.547Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=aece8719-75f5-49d6-bac2-d69414bdc69e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.550Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f495a3cb-3b8b-4c2f-a74f-25bf578ee35c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.553Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=f495a3cb-3b8b-4c2f-a74f-25bf578ee35c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.556Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=1a537f6f-6e91-4f38-9e8d-3437b7ace21e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.560Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=1a537f6f-6e91-4f38-9e8d-3437b7ace21e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.563Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=be5e2683-573c-418f-bbf9-8112455a28f1] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.566Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=be5e2683-573c-418f-bbf9-8112455a28f1] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.569Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=712e9787-0391-4547-aa30-581b2e5ec142] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.572Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=712e9787-0391-4547-aa30-581b2e5ec142] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.574Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e9b2f8db-5207-4109-9f1f-36880ae19b25] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.577Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e9b2f8db-5207-4109-9f1f-36880ae19b25] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.582Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=5cead7ae-b39a-4791-9594-a1adf367691a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.586Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=5cead7ae-b39a-4791-9594-a1adf367691a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.588Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=8dcb0185-ef16-46b3-8e7e-3cac8d544589] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.591Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=8dcb0185-ef16-46b3-8e7e-3cac8d544589] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.594Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=00e84c72-c938-486e-9e5e-2f25599bec06] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.596Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=00e84c72-c938-486e-9e5e-2f25599bec06] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.599Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=cc5ab0ab-1541-40be-a7ec-776c3f9705dd] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.601Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=cc5ab0ab-1541-40be-a7ec-776c3f9705dd] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.604Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=42807874-85d4-4d6f-84fe-82b44e3e7c69] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.607Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=42807874-85d4-4d6f-84fe-82b44e3e7c69] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.610Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=595a99c4-ada9-461a-bd73-e41ea5e3ca06] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.612Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=595a99c4-ada9-461a-bd73-e41ea5e3ca06] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.616Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=3d31ae33-baed-4a72-b217-a7cb97bb8843] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:10.620Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=3d31ae33-baed-4a72-b217-a7cb97bb8843] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:10.716Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=eb190003-7a6e-4807-96dd-ed422593cbe7] b.c.g.p.p.outbox.OutboxPublisher         : Evento e1026f5e-7f6f-4387-b0c9-4e67a88b62b2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.722Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=aece8719-75f5-49d6-bac2-d69414bdc69e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9c3a6f50-9de0-4117-9b13-ce77fbd4df53 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.729Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f495a3cb-3b8b-4c2f-a74f-25bf578ee35c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4b0bc5a7-164c-46a6-9eac-581ee31a22e3 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.735Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1a537f6f-6e91-4f38-9e8d-3437b7ace21e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 91708be6-6cf2-4589-bada-3362b9dce160 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.741Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=be5e2683-573c-418f-bbf9-8112455a28f1] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9ad25604-0398-4629-9443-c3f3a0813765 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.748Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=712e9787-0391-4547-aa30-581b2e5ec142] b.c.g.p.p.outbox.OutboxPublisher         : Evento cdf8b733-461c-4af7-aa35-4a5047ef3735 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.754Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e9b2f8db-5207-4109-9f1f-36880ae19b25] b.c.g.p.p.outbox.OutboxPublisher         : Evento cd632788-8aad-4c5f-a120-188323d78f1c publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.761Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=5cead7ae-b39a-4791-9594-a1adf367691a] b.c.g.p.p.outbox.OutboxPublisher         : Evento 66c567ea-ea1e-4bb8-90e0-d14599cd3213 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.768Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=8dcb0185-ef16-46b3-8e7e-3cac8d544589] b.c.g.p.p.outbox.OutboxPublisher         : Evento 26e415f5-9d34-4c46-91cb-884571322b07 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.775Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=00e84c72-c938-486e-9e5e-2f25599bec06] b.c.g.p.p.outbox.OutboxPublisher         : Evento e1b9e7e9-ff3e-4a28-9dba-5869f11d4e12 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.781Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=cc5ab0ab-1541-40be-a7ec-776c3f9705dd] b.c.g.p.p.outbox.OutboxPublisher         : Evento c8469ec4-3666-4669-884b-f00fcb90f9ed publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.788Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=42807874-85d4-4d6f-84fe-82b44e3e7c69] b.c.g.p.p.outbox.OutboxPublisher         : Evento e6e3f6b3-8da9-4ba4-b7eb-e60262af6e06 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.795Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=595a99c4-ada9-461a-bd73-e41ea5e3ca06] b.c.g.p.p.outbox.OutboxPublisher         : Evento 304a11c0-5cdf-49cd-b8dc-17ead228a066 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:10.801Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=3d31ae33-baed-4a72-b217-a7cb97bb8843] b.c.g.p.p.outbox.OutboxPublisher         : Evento 6f48e03a-3c33-4e03-a5fa-230c32e7e7b9 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.131Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=edde2719-83bf-4509-a008-307f03f4e7bf] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.135Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=edde2719-83bf-4509-a008-307f03f4e7bf] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.137Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e79fea56-52ac-4883-a64d-a190a4572f58] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.140Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e79fea56-52ac-4883-a64d-a190a4572f58] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.143Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=09ae5316-d192-4bb9-a405-16a4f8315122] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.147Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=09ae5316-d192-4bb9-a405-16a4f8315122] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.150Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=64733543-c7ca-4566-bf0b-616040c58eb5] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.153Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=64733543-c7ca-4566-bf0b-616040c58eb5] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.156Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=028f0e1f-e435-4391-96b9-2816424ecf9d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.160Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=028f0e1f-e435-4391-96b9-2816424ecf9d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.163Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b24eafee-d2c4-46a2-9bab-a633306e898c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.166Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b24eafee-d2c4-46a2-9bab-a633306e898c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.169Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=e28904f0-866c-4858-b470-fbf2b7a309b0] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.173Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=e28904f0-866c-4858-b470-fbf2b7a309b0] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.175Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a235cb27-dc8d-4dba-bfc0-14f5b769c231] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.179Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a235cb27-dc8d-4dba-bfc0-14f5b769c231] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.182Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d5197266-d8dc-4355-b30c-e5c5421396f5] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.185Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d5197266-d8dc-4355-b30c-e5c5421396f5] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.187Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d325bda9-6e7c-49b5-a775-a1e799106f83] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.192Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d325bda9-6e7c-49b5-a775-a1e799106f83] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.194Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=084547cc-deb8-4225-aeb3-505f8768a526] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.197Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=084547cc-deb8-4225-aeb3-505f8768a526] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.200Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=2e7daca3-0770-4f35-ab49-6a3e3ba2e743] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.204Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=2e7daca3-0770-4f35-ab49-6a3e3ba2e743] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.207Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e5c5bf0f-f85f-46bc-b467-3595488acba1] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.210Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e5c5bf0f-f85f-46bc-b467-3595488acba1] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.213Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=f0769031-24e6-4db3-992f-5380ff8dbcee] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.217Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=f0769031-24e6-4db3-992f-5380ff8dbcee] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.317Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=edde2719-83bf-4509-a008-307f03f4e7bf] b.c.g.p.p.outbox.OutboxPublisher         : Evento 91936fd4-02a7-4cd3-9cb7-60645c5d1ea2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.323Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e79fea56-52ac-4883-a64d-a190a4572f58] b.c.g.p.p.outbox.OutboxPublisher         : Evento fb21d5df-8a9e-48b5-bc6a-67538ca34e13 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.329Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=09ae5316-d192-4bb9-a405-16a4f8315122] b.c.g.p.p.outbox.OutboxPublisher         : Evento a11e0e04-608d-4c92-a195-6d05aaebe60a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.336Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=64733543-c7ca-4566-bf0b-616040c58eb5] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9986e580-18a8-480c-85d4-2e3c616a4669 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.343Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=028f0e1f-e435-4391-96b9-2816424ecf9d] b.c.g.p.p.outbox.OutboxPublisher         : Evento 31d2d705-24d4-43ec-bb52-f724b28ff5aa publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.350Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b24eafee-d2c4-46a2-9bab-a633306e898c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 3191460b-9141-4c5e-af43-ce8d12ba024a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.357Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e28904f0-866c-4858-b470-fbf2b7a309b0] b.c.g.p.p.outbox.OutboxPublisher         : Evento 6ed63afd-8959-4b2c-b3e2-982f0833a071 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.364Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a235cb27-dc8d-4dba-bfc0-14f5b769c231] b.c.g.p.p.outbox.OutboxPublisher         : Evento 8729c770-6b7d-4ab9-a7dc-85f3cb0d60d6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.370Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d5197266-d8dc-4355-b30c-e5c5421396f5] b.c.g.p.p.outbox.OutboxPublisher         : Evento f30e880c-cf6a-4a45-8c64-ddab0d15908b publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.377Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d325bda9-6e7c-49b5-a775-a1e799106f83] b.c.g.p.p.outbox.OutboxPublisher         : Evento 873de93f-2569-475e-aa85-a6297a3f3e99 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.384Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=084547cc-deb8-4225-aeb3-505f8768a526] b.c.g.p.p.outbox.OutboxPublisher         : Evento a05216fa-fd84-4d09-9d6b-859735061c48 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.390Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=2e7daca3-0770-4f35-ab49-6a3e3ba2e743] b.c.g.p.p.outbox.OutboxPublisher         : Evento a4112e45-8a1c-4119-9c73-b6c0fd7b46f3 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.397Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e5c5bf0f-f85f-46bc-b467-3595488acba1] b.c.g.p.p.outbox.OutboxPublisher         : Evento 4beaa30f-bde7-4c07-8ab0-fadeefb95fea publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.403Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f0769031-24e6-4db3-992f-5380ff8dbcee] b.c.g.p.p.outbox.OutboxPublisher         : Evento edfbddae-063e-4260-9da8-09e57bf3d78f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.727Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b164a964-6f14-49f3-b42c-5501ca537e86] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.731Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b164a964-6f14-49f3-b42c-5501ca537e86] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.733Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=bbc76cac-87ca-48ee-b042-5721bc7ec39c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.736Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=bbc76cac-87ca-48ee-b042-5721bc7ec39c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.739Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=de10f49f-9424-46b5-a8c4-637607f36f3d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.742Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=de10f49f-9424-46b5-a8c4-637607f36f3d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.745Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=011b1c03-795d-4217-8571-6443a44cac5a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.748Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=011b1c03-795d-4217-8571-6443a44cac5a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.751Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=c21e1f75-38da-404c-9800-f019f8edc50f] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.754Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=c21e1f75-38da-404c-9800-f019f8edc50f] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.758Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=750d3ca7-b410-47b7-b339-0bb20c13ff89] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.760Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=750d3ca7-b410-47b7-b339-0bb20c13ff89] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.764Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=49b22539-1650-42b7-a76b-4fdc859eb53e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.767Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=49b22539-1650-42b7-a76b-4fdc859eb53e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.770Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=ee80af02-3df4-47c6-be52-c295b654ff1a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.773Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=ee80af02-3df4-47c6-be52-c295b654ff1a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.777Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ec6938ac-f77e-4560-a49d-66645acce936] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.780Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ec6938ac-f77e-4560-a49d-66645acce936] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.783Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=043c3e9b-b142-4bd5-a23d-ca492a26d6b8] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.786Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=043c3e9b-b142-4bd5-a23d-ca492a26d6b8] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.789Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=4324a476-cbab-4917-be92-a13a9cd52ff5] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.794Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=4324a476-cbab-4917-be92-a13a9cd52ff5] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.796Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=54daabc8-7d4d-444f-aa8b-4efe981db899] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.799Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=54daabc8-7d4d-444f-aa8b-4efe981db899] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.802Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=74e0e3f9-d8a2-4bfa-9d76-c2edb10c1442] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.806Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=74e0e3f9-d8a2-4bfa-9d76-c2edb10c1442] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.809Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=e608261b-9c60-4bf8-a135-91cb6390b179] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.814Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=e608261b-9c60-4bf8-a135-91cb6390b179] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.816Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=7632889e-4f1a-4600-a023-7cad98e7d8c0] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:11.821Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=7632889e-4f1a-4600-a023-7cad98e7d8c0] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:11.918Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b164a964-6f14-49f3-b42c-5501ca537e86] b.c.g.p.p.outbox.OutboxPublisher         : Evento 6bc0415a-1953-426c-bd4a-4fc82f723cbf publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.924Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=bbc76cac-87ca-48ee-b042-5721bc7ec39c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 53ff9916-7bb0-4b85-bf87-98bcc4105e6d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.930Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=de10f49f-9424-46b5-a8c4-637607f36f3d] b.c.g.p.p.outbox.OutboxPublisher         : Evento 08fe9222-7c9a-45a7-a7bf-af141ce963a1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.937Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=011b1c03-795d-4217-8571-6443a44cac5a] b.c.g.p.p.outbox.OutboxPublisher         : Evento 31c2ad15-9bc0-4964-8aa7-63cc16d06602 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.943Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c21e1f75-38da-404c-9800-f019f8edc50f] b.c.g.p.p.outbox.OutboxPublisher         : Evento ba66f4b2-1c91-4bfa-861f-31b2dde864e8 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.950Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=750d3ca7-b410-47b7-b339-0bb20c13ff89] b.c.g.p.p.outbox.OutboxPublisher         : Evento e036038e-3cab-49ec-bf0c-52fed3317fb7 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.956Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=49b22539-1650-42b7-a76b-4fdc859eb53e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 370f47d2-25b9-49a0-9859-1665e1e68efb publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.963Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ee80af02-3df4-47c6-be52-c295b654ff1a] b.c.g.p.p.outbox.OutboxPublisher         : Evento b1afd162-1686-42c0-af40-313562cc952d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.969Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ec6938ac-f77e-4560-a49d-66645acce936] b.c.g.p.p.outbox.OutboxPublisher         : Evento 79212bf3-2238-4b32-a46d-373333d16112 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.976Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=043c3e9b-b142-4bd5-a23d-ca492a26d6b8] b.c.g.p.p.outbox.OutboxPublisher         : Evento a0098b91-1e8d-4862-9664-25e2858105f6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.982Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4324a476-cbab-4917-be92-a13a9cd52ff5] b.c.g.p.p.outbox.OutboxPublisher         : Evento 7e25ed30-a8b0-4480-b263-d4daa924e8a9 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.987Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=54daabc8-7d4d-444f-aa8b-4efe981db899] b.c.g.p.p.outbox.OutboxPublisher         : Evento 47a1bd26-b833-46df-8c1b-b0654a46714a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:11.994Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=74e0e3f9-d8a2-4bfa-9d76-c2edb10c1442] b.c.g.p.p.outbox.OutboxPublisher         : Evento e9c2bcd7-d7a4-49b1-8e05-c782d1d3c7ef publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.000Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e608261b-9c60-4bf8-a135-91cb6390b179] b.c.g.p.p.outbox.OutboxPublisher         : Evento d43dd82e-2997-47e6-b5cc-a4f1b15c1ea4 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.006Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7632889e-4f1a-4600-a023-7cad98e7d8c0] b.c.g.p.p.outbox.OutboxPublisher         : Evento 06d630ef-61f9-4946-8495-99a33dab7b51 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.330Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=16080b16-0e32-4822-b133-ac32dcd746a5] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.335Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=16080b16-0e32-4822-b133-ac32dcd746a5] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.336Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=abe9d9ab-653a-4e8a-b671-3b335974aa99] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.341Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=abe9d9ab-653a-4e8a-b671-3b335974aa99] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.343Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=2f164ded-7bc6-464d-a2c6-ab8b518a1dca] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.346Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=2f164ded-7bc6-464d-a2c6-ab8b518a1dca] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.349Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=f9eaffd5-3614-446f-ac14-cc45be149b2b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.352Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=f9eaffd5-3614-446f-ac14-cc45be149b2b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.355Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1976ca61-6942-4c6f-b14c-3c19c95422a4] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.358Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1976ca61-6942-4c6f-b14c-3c19c95422a4] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.362Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=25e9466b-cba3-44f0-8d30-4650575768d4] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.365Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=25e9466b-cba3-44f0-8d30-4650575768d4] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.368Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=3b8a218c-f5ab-4ec7-ad53-08c6986a4aa1] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.372Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=3b8a218c-f5ab-4ec7-ad53-08c6986a4aa1] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.375Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=c26f2a8e-e94c-4a12-8750-4ea0133802ab] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.380Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=c26f2a8e-e94c-4a12-8750-4ea0133802ab] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.383Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=547391cd-fd85-432e-8318-8a160a21fb67] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.387Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=547391cd-fd85-432e-8318-8a160a21fb67] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.389Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=aef8da05-840e-434e-9d9d-3670ea0fd511] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.395Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=aef8da05-840e-434e-9d9d-3670ea0fd511] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.397Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=359db039-8018-4e6b-8f01-3ce565548724] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.402Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=359db039-8018-4e6b-8f01-3ce565548724] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.404Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=59350e7d-5b51-470e-860d-6988693a5dfc] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.408Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=59350e7d-5b51-470e-860d-6988693a5dfc] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.410Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=f6f0a445-fbda-49a6-ba7f-0ecb57f16562] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.414Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=f6f0a445-fbda-49a6-ba7f-0ecb57f16562] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.417Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=bbb84f8b-1ce3-490e-991b-16a73d68831b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.420Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=bbb84f8b-1ce3-490e-991b-16a73d68831b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.422Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=5bb1c179-11c2-443a-b64a-de04bf7d08b4] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.425Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=5bb1c179-11c2-443a-b64a-de04bf7d08b4] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.428Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=de7751e5-9317-4199-9364-59df2bf61e3a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.431Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=de7751e5-9317-4199-9364-59df2bf61e3a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.522Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=16080b16-0e32-4822-b133-ac32dcd746a5] b.c.g.p.p.outbox.OutboxPublisher         : Evento aa44c930-b0a2-4add-95cf-989988480cd1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.529Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=abe9d9ab-653a-4e8a-b671-3b335974aa99] b.c.g.p.p.outbox.OutboxPublisher         : Evento a7521cd9-1410-43d3-9421-7ac19eb17770 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.535Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=2f164ded-7bc6-464d-a2c6-ab8b518a1dca] b.c.g.p.p.outbox.OutboxPublisher         : Evento dc93607a-96b5-412d-983c-dc3dde6d49f2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.542Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f9eaffd5-3614-446f-ac14-cc45be149b2b] b.c.g.p.p.outbox.OutboxPublisher         : Evento b68562c0-1b6c-4daa-ad5d-3e4faf625123 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.548Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1976ca61-6942-4c6f-b14c-3c19c95422a4] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1e9047df-423f-436d-99f1-b1ec82b4b2ec publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.555Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=25e9466b-cba3-44f0-8d30-4650575768d4] b.c.g.p.p.outbox.OutboxPublisher         : Evento d73525cf-8462-47b3-acb4-83a525fff4a2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.562Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=3b8a218c-f5ab-4ec7-ad53-08c6986a4aa1] b.c.g.p.p.outbox.OutboxPublisher         : Evento 70b813df-ce43-4325-addf-8e8721dd57d1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.568Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c26f2a8e-e94c-4a12-8750-4ea0133802ab] b.c.g.p.p.outbox.OutboxPublisher         : Evento b93db2f7-63ed-4e27-80d0-66d23ec6c817 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.574Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=547391cd-fd85-432e-8318-8a160a21fb67] b.c.g.p.p.outbox.OutboxPublisher         : Evento b821fc25-3396-470e-b6d7-a88ad01f3db4 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.580Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=aef8da05-840e-434e-9d9d-3670ea0fd511] b.c.g.p.p.outbox.OutboxPublisher         : Evento b388546b-1c57-4ae7-a531-43795fb71be5 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.587Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=359db039-8018-4e6b-8f01-3ce565548724] b.c.g.p.p.outbox.OutboxPublisher         : Evento debd1dc8-7edb-4c13-8017-a65eafa896ca publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.593Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=59350e7d-5b51-470e-860d-6988693a5dfc] b.c.g.p.p.outbox.OutboxPublisher         : Evento f0aa4c4d-7a4f-4c48-88c8-9673930a2112 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.600Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f6f0a445-fbda-49a6-ba7f-0ecb57f16562] b.c.g.p.p.outbox.OutboxPublisher         : Evento 296fbe60-dc1b-4f56-8638-61a26520f858 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.606Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=bbb84f8b-1ce3-490e-991b-16a73d68831b] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1a6fc1aa-6d8d-465d-9f8d-df4fb8c76d1e publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.613Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=5bb1c179-11c2-443a-b64a-de04bf7d08b4] b.c.g.p.p.outbox.OutboxPublisher         : Evento c0d2b9b8-3e6d-4f57-8d62-4979ed331039 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.619Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=de7751e5-9317-4199-9364-59df2bf61e3a] b.c.g.p.p.outbox.OutboxPublisher         : Evento 7974ea86-a592-480a-a05f-01125f08f860 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:12.941Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=2a281eb2-671f-4550-bb2d-bfba1f12be8e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.945Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=2a281eb2-671f-4550-bb2d-bfba1f12be8e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.947Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=185ecbc4-846e-48c7-ac7d-c0fb48764c05] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.950Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=185ecbc4-846e-48c7-ac7d-c0fb48764c05] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.953Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=010529f7-7767-41df-8258-a694df633aa3] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.956Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=010529f7-7767-41df-8258-a694df633aa3] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.960Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=9c73276b-5398-4e78-a4cb-834ceb49651d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.965Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=9c73276b-5398-4e78-a4cb-834ceb49651d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.967Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=568eef03-76ca-44ec-8a62-7ff09f612874] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.972Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=568eef03-76ca-44ec-8a62-7ff09f612874] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.974Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=76376571-e046-4884-8494-7af7a4fb2982] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.979Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=76376571-e046-4884-8494-7af7a4fb2982] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.981Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=31516acf-bf25-4f85-9905-27d9829a964a] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.986Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=31516acf-bf25-4f85-9905-27d9829a964a] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.989Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=4d2a6149-8a3b-4b7d-a6b1-7ef584863862] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.993Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=4d2a6149-8a3b-4b7d-a6b1-7ef584863862] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:12.995Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=75820c86-6a2d-457f-83cb-b1c08c3f3067] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:12.998Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=75820c86-6a2d-457f-83cb-b1c08c3f3067] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.001Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=6cd9509e-5286-4094-a658-cc303c8852d1] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.005Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=6cd9509e-5286-4094-a658-cc303c8852d1] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.008Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=743f41d0-2426-465b-b144-1699df65adc0] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.011Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=743f41d0-2426-465b-b144-1699df65adc0] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.014Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=51459b8c-13d4-42ee-9c5d-8f07a3ed2886] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.017Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=51459b8c-13d4-42ee-9c5d-8f07a3ed2886] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.019Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=783cdbbc-4311-4dd8-8af8-e2df227cf858] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.022Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=783cdbbc-4311-4dd8-8af8-e2df227cf858] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.025Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=c2e5fd64-7d4e-4708-8518-56c8d3a6c270] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.028Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=c2e5fd64-7d4e-4708-8518-56c8d3a6c270] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.032Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ad75e1e0-86e4-466f-a1a6-2ed3de3cd388] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.034Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ad75e1e0-86e4-466f-a1a6-2ed3de3cd388] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.038Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=4d370712-7129-4eff-917c-868f38b8c4b6] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.040Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=4d370712-7129-4eff-917c-868f38b8c4b6] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.043Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a90df936-38c6-44e2-a5b5-bda0e80ee641] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.046Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a90df936-38c6-44e2-a5b5-bda0e80ee641] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.135Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=2a281eb2-671f-4550-bb2d-bfba1f12be8e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 20f34831-8308-4c31-9d8e-de7c7539aa15 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.142Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=185ecbc4-846e-48c7-ac7d-c0fb48764c05] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1f154a09-067a-46ba-babf-67bdaa75c4cc publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.148Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=010529f7-7767-41df-8258-a694df633aa3] b.c.g.p.p.outbox.OutboxPublisher         : Evento fec4fb25-8b45-4461-aadc-d1a547aa8081 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.155Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=9c73276b-5398-4e78-a4cb-834ceb49651d] b.c.g.p.p.outbox.OutboxPublisher         : Evento 510f8450-d534-4a31-91d6-87a7853ef69c publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.161Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=568eef03-76ca-44ec-8a62-7ff09f612874] b.c.g.p.p.outbox.OutboxPublisher         : Evento f91dc422-622a-4d4b-9136-ec093e36b1f2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.167Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=76376571-e046-4884-8494-7af7a4fb2982] b.c.g.p.p.outbox.OutboxPublisher         : Evento e5db3e51-440a-450e-bc77-cfa47d71b7c4 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.173Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=31516acf-bf25-4f85-9905-27d9829a964a] b.c.g.p.p.outbox.OutboxPublisher         : Evento 57392660-afcc-4faa-8cb8-e50de14b40d7 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.180Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4d2a6149-8a3b-4b7d-a6b1-7ef584863862] b.c.g.p.p.outbox.OutboxPublisher         : Evento 02e64f63-8c0a-4daa-8944-3c420a15f044 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.187Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=75820c86-6a2d-457f-83cb-b1c08c3f3067] b.c.g.p.p.outbox.OutboxPublisher         : Evento 8a204601-1ac0-40e1-ac3a-bc611aac0748 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.194Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6cd9509e-5286-4094-a658-cc303c8852d1] b.c.g.p.p.outbox.OutboxPublisher         : Evento cf3e4787-9771-4e0f-b167-16fc50771737 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.200Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=743f41d0-2426-465b-b144-1699df65adc0] b.c.g.p.p.outbox.OutboxPublisher         : Evento f6f858e6-eefd-4981-8323-c2a71b725a80 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.207Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=51459b8c-13d4-42ee-9c5d-8f07a3ed2886] b.c.g.p.p.outbox.OutboxPublisher         : Evento ab2ed733-6e97-43e6-891d-e2877eea562f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.213Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=783cdbbc-4311-4dd8-8af8-e2df227cf858] b.c.g.p.p.outbox.OutboxPublisher         : Evento 61e79d38-453d-410d-8a22-a74f79319fb5 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.220Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c2e5fd64-7d4e-4708-8518-56c8d3a6c270] b.c.g.p.p.outbox.OutboxPublisher         : Evento b73a0d40-3a5f-4831-9eb9-2d260447d13c publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.226Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ad75e1e0-86e4-466f-a1a6-2ed3de3cd388] b.c.g.p.p.outbox.OutboxPublisher         : Evento 0720038c-a510-4a87-8efc-795475da6ae1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.233Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4d370712-7129-4eff-917c-868f38b8c4b6] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1831a30d-190d-466b-a90d-dcf74a3d5fa6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.239Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a90df936-38c6-44e2-a5b5-bda0e80ee641] b.c.g.p.p.outbox.OutboxPublisher         : Evento e2951482-cc82-4e8f-b6bb-b478f629bdf4 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.559Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=81ac3053-8260-49f3-87d4-c55b49d8129c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.564Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=81ac3053-8260-49f3-87d4-c55b49d8129c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.565Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=671baac7-2c9c-4c9e-901d-18030996fa92] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.570Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=671baac7-2c9c-4c9e-901d-18030996fa92] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.574Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=6233ed0f-ba76-48b2-a3b2-d64cc83ec89e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.581Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=6233ed0f-ba76-48b2-a3b2-d64cc83ec89e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.582Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=8272df6a-ece1-471d-bb62-871917f97fab] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.586Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=8272df6a-ece1-471d-bb62-871917f97fab] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.586Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a094dd97-824a-4581-9a5d-47ad42435555] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.589Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=a094dd97-824a-4581-9a5d-47ad42435555] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.593Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d0c5b939-8609-4f1e-a4b0-96a99e65cc82] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.596Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=d0c5b939-8609-4f1e-a4b0-96a99e65cc82] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.598Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=72d036d3-4a1d-4ee0-bc96-447ccd6f8672] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.602Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=72d036d3-4a1d-4ee0-bc96-447ccd6f8672] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.604Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=e1f0a58a-f48c-4596-b7ed-579f0ca9447e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.607Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=e1f0a58a-f48c-4596-b7ed-579f0ca9447e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.610Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=845861f2-0bec-48cb-87f0-a92d9cbf0ac2] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.613Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=845861f2-0bec-48cb-87f0-a92d9cbf0ac2] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.616Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e253a846-aa27-41b2-8655-56a60c025a9c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.619Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e253a846-aa27-41b2-8655-56a60c025a9c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.622Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=55b6f3ce-f91d-4bcb-8252-1d7bd735e055] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.625Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=55b6f3ce-f91d-4bcb-8252-1d7bd735e055] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.628Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=c220d049-510f-461a-a26d-d55b5c751606] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.631Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=c220d049-510f-461a-a26d-d55b5c751606] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.635Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=8bc1f631-3951-46e8-b9b2-be51620ebd8d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.637Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=8bc1f631-3951-46e8-b9b2-be51620ebd8d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.641Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=b555dc94-d24b-4771-bab3-df26ccd5963f] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.644Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=b555dc94-d24b-4771-bab3-df26ccd5963f] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.647Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=52ae2676-88ed-4927-982a-ca0f76896a15] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.649Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=52ae2676-88ed-4927-982a-ca0f76896a15] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.653Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=485dc3c9-6d4d-45be-acc2-54c588ab8984] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:13.655Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=485dc3c9-6d4d-45be-acc2-54c588ab8984] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:13.755Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=81ac3053-8260-49f3-87d4-c55b49d8129c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 5743b4cf-1c2d-4def-8685-45f981f73bbd publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.761Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=671baac7-2c9c-4c9e-901d-18030996fa92] b.c.g.p.p.outbox.OutboxPublisher         : Evento 79b170d4-1501-4237-8791-f08b3b352f8d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.767Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6233ed0f-ba76-48b2-a3b2-d64cc83ec89e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9002f922-8916-41a9-909b-d0e8f0cd7dac publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.774Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=8272df6a-ece1-471d-bb62-871917f97fab] b.c.g.p.p.outbox.OutboxPublisher         : Evento f9895224-e73b-408f-8de9-38d1ac284d8d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.780Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a094dd97-824a-4581-9a5d-47ad42435555] b.c.g.p.p.outbox.OutboxPublisher         : Evento 45b56f82-d87e-4bd4-af3b-ad7f4ed4fc86 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.787Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d0c5b939-8609-4f1e-a4b0-96a99e65cc82] b.c.g.p.p.outbox.OutboxPublisher         : Evento 03d91663-66d0-4796-9a4f-8a565aa518e4 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.793Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=72d036d3-4a1d-4ee0-bc96-447ccd6f8672] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2d05d666-d4bc-4019-9374-9f0f39c29a6e publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.798Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e1f0a58a-f48c-4596-b7ed-579f0ca9447e] b.c.g.p.p.outbox.OutboxPublisher         : Evento c07d5bb5-b4c0-40bd-95e1-a6e060b1e847 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.805Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=845861f2-0bec-48cb-87f0-a92d9cbf0ac2] b.c.g.p.p.outbox.OutboxPublisher         : Evento 970c35bd-9611-46a7-a878-27dc5447920a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.811Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e253a846-aa27-41b2-8655-56a60c025a9c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1b5f35a9-a83b-4ab2-ab7b-aaba2c688712 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.818Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=55b6f3ce-f91d-4bcb-8252-1d7bd735e055] b.c.g.p.p.outbox.OutboxPublisher         : Evento 8d283d3c-ed57-4951-b05a-9a853d1ecec1 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.825Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=c220d049-510f-461a-a26d-d55b5c751606] b.c.g.p.p.outbox.OutboxPublisher         : Evento f20386f5-57c6-4165-aca9-5523cedbafd9 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.834Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=8bc1f631-3951-46e8-b9b2-be51620ebd8d] b.c.g.p.p.outbox.OutboxPublisher         : Evento c22a9bd6-0700-4a62-b4ea-061b311da3c4 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.842Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b555dc94-d24b-4771-bab3-df26ccd5963f] b.c.g.p.p.outbox.OutboxPublisher         : Evento b23c1893-3224-4fa2-a884-ec95b3a497a3 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.850Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=52ae2676-88ed-4927-982a-ca0f76896a15] b.c.g.p.p.outbox.OutboxPublisher         : Evento e97f1600-cd60-499c-a2f4-38f71d79f2f3 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:13.859Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=485dc3c9-6d4d-45be-acc2-54c588ab8984] b.c.g.p.p.outbox.OutboxPublisher         : Evento 18b09959-10cb-4a6f-875a-a34152eb4d94 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.169Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=58127e7a-1ec2-4792-9e80-7c3fc078ab43] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.173Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=58127e7a-1ec2-4792-9e80-7c3fc078ab43] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.176Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=4ccf3d0a-d65d-499f-bdbb-0f24640f1af5] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.179Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=4ccf3d0a-d65d-499f-bdbb-0f24640f1af5] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.182Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=02f7e159-c33d-479f-932a-0e182b09596d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.185Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=02f7e159-c33d-479f-932a-0e182b09596d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.188Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7cdde12c-be83-4c34-8fb8-69712d59102f] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.191Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=7cdde12c-be83-4c34-8fb8-69712d59102f] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.194Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=cd2f3813-7afb-478a-b927-c9368e852b4e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.197Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=cd2f3813-7afb-478a-b927-c9368e852b4e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.200Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=31ee7a04-eda8-410e-bcf2-c0db67d8933d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.203Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=31ee7a04-eda8-410e-bcf2-c0db67d8933d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.206Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=ed214421-0eb8-4f49-be9c-a31cba8b78b4] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.209Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=ed214421-0eb8-4f49-be9c-a31cba8b78b4] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.212Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d08ec9df-763f-4fb4-b81b-91a6dff82dcc] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.215Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d08ec9df-763f-4fb4-b81b-91a6dff82dcc] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.222Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=9149bb4e-74be-41d8-93e2-d3d2f60d18d3] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.225Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ce5a8465-3c0f-4af7-85d7-28f837d29c91] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.226Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=9149bb4e-74be-41d8-93e2-d3d2f60d18d3] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.228Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=ce5a8465-3c0f-4af7-85d7-28f837d29c91] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.231Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=9c757360-1de3-44cc-adc4-d9d4f306a7f2] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.235Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=9c757360-1de3-44cc-adc4-d9d4f306a7f2] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.238Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=33cb5da5-63b6-49b7-98a2-7b75dc5b784c] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.241Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=33cb5da5-63b6-49b7-98a2-7b75dc5b784c] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.243Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=a2afc8c2-f653-49a9-ba7f-69a7bedf84d6] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.246Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=a2afc8c2-f653-49a9-ba7f-69a7bedf84d6] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.249Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=3ee856ee-87e5-400f-8ef7-5d36a43ac619] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.252Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=3ee856ee-87e5-400f-8ef7-5d36a43ac619] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.255Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b6afc47e-9916-4072-9bf4-97587992b449] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.258Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=b6afc47e-9916-4072-9bf4-97587992b449] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.376Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=58127e7a-1ec2-4792-9e80-7c3fc078ab43] b.c.g.p.p.outbox.OutboxPublisher         : Evento 5191d362-f80b-4047-8d13-291565396531 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.382Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=4ccf3d0a-d65d-499f-bdbb-0f24640f1af5] b.c.g.p.p.outbox.OutboxPublisher         : Evento 6bf6e137-1a8a-474d-be3f-6fbeefcc8e94 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.389Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=02f7e159-c33d-479f-932a-0e182b09596d] b.c.g.p.p.outbox.OutboxPublisher         : Evento 241b8d5d-882b-42ea-87ba-60a8c49991d7 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.396Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7cdde12c-be83-4c34-8fb8-69712d59102f] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9898bfec-d126-47dd-a333-54e156607e98 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.404Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=cd2f3813-7afb-478a-b927-c9368e852b4e] b.c.g.p.p.outbox.OutboxPublisher         : Evento ae583e25-4360-4723-878f-fd0330043aac publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.412Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=31ee7a04-eda8-410e-bcf2-c0db67d8933d] b.c.g.p.p.outbox.OutboxPublisher         : Evento fb4b31ff-325e-4240-bbe6-2cbe27a7e96c publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.419Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ed214421-0eb8-4f49-be9c-a31cba8b78b4] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1a69b456-49ee-4ca6-bda0-ba8954f0b12f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.426Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d08ec9df-763f-4fb4-b81b-91a6dff82dcc] b.c.g.p.p.outbox.OutboxPublisher         : Evento c9a63bc8-20fa-4ec6-8952-2e4f7507a6a4 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.433Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=9149bb4e-74be-41d8-93e2-d3d2f60d18d3] b.c.g.p.p.outbox.OutboxPublisher         : Evento 05c9dd2f-3c7e-4bb3-8a41-82190023de23 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.439Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=ce5a8465-3c0f-4af7-85d7-28f837d29c91] b.c.g.p.p.outbox.OutboxPublisher         : Evento 5f5fc250-4b75-48ab-adf4-c6259a1746e2 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.446Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=9c757360-1de3-44cc-adc4-d9d4f306a7f2] b.c.g.p.p.outbox.OutboxPublisher         : Evento d20ab97f-ce44-49b6-8421-9898e1ebe77d publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.452Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=33cb5da5-63b6-49b7-98a2-7b75dc5b784c] b.c.g.p.p.outbox.OutboxPublisher         : Evento 98f0c206-e6c1-4f2e-b797-7e614d745f19 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.458Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a2afc8c2-f653-49a9-ba7f-69a7bedf84d6] b.c.g.p.p.outbox.OutboxPublisher         : Evento 7261f244-352b-473d-b2d6-8eda0d76af98 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.464Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=3ee856ee-87e5-400f-8ef7-5d36a43ac619] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2c98c22a-80a9-4dfc-86f3-ef96b13ecdd6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.470Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b6afc47e-9916-4072-9bf4-97587992b449] b.c.g.p.p.outbox.OutboxPublisher         : Evento eed73586-00ec-4d69-95bb-0d3937593859 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.769Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=315a0e3a-9cb2-4d8e-baa9-66e0aa1d2259] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.772Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=315a0e3a-9cb2-4d8e-baa9-66e0aa1d2259] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.775Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=3980d067-9912-4f3c-bc89-9c3c73d52417] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.777Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=3980d067-9912-4f3c-bc89-9c3c73d52417] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.780Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f5a2a600-a0de-41dc-b686-476a1e961239] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.783Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f5a2a600-a0de-41dc-b686-476a1e961239] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.786Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=8c153716-13d7-4bbe-a4f4-1b303e7f5b6d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.789Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=8c153716-13d7-4bbe-a4f4-1b303e7f5b6d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.792Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=b06a60df-416b-44af-bbf5-c6f410faea52] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.794Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=b06a60df-416b-44af-bbf5-c6f410faea52] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.798Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=eca0c6b4-3cf9-4def-b2c7-4e2a6112df6d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.801Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=eca0c6b4-3cf9-4def-b2c7-4e2a6112df6d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.804Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=0e3a34c7-7897-4c93-9e8e-09a4d188e623] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.807Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=0e3a34c7-7897-4c93-9e8e-09a4d188e623] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.810Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=cb29a9a3-6f36-44a8-9288-45edff8af6ce] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.812Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=cb29a9a3-6f36-44a8-9288-45edff8af6ce] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.816Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1b99a572-3bbb-4875-91a1-487bd25f78dc] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.819Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=1b99a572-3bbb-4875-91a1-487bd25f78dc] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.822Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=30ab07e2-a7b9-4e4e-b515-8aba09f4efac] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.825Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=30ab07e2-a7b9-4e4e-b515-8aba09f4efac] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.829Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=5798ff24-f60f-4181-8ca4-9b7defabd418] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.831Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=5798ff24-f60f-4181-8ca4-9b7defabd418] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.835Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f1797771-1e88-4ea1-a4d7-06658ce8968b] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.838Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=f1797771-1e88-4ea1-a4d7-06658ce8968b] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.841Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=20b38c41-d997-41fc-8dff-0ada24c4d54e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.844Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=20b38c41-d997-41fc-8dff-0ada24c4d54e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.845Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=303242c0-279b-4055-ad70-6dd85cd4700e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:14.848Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=303242c0-279b-4055-ad70-6dd85cd4700e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:14.986Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=315a0e3a-9cb2-4d8e-baa9-66e0aa1d2259] b.c.g.p.p.outbox.OutboxPublisher         : Evento a4e3b7e9-45a3-4160-a5ca-ce6dbbb0c983 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:14.993Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=3980d067-9912-4f3c-bc89-9c3c73d52417] b.c.g.p.p.outbox.OutboxPublisher         : Evento 009c8821-0689-4325-9ac4-8f4cfacc5ac7 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.000Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f5a2a600-a0de-41dc-b686-476a1e961239] b.c.g.p.p.outbox.OutboxPublisher         : Evento b5948a4b-4602-4cfa-8a10-001f35f16c37 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.007Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=8c153716-13d7-4bbe-a4f4-1b303e7f5b6d] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1a7fd89a-a766-4a6f-a196-8d6be92c1b4c publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.014Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=b06a60df-416b-44af-bbf5-c6f410faea52] b.c.g.p.p.outbox.OutboxPublisher         : Evento d56a2a0e-303c-470a-9573-117970915073 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.022Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=eca0c6b4-3cf9-4def-b2c7-4e2a6112df6d] b.c.g.p.p.outbox.OutboxPublisher         : Evento 94cc4ebf-4210-4f82-bbcf-388da7568748 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.029Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=0e3a34c7-7897-4c93-9e8e-09a4d188e623] b.c.g.p.p.outbox.OutboxPublisher         : Evento bf24ecdb-d06c-4b33-8954-16529af28852 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.035Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=cb29a9a3-6f36-44a8-9288-45edff8af6ce] b.c.g.p.p.outbox.OutboxPublisher         : Evento 18f56486-f7c8-4410-9f13-ee6a96c7b6e8 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.042Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=1b99a572-3bbb-4875-91a1-487bd25f78dc] b.c.g.p.p.outbox.OutboxPublisher         : Evento 25339a0d-cfa8-4d88-b085-4a7f0231321f publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.048Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=30ab07e2-a7b9-4e4e-b515-8aba09f4efac] b.c.g.p.p.outbox.OutboxPublisher         : Evento 870c92c8-9971-4d7c-beb0-cede63307638 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.055Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=5798ff24-f60f-4181-8ca4-9b7defabd418] b.c.g.p.p.outbox.OutboxPublisher         : Evento 1388cce0-1a66-4337-986c-6a0f3ff6bcb8 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.061Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=f1797771-1e88-4ea1-a4d7-06658ce8968b] b.c.g.p.p.outbox.OutboxPublisher         : Evento 142bc686-ff71-41c0-b61a-1e61eb4a74b7 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.067Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=20b38c41-d997-41fc-8dff-0ada24c4d54e] b.c.g.p.p.outbox.OutboxPublisher         : Evento acaca2f0-063e-49f7-9cd1-5fa096a81885 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.073Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=303242c0-279b-4055-ad70-6dd85cd4700e] b.c.g.p.p.outbox.OutboxPublisher         : Evento f1b8ba82-7fb6-44ac-83f8-09f251caa8de publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.358Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=6181bea6-bbf6-4433-8184-1998943cc75f] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.361Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=6181bea6-bbf6-4433-8184-1998943cc75f] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.364Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=82e85aea-5d5b-49b8-ac19-a80911d11f8d] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.367Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=82e85aea-5d5b-49b8-ac19-a80911d11f8d] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.370Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d1991d14-31f4-4d04-bdb1-a704353054ec] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.373Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=d1991d14-31f4-4d04-bdb1-a704353054ec] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.376Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=579c2910-6e45-4f98-b297-12f2ec4bd13e] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.379Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=579c2910-6e45-4f98-b297-12f2ec4bd13e] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.382Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=fd07b41c-6428-42f9-a1de-c2383a24baf7] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.384Z  INFO 1 --- [payment-service] [ntainer#0-1-C-1] [pedidoId=fd07b41c-6428-42f9-a1de-c2383a24baf7] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.388Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e43e2697-3832-4854-97c5-d70a22531217] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.390Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=e43e2697-3832-4854-97c5-d70a22531217] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.394Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=5692ccff-4b32-485c-9e6c-3587e97bf741] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.397Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=5692ccff-4b32-485c-9e6c-3587e97bf741] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.400Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=8dd79fb4-b0ab-44e4-ae31-956fceaca379] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.403Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=8dd79fb4-b0ab-44e4-ae31-956fceaca379] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.406Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=a21bf83e-dbb9-47b3-8080-b611d5b6af66] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.409Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=a21bf83e-dbb9-47b3-8080-b611d5b6af66] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.413Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=581708b1-07b3-43d5-be8e-8d416bcae0df] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.415Z  INFO 1 --- [payment-service] [ntainer#0-2-C-1] [pedidoId=581708b1-07b3-43d5-be8e-8d416bcae0df] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.418Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=7f0e75c1-b5b5-482c-901e-513734c70ea2] b.c.g.p.p.kafka.PedidoCriadoListener     : Processando pagamento, valor=10.0
+2026-12-12T11:07:15.421Z  INFO 1 --- [payment-service] [ntainer#0-0-C-1] [pedidoId=7f0e75c1-b5b5-482c-901e-513734c70ea2] b.c.g.p.p.kafka.PedidoCriadoListener     : Pagamento processado: status=APROVADO
+2026-12-12T11:07:15.588Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=6181bea6-bbf6-4433-8184-1998943cc75f] b.c.g.p.p.outbox.OutboxPublisher         : Evento 9bd79db0-5328-419f-a16f-f9560da1c859 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.594Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=82e85aea-5d5b-49b8-ac19-a80911d11f8d] b.c.g.p.p.outbox.OutboxPublisher         : Evento d37f124a-724f-44cf-a807-0670936d3396 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.601Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=d1991d14-31f4-4d04-bdb1-a704353054ec] b.c.g.p.p.outbox.OutboxPublisher         : Evento a3929b44-2c96-484c-a4e3-056f346b2b7a publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.607Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=579c2910-6e45-4f98-b297-12f2ec4bd13e] b.c.g.p.p.outbox.OutboxPublisher         : Evento 8eee69b7-380a-4e0c-84f4-5883815d47ec publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.614Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=fd07b41c-6428-42f9-a1de-c2383a24baf7] b.c.g.p.p.outbox.OutboxPublisher         : Evento 8cd9c71e-f736-4613-ace3-9d29e58de8b6 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.621Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=e43e2697-3832-4854-97c5-d70a22531217] b.c.g.p.p.outbox.OutboxPublisher         : Evento 3fc79532-b6af-45c4-a671-a223ec4053b7 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.627Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=5692ccff-4b32-485c-9e6c-3587e97bf741] b.c.g.p.p.outbox.OutboxPublisher         : Evento 2c2a6eb2-24ca-444a-add6-145fa9460e52 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.634Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=8dd79fb4-b0ab-44e4-ae31-956fceaca379] b.c.g.p.p.outbox.OutboxPublisher         : Evento d66d47a6-8e28-4456-b165-c2ad45aa2d48 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.642Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=a21bf83e-dbb9-47b3-8080-b611d5b6af66] b.c.g.p.p.outbox.OutboxPublisher         : Evento ea14de92-c542-46df-aa84-d370a01834ca publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.650Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=581708b1-07b3-43d5-be8e-8d416bcae0df] b.c.g.p.p.outbox.OutboxPublisher         : Evento 6b777278-cf91-4429-ae6b-c8f5ee0c0b65 publicado em pagamentos.processados a partir da outbox
+2026-12-12T11:07:15.657Z  INFO 1 --- [payment-service] [   scheduling-1] [pedidoId=7f0e75c1-b5b5-482c-901e-513734c70ea2] b.c.g.p.p.outbox.OutboxPublisher         : Evento 758f7ece-f133-4da0-bbb2-44a890144929 publicado em pagamentos.processados a partir da outbox
