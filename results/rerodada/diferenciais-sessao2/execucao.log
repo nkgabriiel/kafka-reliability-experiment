@@ -1,0 +1,54 @@
+[09:16:31] === v1 / controle_2_poller_50: só vale para ['v4', 'v6', 'v6b'], pulando
+[09:16:31] === v1 / controle_10_poller_250: só vale para ['v4', 'v6', 'v6b'], pulando
+[09:16:31] === v1 / kill_publicacao_poller_50: só vale para ['v4'], pulando
+[09:16:31] === v6 / kill_publicacao_poller_50: só vale para ['v4'], pulando
+[09:16:36] saída: results\rerodada\diferenciais-sessao2\r2-poller
+[09:16:36] construindo imagens (uma vez; o código é o mesmo para todas as versões)
+[09:16:38] subindo kafka, postgres e toxiproxy
+[09:16:50] === [1/8] v1 / controle_2_poller_500: controle sem falha, 2 pedidos/s (60 pedidos), poller de 500 ms
+[09:17:42]     rep 1/1: concluidos=60/60 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.21s p95=0.23s vazao=2.01/s valida=sim sinal= p50_db=0.033s rec_db=s
+[09:17:42] === [2/8] v4 / controle_2_poller_50: controle sem falha, 2 pedidos/s (60 pedidos), poller de 50 ms
+[09:18:30]     rep 1/1: concluidos=60/60 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.21s p95=0.23s vazao=2.02/s valida=sim sinal= p50_db=0.139s rec_db=s
+[09:18:30] === [3/8] v4 / controle_10_poller_250: controle sem falha, 10 pedidos/s (150 pedidos), poller de 250 ms
+[09:19:05]     rep 1/1: concluidos=150/150 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.62s p95=0.8s vazao=9.45/s valida=sim sinal= p50_db=0.525s rec_db=s
+[09:19:05] === [4/8] v4 / controle_2_poller_500: controle sem falha, 2 pedidos/s (60 pedidos), poller de 500 ms
+[09:19:54]     rep 1/1: concluidos=60/60 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=1.07s p95=1.24s vazao=1.96/s valida=sim sinal= p50_db=0.934s rec_db=s
+[09:19:54] === [5/8] v4 / kill_publicacao_poller_50: queda do pagamento entre o commit e a publicação, com poller de 50 ms
+[09:20:41]     rep 1/1: concluidos=20/20 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=5.27s p95=8.07s vazao=1.63/s valida=sim sinal=5 p50_db=5.163s rec_db=8.36s
+[09:20:41] === [6/8] v6 / controle_2_poller_50: controle sem falha, 2 pedidos/s (60 pedidos), poller de 50 ms
+[09:21:33]     rep 1/1: concluidos=60/60 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.21s p95=0.23s vazao=2.01/s valida=sim sinal= p50_db=0.061s rec_db=s
+[09:21:33] === [7/8] v6 / controle_10_poller_250: controle sem falha, 10 pedidos/s (150 pedidos), poller de 250 ms
+[09:22:10]     rep 1/1: concluidos=150/150 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.25s p95=0.44s vazao=9.72/s valida=sim sinal= p50_db=0.18s rec_db=s
+[09:22:10] === [8/8] v6 / controle_2_poller_500: controle sem falha, 2 pedidos/s (60 pedidos), poller de 500 ms
+[09:23:03]     rep 1/1: concluidos=60/60 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.4s p95=0.68s vazao=1.99/s valida=sim sinal= p50_db=0.356s rec_db=s
+[09:23:06] concluído: results\rerodada\diferenciais-sessao2\r2-poller\bateria.csv
+gravado: results\rerodada\diferenciais-sessao2\r2-poller\tabela_poller.md
+[09:23:09] saída: results\rerodada\diferenciais-sessao2\r3-kill-consumer
+[09:23:09] subindo kafka, postgres e toxiproxy
+[09:23:22] === [1/2] v1 / kill_consumer: queda do consumer de pagamento (SIGKILL) no meio da carga, sem devolver as partições
+[09:24:15]     rep 1/1: concluidos=30/30 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=0.51s p95=5.67s vazao=2.49/s valida=sim sinal= p50_db=0.038s rec_db=6.3s
+[09:24:15] === [2/2] v4 / kill_consumer: queda do consumer de pagamento (SIGKILL) no meio da carga, sem devolver as partições
+[09:25:06]     rep 1/1: concluidos=30/30 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=2.98s p95=6.87s vazao=2.37/s valida=sim sinal= p50_db=2.47s rec_db=6.47s
+[09:25:08] concluído: results\rerodada\diferenciais-sessao2\r3-kill-consumer\bateria.csv
+[09:25:11] saída: results\rerodada\diferenciais-sessao2\r5-order6
+[09:25:11] subindo kafka, postgres e toxiproxy
+[09:25:23] === [1/1] v4 / queda_pedidos_order6: queda do order-service (a porta de entrada) no meio da carga, com session timeout de 6 s no order-service
+[09:26:16]     rep 1/1: concluidos=13/13 criacao_falhou=7 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=1.35s p95=6.94s vazao=1.19/s valida=sim sinal= p50_db=0.962s rec_db=6.07s
+[09:26:18] concluído: results\rerodada\diferenciais-sessao2\r5-order6\bateria.csv
+[09:26:21] saída: results\rerodada\diferenciais-sessao2\r9-retry10
+[09:26:21] subindo kafka, postgres e toxiproxy
+[09:26:33] === [1/6] v4 / poison_r9: um pedido que falha sempre (poison message) no meio de pedidos normais, com 9 retentativas no retry
+[09:27:03]     rep 1/1: concluidos=29/30 criacao_falhou=0 perdidos=1 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=1.15s p95=1.66s vazao=3.95/s valida=sim sinal=10 p50_db=0.664s rec_db=s
+[09:27:03] === [2/6] v4 / falha_transitoria_r9: 50% das chamadas do pagamento falham de forma aleatória, com 9 retentativas no retry
+[09:27:30]     rep 1/1: concluidos=40/40 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=1.56s p95=2.66s vazao=4.3/s valida=sim sinal=20 p50_db=1.452s rec_db=s
+[09:27:30] === [3/6] v4 / poison_10_r9: 10% dos pedidos (3 de 30) são mensagens envenenadas, com 9 retentativas no retry
+[09:28:02]     rep 1/1: concluidos=27/30 criacao_falhou=0 perdidos=3 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=1.35s p95=6.33s vazao=2.2/s valida=sim sinal=30 p50_db=1.081s rec_db=s
+[09:28:02] === [4/6] v5 / poison_r9: um pedido que falha sempre (poison message) no meio de pedidos normais, com 9 retentativas no retry
+[09:29:33]     rep 1/1: concluidos=29/30 criacao_falhou=0 perdidos=1 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=1 p50=1.24s p95=47.36s vazao=0.58/s valida=sim sinal=10 p50_db=1.088s rec_db=s
+[09:29:33] === [5/6] v5 / falha_transitoria_r9: 50% das chamadas do pagamento falham de forma aleatória, com 9 retentativas no retry
+[09:30:51]     rep 1/1: concluidos=40/40 criacao_falhou=0 perdidos=0 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=0 p50=12.69s p95=21.2s vazao=1.36/s valida=sim sinal=24 p50_db=12.232s rec_db=s
+[09:30:51] === [6/6] v5 / poison_10_r9: 10% dos pedidos (3 de 30) são mensagens envenenadas, com 9 retentativas no retry
+[09:33:15]     rep 1/1: concluidos=27/30 criacao_falhou=0 perdidos=3 cancelados=0 duplicados=0 estoque_extra=0 reserva_sem_pagamento=0 dlq=3 p50=1.24s p95=96.76s vazao=0.26/s valida=sim sinal=30 p50_db=0.92s rec_db=s
+[09:33:18] concluído: results\rerodada\diferenciais-sessao2\r9-retry10\bateria.csv
+gravado: results\rerodada\diferenciais-sessao2\r9-retry10\tabela_retry10.md
+diferenciais da sessão 2 concluídos
