@@ -1,0 +1,76 @@
+{
+  "perfil": "completo",
+  "versoes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v5b",
+    "v6",
+    "v6b"
+  ],
+  "cenarios": {
+    "kill_consumer_t45": {
+      "descricao": "queda do consumer de pagamento (SIGKILL) no meio da carga, sem devolver as partições, com session timeout de 45 s",
+      "env": {
+        "SESSION_TIMEOUT_MS": "45000",
+        "HEARTBEAT_MS": "3000"
+      },
+      "pedidos": 30,
+      "taxa": 3,
+      "espera_max": 110,
+      "espera_pos": 70,
+      "acao": {
+        "tipo": "kill",
+        "alvo": "payment-service",
+        "em": 5.0
+      }
+    }
+  },
+  "repeticoes": 5,
+  "ambiente_base": {
+    "SESSION_TIMEOUT_MS": "6000",
+    "HEARTBEAT_MS": "1000",
+    "LISTENER_CONCURRENCY": "3"
+  },
+  "estoque_inicial": 1000,
+  "aquecimento": 2,
+  "tentativas_erro": 2,
+  "tentativas_validade": 2,
+  "sorteio_do_instante": true,
+  "semente": 42,
+  "jitter_s": 1.5,
+  "ordem_embaralhada": false,
+  "semente_ordem": null,
+  "ambiente_novo_por_bloco": false,
+  "ordem_dos_blocos": [
+    "v1/kill_consumer_t45",
+    "v2/kill_consumer_t45",
+    "v3/kill_consumer_t45",
+    "v4/kill_consumer_t45",
+    "v5/kill_consumer_t45",
+    "v5b/kill_consumer_t45",
+    "v6/kill_consumer_t45",
+    "v6b/kill_consumer_t45"
+  ],
+  "repeticoes_por_cenario": {},
+  "logs_preservados": true,
+  "relogio": "clock_timestamp() do PostgreSQL, lido por uma sessão psql aberta antes da carga, imediatamente antes da ação de falha; data_criacao e data_conclusao vêm da JVM do order-service (V0: do monólito). Todos os contêineres compartilham o relógio do kernel da VM do Docker Desktop (WSL2).",
+  "git_commit": "425420daaa144cfb8e2fa0bf11cdc62b93ee06d1",
+  "maquina": {
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "cpus_logicas": 12,
+    "processador": "AMD Ryzen 5 7600X 6-Core Processor",
+    "nucleos_fisicos": 6,
+    "ram_gb": 15.1,
+    "docker": {
+      "versao": "29.9.3",
+      "cpus": 12,
+      "memoria_gb": 7.29,
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "so": "Docker Desktop"
+    }
+  }
+}
