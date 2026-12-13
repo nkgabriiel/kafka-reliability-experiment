@@ -2,7 +2,7 @@
 
 - problema_pct: duplicados + perdidos fora da DLQ, em % dos pedidos (média entre repetições)
 - rec_db: da falha (relógio do banco) à conclusão do último pedido normal; mediana e mín.–máx.
-- session timeout de 6 s no pagamento e no estoque nos dois cenários
+- session timeout de 6 s no consumer do pagamento nos dois cenários (o do estoque fica no padrão do cliente Kafka, 45 s)
 
 | cenario | versao | reps | invalidas | dup_total | perdidos_total | dlq_total | problema_pct | reps_com_defeito | rec_db_med | rec_db_min_max | rec_sond_med | p95_db_med |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

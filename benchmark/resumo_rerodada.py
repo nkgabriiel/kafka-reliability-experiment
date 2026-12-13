@@ -250,7 +250,7 @@ def c7(pasta=None):
            "R3: C7 com reinício gracioso (restart_consumer) e com SIGKILL (kill_consumer)",
            ["problema_pct: duplicados + perdidos fora da DLQ, em % dos pedidos (média entre repetições)",
             "rec_db: da falha (relógio do banco) à conclusão do último pedido normal; mediana e mín.–máx.",
-            "session timeout de 6 s no pagamento e no estoque nos dois cenários"])
+            "session timeout de 6 s no consumer do pagamento nos dois cenários (o do estoque fica no padrão do cliente Kafka, 45 s)"])
 
 
 def c11(pasta=None):
