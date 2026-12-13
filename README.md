@@ -63,6 +63,12 @@ Java 21, Spring Boot 4.1.1 (Spring Kafka 4.1.1, `kafka-clients` 4.2.1), Apache K
 │   ├── resumo_rerodada.py       #   tabelas de entrega da rerodada (.md e .csv)
 │   ├── grafico.py, grafico_revisao.py   # figuras (requer matplotlib)
 │   └── sessao{1,2,3a,3b}.sh     #   sequência de etapas de cada sessão da rerodada
+├── docs/                        # material suplementar do artigo
+│   ├── material-suplementar.pdf #   versão de referência
+│   ├── material-suplementar.tex #   fonte LaTeX (modelo SBC)
+│   ├── gen_apendice.py          #   tabelas dos dados do artigo (results/bateria/, results/verificacao/)
+│   ├── gen_rerodada.py          #   tabelas da rerodada (results/rerodada/)
+│   └── tabelas/                 #   tabelas geradas pelos dois scripts (.tex)
 ├── failure-injection/           # scripts avulsos de falha (Fases 3 a 6)
 └── results/
     ├── v1/ … v4/                # validação do mecanismo de cada versão (Fases 3 a 6)
@@ -71,6 +77,8 @@ Java 21, Spring Boot 4.1.1 (Spring Kafka 4.1.1, `kafka-clients` 4.2.1), Apache K
     ├── rerodada/                # dados da rerodada para a banca (uma pasta por etapa)
     └── etapas.csv               # índice de todas as etapas rodadas (início, duração, linhas, inválidas, erros)
 ```
+
+O material suplementar do artigo está em [`docs/`](docs/), e o PDF é a versão de referência. As tabelas são refeitas a partir dos dados do repositório com `py docs/gen_apendice.py` e `py docs/gen_rerodada.py`, que gravam em `docs/tabelas/`. Para recompilar o `.tex`, são necessários também o `referencias.bib`, o modelo da SBC (`sbc-template.sty` e `sbc.bst`) e o `.aux` do artigo, de onde vêm as referências a tabelas e seções "do artigo"; sem o `.aux`, elas aparecem como "??".
 
 ## Versões como configuração
 
