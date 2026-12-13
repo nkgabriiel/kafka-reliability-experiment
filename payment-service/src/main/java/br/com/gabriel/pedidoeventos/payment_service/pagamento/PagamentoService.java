@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
@@ -31,6 +32,10 @@ public class PagamentoService {
     @Value("${app.demo.produto-envenenado:}")
     private String produtoEnvenenado;
 
+    // rerodada (M4): V3b, o evento repetido reemite o de saída; desligado, o comportamento é o da V3
+    @Value("${app.protecao.dedupe-reemite:false}")
+    private boolean reemite;
+
     /**
      * Grava o pagamento e o registro do evento recebido (e, com a outbox ligada, o evento a publicar) na mesma
      * transação. Devolve vazio se o evento já tinha sido processado.
@@ -38,7 +43,7 @@ public class PagamentoService {
     @Transactional
     public Optional<ProcessamentoPagamento> processar(PedidoCriadoEvent evento) {
         if (!deduplicador.registrarSeNovo(evento.eventId())) {
-            return Optional.empty();
+            return reemite ? reemitir(evento) : Optional.empty();
         }
 
         // falha persistente simulada (poison message): lança depois do dedupe, então a transação
@@ -62,7 +67,7 @@ public class PagamentoService {
                 evento.pedidoId(), evento.valorTotal(), status, resultado.motivoRecusa(), Instant.now()));
 
         PagamentoProcessadoEvent saida = new PagamentoProcessadoEvent(
-                UUID.randomUUID(),
+                reemite ? idDeSaida(evento.eventId()) : UUID.randomUUID(),
                 evento.pedidoId(),
                 pagamento.getStatus(),
                 pagamento.getMotivoRecusa(),
@@ -72,5 +77,27 @@ public class PagamentoService {
         pagamentoEventoProducer.registrarNaTransacao(saida);
 
         return Optional.of(new ProcessamentoPagamento(pagamento, saida));
+    }
+
+    /**
+     * V3b: reconstrói o evento de saída a partir do pagamento já gravado, com o mesmo eventId da primeira
+     * publicação; assim, se ela tinha chegado ao Kafka, a deduplicação do estoque descarta a repetição.
+     */
+    private Optional<ProcessamentoPagamento> reemitir(PedidoCriadoEvent evento) {
+        return pagamentoRepository.findFirstByPedidoId(evento.pedidoId()).map(pagamento -> new ProcessamentoPagamento(
+                pagamento,
+                new PagamentoProcessadoEvent(
+                        idDeSaida(evento.eventId()),
+                        pagamento.getPedidoId(),
+                        pagamento.getStatus(),
+                        pagamento.getMotivoRecusa(),
+                        evento.itens().stream().map(item -> new ItemReservaEvento(item.produtoId(), item.quantidade())).toList(),
+                        Instant.now()),
+                true));
+    }
+
+    /** V3b: o eventId de saída deriva do de entrada, para a reemissão repetir o mesmo id. */
+    private static UUID idDeSaida(UUID eventIdEntrada) {
+        return UUID.nameUUIDFromBytes(("pagamento:" + eventIdEntrada).getBytes(StandardCharsets.UTF_8));
     }
 }

@@ -8,7 +8,9 @@ public record ResultadoReserva(Status status, String motivo, EstoqueProcessadoEv
     public enum Status {
         RESERVADO,
         INDISPONIVEL,
-        DUPLICADO
+        DUPLICADO,
+        /** V3b (rerodada, M4): já processado; o evento de saída foi reconstruído para ser publicado de novo. */
+        REEMITIDO
     }
 
     public static ResultadoReserva reservado() {
@@ -21,6 +23,10 @@ public record ResultadoReserva(Status status, String motivo, EstoqueProcessadoEv
 
     public static ResultadoReserva duplicado() {
         return new ResultadoReserva(Status.DUPLICADO, null, null);
+    }
+
+    public static ResultadoReserva reemitido(EstoqueProcessadoEvent evento) {
+        return new ResultadoReserva(Status.REEMITIDO, evento.motivo(), evento);
     }
 
     public ResultadoReserva comEvento(EstoqueProcessadoEvent evento) {

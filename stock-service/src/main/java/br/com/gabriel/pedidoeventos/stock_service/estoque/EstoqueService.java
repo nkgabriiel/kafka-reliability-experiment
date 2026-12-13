@@ -6,9 +6,11 @@ import br.com.gabriel.pedidoeventos.stock_service.evento.StatusProcessamentoFina
 import br.com.gabriel.pedidoeventos.stock_service.idempotencia.DeduplicadorEventos;
 import br.com.gabriel.pedidoeventos.stock_service.kafka.EstoqueEventoProducer;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,6 +26,12 @@ public class EstoqueService {
     private final EstoqueRepository estoqueRepository;
     private final DeduplicadorEventos deduplicador;
     private final EstoqueEventoProducer estoqueEventoProducer;
+    private final ReservaRepository reservaRepository;
+
+    // rerodada (M4 + M6): V3b, o evento repetido reemite o de saída, e a reserva é gravada por pedido;
+    // desligado, o comportamento é o da V3
+    @Value("${app.protecao.dedupe-reemite:false}")
+    private boolean reemite;
 
     /**
      * Reserva o estoque de todos os itens ou de nenhum e, com a outbox ligada, grava o evento do
@@ -35,22 +43,40 @@ public class EstoqueService {
     @Transactional
     public ResultadoReserva processarReserva(UUID eventId, UUID pedidoId, List<ItemReservaEvento> itens) {
         if (!deduplicador.registrarSeNovo(eventId)) {
-            return ResultadoReserva.duplicado();
+            return reemite ? reemitir(eventId, pedidoId) : ResultadoReserva.duplicado();
         }
 
-        ResultadoReserva resultado = reservar(itens);
+        ResultadoReserva resultado = reservar(pedidoId, itens);
 
         StatusProcessamentoFinal status = resultado.status() == ResultadoReserva.Status.RESERVADO
                 ? StatusProcessamentoFinal.ESTOQUE_RESERVADO
                 : StatusProcessamentoFinal.ESTOQUE_INDISPONIVEL;
         EstoqueProcessadoEvent saida = new EstoqueProcessadoEvent(
-                UUID.randomUUID(), pedidoId, status, resultado.motivo(), Instant.now());
+                reemite ? idDeSaida(eventId) : UUID.randomUUID(), pedidoId, status, resultado.motivo(), Instant.now());
         estoqueEventoProducer.registrarNaTransacao(saida);
 
         return resultado.comEvento(saida);
     }
 
-    private ResultadoReserva reservar(List<ItemReservaEvento> itens) {
+    /**
+     * V3b: reconstrói o evento de saída a partir da reserva gravada (M6), com o mesmo eventId da primeira
+     * publicação; sem reserva registrada, a primeira vez foi estoque indisponível.
+     */
+    private ResultadoReserva reemitir(UUID eventId, UUID pedidoId) {
+        boolean reservado = reservaRepository.existsByPedidoId(pedidoId);
+        return ResultadoReserva.reemitido(new EstoqueProcessadoEvent(
+                idDeSaida(eventId), pedidoId,
+                reservado ? StatusProcessamentoFinal.ESTOQUE_RESERVADO : StatusProcessamentoFinal.ESTOQUE_INDISPONIVEL,
+                reservado ? null : "Estoque indisponível (reemitido: sem reserva registrada para o pedido)",
+                Instant.now()));
+    }
+
+    /** V3b: o eventId de saída deriva do de entrada, para a reemissão repetir o mesmo id. */
+    private static UUID idDeSaida(UUID eventIdEntrada) {
+        return UUID.nameUUIDFromBytes(("estoque:" + eventIdEntrada).getBytes(StandardCharsets.UTF_8));
+    }
+
+    private ResultadoReserva reservar(UUID pedidoId, List<ItemReservaEvento> itens) {
         Map<UUID, Integer> solicitado = new LinkedHashMap<>();
         for (ItemReservaEvento item : itens) {
             solicitado.merge(item.produtoId(), item.quantidade(), Integer::sum);
@@ -75,6 +101,10 @@ public class EstoqueService {
         for (Estoque estoque : estoques) {
             estoque.setQuantidadeDisponivel(
                     estoque.getQuantidadeDisponivel() - solicitado.get(estoque.getProdutoId()));
+            if (reemite) {
+                reservaRepository.save(new Reserva(null, pedidoId, estoque.getProdutoId(),
+                        solicitado.get(estoque.getProdutoId()), Instant.now()));
+            }
         }
         return ResultadoReserva.reservado();
     }

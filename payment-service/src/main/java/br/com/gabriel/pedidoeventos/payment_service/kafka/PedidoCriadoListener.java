@@ -25,6 +25,7 @@ public class PedidoCriadoListener {
 
     private final PagamentoService pagamentoService;
     private final PagamentoEventoProducer pagamentoEventoProducer;
+    private final QuedaDemo quedaDemo;
 
     @KafkaListener(topics = "${app.topico.pedidos-criados}", groupId = "${spring.kafka.consumer.group-id}")
     public void ouvir(PedidoCriadoEvent evento,
@@ -40,10 +41,24 @@ public class PedidoCriadoListener {
                 return;
             }
 
+            if (processado.get().reemitido()) {
+                // V3b (rerodada, M4): o pagamento já existia; o evento de saída é publicado de novo, com o mesmo id
+                log.warn("Evento {} já processado, reemitindo o evento de saída", evento.eventId());
+                pagamentoEventoProducer.publicarAposCommit(processado.get().evento());
+                confirmar(ack);
+                return;
+            }
+
             log.info("Pagamento processado: status={}", processado.get().pagamento().getStatus());
+
+            // rerodada (M3): queda depois do commit no banco e antes da publicação (desligada por padrão)
+            quedaDemo.talvez(QuedaDemo.ANTES_DA_PUBLICACAO, evento);
 
             // sem outbox (v1 a v3) o evento é enviado aqui, depois do commit; com outbox, o poller publica
             pagamentoEventoProducer.publicarAposCommit(processado.get().evento());
+
+            // rerodada (M3): queda depois do commit e da publicação, antes do ack (desligada por padrão)
+            quedaDemo.talvez(QuedaDemo.ANTES_DO_ACK, evento);
 
             // atraso configurável para alargar a janela antes do ack; 0 = comportamento natural
             if (atrasoAckMs > 0) {

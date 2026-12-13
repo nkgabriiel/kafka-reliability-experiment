@@ -33,6 +33,11 @@ public class PagamentoProcessadoListener {
                     evento.eventId(), evento.pedidoId(), evento.itens());
             switch (resultado.status()) {
                 case DUPLICADO -> log.warn("Evento {} já processado, descartando sem reprocessar", evento.eventId());
+                case REEMITIDO -> {
+                    // V3b (rerodada, M4): a reserva já tinha sido feita; o resultado é publicado de novo, com o mesmo id
+                    log.warn("Evento {} já processado, reemitindo o evento de saída", evento.eventId());
+                    estoqueEventoProducer.publicarAposCommit(resultado.evento());
+                }
                 case RESERVADO -> {
                     log.info("Estoque reservado com sucesso");
                     estoqueEventoProducer.publicarAposCommit(resultado.evento());
