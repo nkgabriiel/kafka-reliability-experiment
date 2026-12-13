@@ -32,6 +32,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 URL_PEDIDOS = "http://localhost:8080/pedidos"
 PRODUTO_VENENO = "99999999-9999-9999-9999-999999999999"
+PRODUTO_GATILHO = "77777777-7777-7777-7777-777777777777"   # R8: o pedido com este produto derruba o pagamento
 ESTOQUE_INICIAL = 1000
 SERVICOS = ["order-service", "payment-service", "stock-service"]
 COMPOSE = ["docker", "compose", "-f", "docker-compose.yml", "-f", "docker-compose.override.yml",
@@ -234,6 +235,37 @@ for _base, _espera in (("poison", 90), ("falha_transitoria", 90), ("poison_10", 
                            descricao=CENARIOS[_base]["descricao"] + ", com 9 retentativas no retry")
     VALIDADE[_nome] = VALIDADE[_base]
     RETRY10.append(_nome)
+
+# R10: C1 e C2 com chegada de 1 pedido/s, abaixo da capacidade do listener com 2 s de atraso e 3 threads
+# (1,5 pedido/s). A 2 pedidos/s forma-se uma fila que é interferência do instrumento.
+TAXA1 = []
+for _base in ("kill_ack", "kill_publicacao"):
+    _nome = f"{_base}_taxa1"
+    CENARIOS[_nome] = dict(CENARIOS[_base], taxa=1,
+                           descricao=CENARIOS[_base]["descricao"] + ", com chegada de 1 pedido/s")
+    VALIDADE[_nome] = VALIDADE[_base]
+    JANELA_MS[_nome] = JANELA_MS[_base]
+    TAXA1.append(_nome)
+
+# R3 (opcional): C7 com SIGKILL e session timeout de 45 s. Se a recuperação for a ~45 s, quem manda no C7 com
+# SIGKILL é o session timeout; se ficar em ~7 s, é o tempo de subida do serviço.
+CENARIOS["kill_consumer_t45"] = dict(
+    CENARIOS["kill_consumer"], env=dict(TIMEOUT_45), espera_max=110, espera_pos=70,
+    descricao=CENARIOS["kill_consumer"]["descricao"] + ", com session timeout de 45 s")
+
+# R8: queda dentro do processo (M3), no ponto exato e sem a janela alargada: o pedido de índice 9 leva o produto
+# gatilho, e o payment-service faz halt(1) no ponto configurado (antes do ack, ou depois do commit e antes da
+# publicação) ao processá-lo; a bateria espera o contêiner sair e o religa. Válida se o marcador do pedido existe.
+HALT = []
+for _ponto in ("antes_do_ack", "antes_da_publicacao"):
+    _nome = f"halt_{_ponto}"
+    CENARIOS[_nome] = dict(
+        descricao=f"queda do pagamento dentro do processo, {_ponto.replace('_', ' ')}, no pedido gatilho",
+        env={"CRASH_PONTO": _ponto, "CRASH_PRODUTO": PRODUTO_GATILHO}, pedidos=20, taxa=2, espera_max=35,
+        espera_pos=22, gatilho_indice=9, acao=dict(tipo="halt", alvo="payment-service", em=0.0),
+        versoes=["v1", "v2", "v3", "v3b", "v4", "v6", "v6b"])
+    VALIDADE[_nome] = "halt"
+    HALT.append(_nome)
 
 # V0 (monólito, controle): um único serviço síncrono, sem Kafka, no schema public. Só rodam os cenários que
 # fazem sentido sem broker, e a queda do "pagamento" vira a queda do próprio monólito.
@@ -602,6 +634,12 @@ def avaliar_validade(versao, nome, cfg, ctx):
         janela = timedelta(milliseconds=JANELA_MS[nome])
         em_voo = sum(1 for t, l in linhas if "Pagamento processado" in l and morte - janela <= t <= morte)
         return (em_voo >= 1 or not EXIGE_EM_VOO.get(nome, True)), em_voo
+    if tipo == "halt":
+        gatilho = ctx.get("gatilho_id")
+        if not gatilho:
+            return False, ""
+        r = executar(["docker", "exec", "payment-service", "ls", f"/tmp/crash-{gatilho}"], check=False)
+        return r.returncode == 0, int(r.returncode == 0)
     if tipo == "veneno":
         por_veneno = [sum(1 for _, l in linhas if "Processando pagamento" in l and pid in l) for pid in ctx["ids_veneno"]]
         return bool(por_veneno) and all(n >= 2 for n in por_veneno), sum(por_veneno)
@@ -661,6 +699,12 @@ def repeticao(versao, nome, numero):
     sql(f"INSERT INTO {tab['estoque']} (id, produto_id, nome_produto, quantidade_disponivel) "
         f"VALUES (gen_random_uuid(), '{produto}', 'bateria', {ESTOQUE_INICIAL})")
 
+    gatilho_indice = cfg.get("gatilho_indice")      # R8: índice do pedido que leva o produto gatilho
+    gatilho_id = None
+    if gatilho_indice is not None:
+        sql(f"DELETE FROM {tab['estoque']} WHERE produto_id = '{PRODUTO_GATILHO}'")
+        sql(f"INSERT INTO {tab['estoque']} (id, produto_id, nome_produto, quantidade_disponivel) "
+            f"VALUES (gen_random_uuid(), '{PRODUTO_GATILHO}', 'gatilho', {ESTOQUE_INICIAL})")
     pedidos = {}          # id -> dict(t_post, veneno, concluido_em)
     emitidos = 0
     criacao_falhou = 0
@@ -674,6 +718,8 @@ def repeticao(versao, nome, numero):
     veneno_indices = set(cfg.get("veneno_indices", [cfg["veneno_indice"]] if "veneno_indice" in cfg else []))
     inicio_utc = datetime.now(timezone.utc)
     instante = instante_da_falha(nome, numero, acao["em"]) if acao else None
+    if acao and acao["tipo"] == "halt":
+        instante = gatilho_indice / cfg["taxa"]      # R8: a espera pela queda começa quando o gatilho é enviado
     acao_inicio_abs = None
     t_morte = None
     sondagem = cfg.get("sondagem", 0.4)
@@ -687,6 +733,18 @@ def repeticao(versao, nome, numero):
 
     def rodar_acao():
         nonlocal acao_fim, t_morte, falha_db, falha_db_rtt
+        if acao["tipo"] == "halt":
+            # R8: o próprio serviço cai ao processar o gatilho; espera o contêiner sair (até 20 s) e o religa
+            alvo = alvo_da_acao(versao, acao["alvo"])
+            try:
+                subprocess.run(["docker", "wait", alvo], cwd=RAIZ, capture_output=True, timeout=20)
+                falha_db, falha_db_rtt = relogio.agora()
+                t_morte = finalizado_em(alvo)
+            except subprocess.TimeoutExpired:
+                log("    o serviço não caiu em 20 s (o gatilho não chegou ao ponto da queda)")
+            executar(["docker", "start", alvo], check=False)
+            acao_fim = time.monotonic() - inicio
+            return
         falha_db, falha_db_rtt = relogio.agora()
         executar_acao(dict(acao, alvo=alvo_da_acao(versao, acao["alvo"])) if "alvo" in acao else acao)
         if acao["tipo"] in ("kill", "restart") and versao != "v0":
@@ -698,11 +756,14 @@ def repeticao(versao, nome, numero):
         while emitidos < total and agora >= emitidos / taxa:
             veneno = emitidos in veneno_indices
             t_antes = time.monotonic()
-            criado = tentar_criar(versao, PRODUTO_VENENO if veneno else produto)
+            gatilho = emitidos == gatilho_indice
+            criado = tentar_criar(versao, PRODUTO_VENENO if veneno else PRODUTO_GATILHO if gatilho else produto)
             if criado is None:
                 criacao_falhou += 1
             else:
                 pid, status_resposta = criado
+                if gatilho:
+                    gatilho_id = pid
                 # o monólito é síncrono: a resposta já traz o pedido concluído
                 concluido = time.monotonic() if status_resposta == "CONCLUIDO" else None
                 pedidos[pid] = dict(t_post=t_antes, veneno=veneno, concluido_em=concluido)
@@ -778,6 +839,10 @@ def repeticao(versao, nome, numero):
     duplicados = sum(1 for i in ids if pagamentos.get(i, 0) > 1)
     pagamentos_extra = sum(max(0, n - 1) for n in pagamentos.values())
     estoque_extra = max(0, (ESTOQUE_INICIAL - estoque_final) - concluidos_do_produto)
+    if gatilho_indice is not None:
+        final_g = int(sql(f"SELECT quantidade_disponivel FROM {tab['estoque']} "
+                          f"WHERE produto_id = '{PRODUTO_GATILHO}'")[0][0])
+        estoque_extra += max(0, (ESTOQUE_INICIAL - final_g) - int(status.get(gatilho_id) == "CONCLUIDO"))
     latencias = sorted(p["concluido_em"] - p["t_post"] for p in pedidos.values() if p["concluido_em"])
     ultimo = max((p["concluido_em"] for p in pedidos.values() if p["concluido_em"]), default=None)
     # tempo de recuperação: do início da falha até o último pedido normal concluir (vazio se algum nunca concluiu)
@@ -786,7 +851,7 @@ def repeticao(versao, nome, numero):
     if acao_inicio_abs is not None and normais and all(normais):
         recuperacao = round(max(0.0, max(normais) - acao_inicio_abs), 2)
     valida, sinal = avaliar_validade(versao, nome, cfg, dict(
-        inicio_utc=inicio_utc, acao_fim=acao_fim, t_morte=t_morte, ids=ids,
+        inicio_utc=inicio_utc, acao_fim=acao_fim, t_morte=t_morte, ids=ids, gatilho_id=gatilho_id,
         ids_veneno=[pid for pid, p in pedidos.items() if p["veneno"]]))
 
     def pct(valores, q, casas=2):

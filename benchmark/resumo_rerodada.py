@@ -8,6 +8,11 @@
     py benchmark/resumo_rerodada.py c7           # R3: C7 gracioso x SIGKILL, defeitos e recuperação
     py benchmark/resumo_rerodada.py c11          # R5: C11 com 45 s x 6 s no order-service, recuperação e latência
     py benchmark/resumo_rerodada.py retry10      # R9: C3, C4 e C12 com 10 tentativas, defeitos e DLQ
+    py benchmark/resumo_rerodada.py taxa1        # R10: C1 e C2 a 1 pedido/s, ao lado da R0 (2 pedidos/s)
+    py benchmark/resumo_rerodada.py c7t45        # R3 opcional: C7 com SIGKILL e 45 s, ao lado do de 6 s
+    py benchmark/resumo_rerodada.py fora         # R6: v4sd e v6sd (sem dedupe) em C1 e C2, V2 como referência
+    py benchmark/resumo_rerodada.py v3b          # R7: V3b (dedupe que reemite) em C1 e C2, V3 como referência
+    py benchmark/resumo_rerodada.py halt         # R8: queda dentro do processo, pedidos afetados por repetição
 
 Cada tabela vai para a pasta da etapa (results/rerodada/<etapa>/), em .md e .csv.
 """
@@ -19,7 +24,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 REROD = RAIZ / "results" / "rerodada"
-VERSOES = ["v0", "v1", "v2", "v3", "v4", "v5", "v5b", "v6", "v6b"]
+VERSOES = ["v0", "v1", "v2", "v3", "v3b", "v4", "v4sd", "v5", "v5b", "v6", "v6sd", "v6b"]
 SERVICOS = ["order-service", "payment-service", "stock-service"]
 
 
@@ -285,14 +290,111 @@ def retry10(pasta=None):
             "esperado: em C4, V5 com DLQ perto de zero; em C3 e C12, V5 contém o veneno na DLQ e a V4 o perde"])
 
 
+def taxa1(pasta=None):
+    """R10 ao lado da R0 (mesma máquina, mesmas versões, 2 pedidos/s)."""
+    pasta = pasta or REROD / "taxa1"
+    novas = carregar(pasta / "bateria.csv")
+    ref = carregar(REROD / "calibracao" / "bateria.csv")
+    saida = []
+    for base in ("kill_ack", "kill_publicacao"):
+        for v in VERSOES:
+            r2 = [r for r in ref if r["cenario"] == base and r["versao"] == v]
+            r1 = [r for r in novas if r["cenario"] == f"{base}_taxa1" and r["versao"] == v]
+            if not r1:
+                continue
+            linha = dict(cenario=base, versao=v)
+            for rot, rs in (("2ps", r2), ("1ps", r1)):
+                if not rs:
+                    continue
+                d = defeitos(rs)
+                rec = disp([num(r.get("recuperacao_db_s")) for r in rs], 2)
+                linha.update({f"problema_pct_{rot}": d["problema_pct"], f"reps_defeito_{rot}": d["reps_com_defeito"],
+                              f"rec_db_med_{rot}": rec["med"], f"rec_db_min_max_{rot}": rec["faixa"],
+                              f"p95_db_med_{rot}": disp([num(r.get("lat_db_p95_s")) for r in rs])["med"]})
+            saida.append(linha)
+    cab = ["cenario", "versao"] + [f"{c}_{rot}" for rot in ("2ps", "1ps") for c in
+                                   ("problema_pct", "reps_defeito", "rec_db_med", "rec_db_min_max", "p95_db_med")]
+    gravar(saida, cab, pasta / "tabela_taxa1",
+           "R10: C1 e C2 com chegada de 1 pedido/s (1ps) ao lado de 2 pedidos/s (2ps, a R0, mesma máquina)",
+           ["problema_pct: duplicados + perdidos fora da DLQ, em % dos pedidos (média entre repetições)",
+            "rec_db: da falha (relógio do banco) à conclusão do último pedido normal; mediana e mín.–máx.",
+            "esperado: mesmo padrão de defeitos; recuperação mais parecida entre as versões a 1 pedido/s"])
+
+
+def c7t45(pasta=None):
+    """R3 opcional: kill_consumer com 45 s ao lado do de 6 s (a R3)."""
+    pasta = pasta or REROD / "c7-sigkill-t45"
+    novas = carregar(pasta / "bateria.csv")
+    ref = carregar(REROD / "c7-sigkill" / "bateria.csv")
+    saida = []
+    for v in VERSOES:
+        linha = dict(versao=v)
+        for rot, rs in (("6s", [r for r in ref if r["cenario"] == "kill_consumer" and r["versao"] == v]),
+                        ("45s", [r for r in novas if r["cenario"] == "kill_consumer_t45" and r["versao"] == v])):
+            if not rs:
+                continue
+            d = defeitos(rs)
+            rec = disp([num(r.get("recuperacao_db_s")) for r in rs], 2)
+            linha.update({f"problema_pct_{rot}": d["problema_pct"], f"rec_db_med_{rot}": rec["med"],
+                          f"rec_db_min_max_{rot}": rec["faixa"]})
+        if len(linha) > 1:
+            saida.append(linha)
+    cab = ["versao"] + [f"{c}_{rot}" for rot in ("6s", "45s") for c in ("problema_pct", "rec_db_med", "rec_db_min_max")]
+    gravar(saida, cab, pasta / "tabela_c7t45",
+           "R3 (opcional): C7 com SIGKILL, session timeout de 6 s (a R3) e de 45 s",
+           ["se a recuperação a 45 s ficar perto de 45 s, o C7 com SIGKILL é dominado pelo session timeout; "
+            "se ficar perto de 7 s, pelo tempo de subida do payment-service",
+            "rec_db: da falha (relógio do banco) à conclusão do último pedido normal; mediana e mín.–máx."])
+
+
+def por_versao_e_cenario(pasta, cenarios, destino, titulo, notas, afetados=False):
+    linhas_csv = carregar(pasta / "bateria.csv")
+    saida = []
+    for c, v, rs in por_bloco(linhas_csv, cenarios, VERSOES):
+        rec = disp([num(r.get("recuperacao_db_s")) for r in rs], 2)
+        linha = dict(cenario=c, versao=v, **defeitos(rs), rec_db_med=rec["med"], rec_db_min_max=rec["faixa"])
+        if afetados:
+            linha["afetados_por_rep"] = " ".join(
+                str(int(float(r["duplicados"]) + max(0.0, float(r["perdidos"]) - float(r["dlq"])))) for r in rs)
+        saida.append(linha)
+    gravar(saida, list(saida[0]) if saida else [], pasta / destino, titulo, notas)
+
+
+NOTA_PROBLEMA = "problema_pct: duplicados + perdidos fora da DLQ, em % dos pedidos (média entre repetições)"
+
+
+def fora(pasta=None):
+    por_versao_e_cenario(pasta or REROD / "fora-da-sequencia", ("kill_ack", "kill_publicacao"), "tabela_fora",
+                         "R6: variantes fora da sequência (sem deduplicação) em C1 e C2",
+                         [NOTA_PROBLEMA, "v4sd: producer idempotente + outbox; v6sd: producer idempotente + transações "
+                          "Kafka; V2 (só o producer idempotente) como referência",
+                          "esperado: v4sd e v6sd duplicam em C1 e C2; v6sd não prende pedidos"])
+
+
+def v3b(pasta=None):
+    por_versao_e_cenario(pasta or REROD / "v3b", ("kill_ack", "kill_publicacao"), "tabela_v3b",
+                         "R7: V3b (a deduplicação reemite o evento de saída) em C1 e C2, V3 como referência",
+                         [NOTA_PROBLEMA, "esperado: V3b sem duplicados e sem presos; V3 com cerca de 13% presos em C2"])
+
+
+def halt(pasta=None):
+    por_versao_e_cenario(pasta or REROD / "halt", ("halt_antes_do_ack", "halt_antes_da_publicacao"), "tabela_halt",
+                         "R8: queda dentro do processo (halt) no pedido gatilho, sem janela alargada",
+                         [NOTA_PROBLEMA, "afetados_por_rep: duplicados + perdidos fora da DLQ em cada repetição "
+                          "(espera-se 0 ou 1: só o pedido gatilho está no ponto da queda)",
+                          "rec_db: da queda (relógio do banco, logo após o contêiner sair) à conclusão do último pedido"],
+                         afetados=True)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("tabela", choices=["calibracao", "controle", "anomalias", "poller", "c7", "c11", "retry10"])
+    ap.add_argument("tabela", choices=["calibracao", "controle", "anomalias", "poller", "c7", "c11", "retry10", "taxa1", "c7t45", "fora", "v3b", "halt"])
     ap.add_argument("--pasta", type=Path, help="pasta da etapa (padrão: a de results/rerodada/)")
     a = ap.parse_args()
     dict(calibracao=calibracao, controle=controle, anomalias=anomalias, poller=poller, c7=c7, c11=c11,
-         retry10=retry10)[a.tabela](a.pasta)
+         retry10=retry10, taxa1=taxa1, c7t45=c7t45,
+         fora=fora, v3b=v3b, halt=halt)[a.tabela](a.pasta)
 
 
 if __name__ == "__main__":
